@@ -3,40 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShikshakSetu (शिक्षकसेतु) — Students & Teachers Hub</title>
+  <title>ShikshakSetu (शिक्षकसेतु) — Complete Drive, Vacancy, Online Tuition &amp; Exam Hub</title>
+  <meta name="description" content="ShikshakSetu (शिक्षकसेतु) — Google Drive powered study material &amp; demo tests, Sainik School &amp; Navodaya mock tests, paid test series, school vacancies with self-update, online tuition &amp; tuition offers, and teacher enrollment." />
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f3f6fb;
       --card: #ffffff;
-      --ink: #162032;
-      --muted: #526075;
+      --ink: #131d2e;
+      --muted: #4b5b73;
       --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
+      --primary-dark: #172554;
       --accent: #0f766e;
-      --soft: #eef4ff;
+      --warm: #b45309;
+      --soft: #eff6ff;
+      --soft-warm: #fffbeb;
+      --soft-green: #f0fdfa;
       --border: #dbe3ef;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.58;
       padding: 16px;
     }
     .container {
-      max-width: 980px;
+      max-width: 1080px;
       margin: 0 auto;
     }
     header.hero {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      border-radius: 16px;
-      padding: 24px 20px;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 26px 22px;
       margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(23, 37, 84, 0.18);
     }
-    header.hero h1 { font-size: 1.65rem; margin-bottom: 6px; }
-    header.hero p { color: #e2ecff; font-size: 0.98rem; max-width: 720px; }
+    header.hero h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    header.hero p {
+      color: #dbeafe;
+      font-size: 0.98rem;
+      max-width: 860px;
+    }
     .badge-row {
       display: flex;
       flex-wrap: wrap;
@@ -44,27 +58,47 @@
       margin-top: 14px;
     }
     .badge {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .nav-pill {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 16px;
       margin-bottom: 18px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(19, 29, 46, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .card h2 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
+      font-size: 1.24rem;
+      margin-bottom: 6px;
       color: var(--primary-dark);
     }
     .card p.sub {
@@ -74,10 +108,10 @@
     }
     ul.features {
       list-style: none;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     ul.features li {
-      padding: 6px 0;
+      padding: 8px 0;
       border-bottom: 1px dashed var(--border);
       font-size: 0.93rem;
     }
@@ -86,48 +120,120 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      margin-top: auto;
     }
     .btn {
       display: inline-block;
       text-decoration: none;
-      padding: 10px 14px;
+      padding: 10px 15px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.9rem;
+      border: 1px solid transparent;
       text-align: center;
       cursor: pointer;
-      border: none;
     }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-warm { background: var(--warm); color: #ffffff; }
     .btn-outline {
       background: var(--soft);
       color: var(--primary-dark);
-      border: 1px solid #c7d7f5;
+      border-color: #bfdbfe;
     }
-    .box-highlight {
-      background: var(--soft);
-      border: 1px solid #c7d7f5;
-      border-radius: 14px;
-      padding: 18px 20px;
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
       margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(19, 29, 46, 0.04);
     }
-    .box-highlight h3 {
-      font-size: 1.08rem;
-      margin-bottom: 6px;
+    .panel h2 {
+      font-size: 1.24rem;
       color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .panel p.sub {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+    .drive-strip {
+      background: var(--soft-green);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: #134e4a;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #ffffff;
+    }
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+    .board-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .board-item {
+      background: var(--soft-warm);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .board-item h3 {
+      font-size: 1rem;
+      color: #78350f;
+      margin-bottom: 4px;
+    }
+    .board-item p {
+      font-size: 0.88rem;
+      color: #451a03;
+      margin-bottom: 8px;
+    }
+    .board-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
     }
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
-      padding: 10px 0 20px;
+      font-size: 0.86rem;
+      padding: 10px 0 6px;
     }
   </style>
 </head>
@@ -135,62 +241,278 @@
   <div class="container">
     <header class="hero">
       <h1>ShikshakSetu (शिक्षकसेतु)</h1>
-      <p>
-        Students ke liye free notes, mock tests aur advance exam test series—aur teachers ke liye free registration se lekar paid career & tuition opportunities tak ek hi jagah.
-      </p>
+      <p>Google Drive powered study material &amp; demo tests, Sainik School &amp; Navodaya mock tests, paid test series, school vacancies with self-update, online &amp; home tuition offers, and free teacher enrollment—all in one place.</p>
       <div class="badge-row">
-        <span class="badge">Start Free</span>
-        <span class="badge">Advance Exam Test Series</span>
-        <span class="badge">Teacher Network & Paid Services</span>
+        <span class="badge">Google Drive Live Hub</span>
+        <span class="badge">School Vacancy Self-Update</span>
+        <span class="badge">Online Tuition &amp; Offers</span>
+        <span class="badge">Sainik School &amp; Navodaya Prep</span>
+        <span class="badge">Teacher Enrollment &amp; Jobs</span>
       </div>
     </header>
 
+    <nav class="quick-nav" aria-label="Section links">
+      <a class="nav-pill" href="#students-zone">Students Zone</a>
+      <a class="nav-pill" href="#teachers-zone">Teachers &amp; Jobs</a>
+      <a class="nav-pill" href="#vacancy-tuition-board">Vacancy &amp; Online Tuition</a>
+      <a class="nav-pill" href="#drive-connect">Drive &amp; WhatsApp</a>
+    </nav>
+
     <div class="grid">
-      <!-- STUDENTS SECTION -->
       <section class="card" id="students-zone">
-        <h2>Students Zone</h2>
-        <p class="sub">Pehle free study material aur demo test try karein, phir full test series unlock karein.</p>
-        <ul class="features">
-          <li><strong>Free Starter Pack:</strong> Sample notes, concept sheets, aur free demo tests.</li>
-          <li><strong>Advance Exam Mock Tests:</strong> Sainik School, Navodaya, Olympiads aur school exams ke liye practice tests.</li>
-          <li><strong>Paid Test Series:</strong> Complete mock test sets, practice sheets aur guidance.</li>
-        </ul>
+        <div>
+          <h2>Students Zone &amp; Online Tuition</h2>
+          <p class="sub">Free material aur demo tests se shuru karein, phir mock tests, test series aur online tuition offer se aage badhein.</p>
+          <ul class="features">
+            <li><strong>Free Starter Pack (Google Drive):</strong> Sample notes, worksheets, concept sheets aur free demo tests.</li>
+            <li><strong>Advance Exam Mock Tests:</strong> Sainik School, Navodaya, Olympiads aur school exams ke liye practice sets.</li>
+            <li><strong>Paid Test Series &amp; Online Tuition:</strong> Full mock sets, guidance, aur special online tuition / offer slots.</li>
+          </ul>
+        </div>
         <div class="btn-group">
-          <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener">Free Material & Demo</a>
-          <a class="btn btn-primary" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Test%20Series%20/%20Advance%20Exam%20Mock%20Test%20ke%20baare%20mein%20jankari%20chahiye." target="_blank" rel="noopener">Paid Test Series</a>
+          <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer">Free Material &amp; Demo (Drive)</a>
+          <a class="btn btn-primary" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Online%20Tuition%20%2F%20Tuition%20Offer%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer">Online Tuition Offer</a>
+          <a class="btn btn-accent" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Test%20Series%20%2F%20Advance%20Exam%20Mock%20Tests%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer">Paid Test Series</a>
         </div>
       </section>
 
-      <!-- TEACHERS SECTION -->
       <section class="card" id="teachers-zone">
-        <h2>Teachers Zone</h2>
-        <p class="sub">Shuruat mein free enroll karein; aage chal kar paid leads aur teaching services ka labh lein.</p>
-        <ul class="features">
-          <li><strong>Free Enrollment:</strong> Apni profile, subjects, aur teaching preference free register karein.</li>
-          <li><strong>Tuition & Batch Connect:</strong> Home tuition aur online batch inquiries se judne ka option.</li>
-          <li><strong>Paid Teacher Services:</strong> Priority leads, school connect, aur ready-to-use teaching resources.</li>
-        </ul>
+        <div>
+          <h2>Teachers Zone, Vacancies &amp; Offers</h2>
+          <p class="sub">Free teacher enrollment, school vacancy updates, online/home tuition offers aur paid services sab ek jagah.</p>
+          <ul class="features">
+            <li><strong>Free Teacher Enrollment:</strong> Apne subjects, classes, experience aur location free register karein.</li>
+            <li><strong>School Vacancy &amp; Self-Update:</strong> Schools khud vacancy add/update kar sakein aur teachers direct connect karein.</li>
+            <li><strong>Online Tuition Offer &amp; Paid Services:</strong> Online batch/tuition offers, priority leads aur ready teaching resources.</li>
+          </ul>
+        </div>
         <div class="btn-group">
-          <a class="btn btn-accent" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20main%20Teacher%20ke%20roop%20mein%20Free%20Enroll%20karna%20chahta/chahti%20hoon.%20Naam%3A%20%2C%20Subjects%3A%20%2C%20Location%3A%20" target="_blank" rel="noopener">Free Teacher Enroll</a>
-          <a class="btn btn-outline" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Teacher%20Services%20/%20Tuition%20Leads%20ke%20baare%20mein%20jankari%20chahiye." target="_blank" rel="noopener">Paid Services</a>
+          <a class="btn btn-accent" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Free%20Teacher%20Enrollment%20karna%20hai." target="_blank" rel="noopener noreferrer">Free Teacher Enroll</a>
+          <a class="btn btn-warm" href="#vacancy-tuition-board">Post / Update Vacancy</a>
+          <a class="btn btn-primary" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Teacher%20Services%20%2F%20Tuition%20Offer%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer">Paid &amp; Tuition Offer</a>
         </div>
       </section>
     </div>
 
-    <!-- ADVANCE EXAMS & DIRECT CONNECT -->
-    <section class="box-highlight" id="advance-exams">
-      <h3>Advance Exams & Direct Connect</h3>
-      <p style="font-size: 0.93rem; color: var(--muted); margin-bottom: 12px;">
-        Kisi bhi exam test series, tuition requirement, ya school/teacher inquiry ke liye seedha WhatsApp par judein.
-      </p>
+    <section class="panel" id="vacancy-tuition-board">
+      <h2>School Vacancy Self-Update &amp; Online Tuition Offer Board</h2>
+      <p class="sub">Schools aur educators apni vacancy ya online tuition offer yahan add, edit/update, ya remove kar sakte hain—aur ek tap mein WhatsApp par bhi bhej sakte hain.</p>
+
+      <form id="vacancyForm">
+        <input type="hidden" id="editIndex" value="" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="entryType">Category</label>
+            <select id="entryType" required>
+              <option value="School Vacancy">School Vacancy</option>
+              <option value="Online Tuition Offer">Online Tuition Offer</option>
+              <option value="Home / Batch Tuition">Home / Batch Tuition</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="orgName">School / Teacher / Academy Name</label>
+            <input type="text" id="orgName" placeholder="e.g., School Name / Online Tuition Batch" required />
+          </div>
+          <div class="field">
+            <label for="locationMode">Location / Online Mode</label>
+            <input type="text" id="locationMode" placeholder="e.g., Kotkasim / Jhajjar / Online Live" required />
+          </div>
+          <div class="field">
+            <label for="subjectsClasses">Subjects, Classes &amp; Offer</label>
+            <input type="text" id="subjectsClasses" placeholder="e.g., PRT/TGT English, Class 6-10, Demo Free" required />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 14px;">
+          <label for="notesContact">Salary / Fee Offer &amp; Contact Notes</label>
+          <textarea id="notesContact" placeholder="e.g., Salary / Special online tuition offer details &amp; contact notes."></textarea>
+        </div>
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary" id="saveEntryBtn">Save &amp; Update Board</button>
+          <button type="button" class="btn btn-outline" id="clearFormBtn">Clear</button>
+          <a class="btn btn-accent" id="waSubmitLink" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20School%20Vacancy%20%2F%20Online%20Tuition%20Offer%20post%20ya%20update%20karna%20hai." target="_blank" rel="noopener noreferrer">Send to WhatsApp</a>
+        </div>
+      </form>
+
+      <div class="board-list" id="boardList"></div>
+    </section>
+
+    <section class="panel" id="drive-connect">
+      <h2>Google Drive Content Hub &amp; Direct WhatsApp Connect</h2>
+      <div class="drive-strip">
+        <strong>Drive-First Update Flow:</strong> Apne saare free notes, demo tests, worksheets, aur updated materials Google Drive folder mein rakhein taaki baar-baar website code badalne ki zaroorat na pade.
+      </div>
       <div class="btn-group">
-        <a class="btn btn-primary" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20inquiry%20/%20admission%20/%20tuition%20ke%20baare%20mein%20baat%20karni%20hai." target="_blank" rel="noopener">WhatsApp Connect</a>
+        <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer">Open Google Drive Folder</a>
+        <a class="btn btn-primary" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Sainik%20School%20%2F%20Navodaya%20Mock%20Tests%20aur%20guidance%20chahiye." target="_blank" rel="noopener noreferrer">Advance Exam Prep</a>
+        <a class="btn btn-accent" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20direct%20baat%20karni%20hai." target="_blank" rel="noopener noreferrer">WhatsApp Connect</a>
       </div>
     </section>
 
     <footer>
-      ShikshakSetu (शिक्षकसेतु) • Direct, Simple & Independent Platform
+      ShikshakSetu (शिक्षकसेतु) &bull; Direct, Simple &amp; Independent Platform
     </footer>
   </div>
-</body>
-</html>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "shikshaksetu_listings_v2";
+      const WA_NUMBER = "919306088260";
+
+      const defaultItems = [
+        {
+          type: "School Vacancy",
+          org: "Partner School Opening",
+          location: "Kotkasim / Nearby Area",
+          subjects: "PRT / TGT English & Core Subjects",
+          notes: "Schools can edit/update this vacancy or post a new one directly."
+        },
+        {
+          type: "Online Tuition Offer",
+          org: "ShikshakSetu Online Tuition",
+          location: "Online (Live Interactive)",
+          subjects: "Classes 6–10 & Sainik / Navodaya Prep",
+          notes: "Free demo class + special online tuition offer available."
+        }
+      ];
+
+      const form = document.getElementById("vacancyForm");
+      const editIndexInput = document.getElementById("editIndex");
+      const typeInput = document.getElementById("entryType");
+      const orgInput = document.getElementById("orgName");
+      const locInput = document.getElementById("locationMode");
+      const subjInput = document.getElementById("subjectsClasses");
+      const notesInput = document.getElementById("notesContact");
+      const saveBtn = document.getElementById("saveEntryBtn");
+      const clearBtn = document.getElementById("clearFormBtn");
+      const waSubmitLink = document.getElementById("waSubmitLink");
+      const boardList = document.getElementById("boardList");
+
+      function loadItems() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultItems.slice();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : defaultItems.slice();
+        } catch (e) {
+          return defaultItems.slice();
+        }
+      }
+
+      function saveItems(items) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {}
+      }
+
+      function updateWaLink() {
+        const msg =
+          "Namaste ShikshakSetu (" + (typeInput.value || "Update") + ")\n" +
+          "Name: " + (orgInput.value.trim() || "-") + "\n" +
+          "Location/Mode: " + (locInput.value.trim() || "-") + "\n" +
+          "Subjects/Offer: " + (subjInput.value.trim() || "-") + "\n" +
+          "Details: " + (notesInput.value.trim() || "-");
+        waSubmitLink.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+      }
+
+      function renderBoard() {
+        const items = loadItems();
+        boardList.innerHTML = "";
+        if (!items.length) {
+          boardList.innerHTML = '<p class="sub">Abhi koi vacancy ya online tuition offer list nahi hai. Upar form se add karein.</p>';
+          return;
+        }
+        items.forEach((item, idx) => {
+          const div = document.createElement("div");
+          div.className = "board-item";
+
+          const h3 = document.createElement("h3");
+          h3.textContent = item.type + " — " + item.org;
+
+          const p1 = document.createElement("p");
+          p1.textContent = item.location + " | " + item.subjects;
+
+          const p2 = document.createElement("p");
+          p2.textContent = item.notes || "";
+
+          const actions = document.createElement("div");
+          actions.className = "board-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-outline btn-sm";
+          editBtn.textContent = "Edit / Update";
+          editBtn.addEventListener("click", function () {
+            editIndexInput.value = String(idx);
+            typeInput.value = item.type || "School Vacancy";
+            orgInput.value = item.org || "";
+            locInput.value = item.location || "";
+            subjInput.value = item.subjects || "";
+            notesInput.value = item.notes || "";
+            saveBtn.textContent = "Update Listing";
+            updateWaLink();
+            form.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-warm btn-sm";
+          delBtn.textContent = "Remove";
+          delBtn.addEventListener("click", function () {
+            const next = loadItems().filter((_, i) => i !== idx);
+            saveItems(next);
+            renderBoard();
+          });
+
+          const inquiryLink = document.createElement("a");
+          inquiryLink.className = "btn btn-accent btn-sm";
+          inquiryLink.target = "_blank";
+          inquiryLink.rel = "noopener noreferrer";
+          inquiryLink.textContent = "WhatsApp";
+          const qMsg = "Namaste ShikshakSetu, mujhe [" + item.type + "] " + item.org + " (" + item.subjects + ") ke baare mein baat karni hai.";
+          inquiryLink.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(qMsg);
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+          actions.appendChild(inquiryLink);
+
+          div.appendChild(h3);
+          div.appendChild(p1);
+          if (item.notes) div.appendChild(p2);
+          div.appendChild(actions);
+          boardList.appendChild(div);
+        });
+      }
+
+      [typeInput, orgInput, locInput, subjInput, notesInput].forEach((el) => {
+        el.addEventListener("input", updateWaLink);
+        el.addEventListener("change", updateWaLink);
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const items = loadItems();
+        const entry = {
+          type: typeInput.value,
+          org: orgInput.value.trim(),
+          location: locInput.value.trim(),
+          subjects: subjInput.value.trim(),
+          notes: notesInput.value.trim()
+        };
+        const idxStr = editIndexInput.value;
+        if (idxStr !== "" && items[Number(idxStr)]) {
+          items[Number(idxStr)] = entry;
+        } else {
+          items.unshift(entry);
+        }
+        saveItems(items);
+        renderBoard();
+        updateWaLink();
+        editIndexInput.value = "";
+        saveBtn.textContent = "Save & Update Board";
+        form.reset();
+        updateWaLink();
+      });
+
+      clearBtn.addEventListener("click", function () {
+        editIndexInput.value = "";
+   
