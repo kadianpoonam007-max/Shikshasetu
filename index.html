@@ -1,11 +1,10 @@
-
-      <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShikshakSetu (शिक्षकसेतु) — Home & Online Tuition, Drive Hub, Vacancies & Exam Prep</title>
-  <meta name="description" content="ShikshakSetu (शिक्षकसेतु) — Google Drive study material & demo hub, Sainik School & Navodaya mock tests, paid test series, self-updatable school vacancies & online tuition offers, fee calculator, resume builder, and interview prep." />
+  <title>ShikshakSetu (शिक्षकसेतु) — Home &amp; Online Tuition, Drive Hub, Vacancies &amp; Exam Prep</title>
+  <meta name="description" content="ShikshakSetu (शिक्षकसेतु) — Google Drive study material &amp; demo hub, Sainik School &amp; Navodaya mock tests, paid test series, self-updatable school vacancies &amp; online tuition offers, fee calculator, resume builder, and interview prep." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +56,7 @@
   <!-- TOP ANNOUNCEMENT BAR -->
   <div class="bg-indigo-950 text-white text-xs sm:text-sm py-2 px-4 text-center">
     <span class="inline-block bg-amber-500 text-indigo-950 font-bold px-2 py-0.5 rounded-full mr-2">DRIVE + LIVE</span>
-    Free Material &amp; Demo on Drive • Book a <strong>100% Free Demo Class</strong> or WhatsApp <a href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%20(%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%95%E0%A4%B8%E0%A5%87%E0%A4%A4%E0%A5%81)!%20I%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="underline font-semibold text-amber-300 hover:text-amber-200">+91 93060 88260</a>!
+    Free Material &amp; Demo on Drive • Book a <strong>100% Free Demo Class</strong> or connect via <a href="#register" onclick="switchFormTab('student')" class="underline font-semibold text-amber-300 hover:text-amber-200">WhatsApp Support</a>!
   </div>
 
   <!-- NAVIGATION BAR -->
@@ -82,6 +81,7 @@
           <a href="#home" class="hover:text-indigo-800 transition">Home</a>
           <a href="#services" class="hover:text-indigo-800 transition">Services</a>
           <a href="#subjects" class="hover:text-indigo-800 transition">Subjects &amp; Exams</a>
+          <a href="#school-vacancy-form-card" class="hover:text-indigo-800 transition">Schools</a>
           <a href="#school-vacancies" class="hover:text-indigo-800 transition">Vacancies &amp; Tuition</a>
           <a href="#pricing" class="hover:text-indigo-800 transition">Fees &amp; Earnings</a>
           <a href="#teacher-corner" class="inline-flex items-center gap-1.5 text-indigo-900 font-semibold bg-amber-100/80 hover:bg-amber-200/80 px-3 py-1.5 rounded-lg transition">
@@ -99,7 +99,7 @@
           </a>
         </div>
 
-        <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+        <button type="button" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 focus:outline-none">
           <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -114,13 +114,14 @@
       <a href="#home" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Home</a>
       <a href="#services" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Services</a>
       <a href="#subjects" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Subjects, Sainik/Navodaya &amp; Fields</a>
+      <a href="#school-vacancy-form-card" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-indigo-950 bg-indigo-50/80">🏫 Schools (Post Vacancy)</a>
       <a href="#school-vacancies" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">School Vacancies &amp; Online Tuition Board</a>
       <a href="#pricing" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Fees, Test Series &amp; Earning Plans</a>
       <a href="#teacher-corner" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-bold text-indigo-950 bg-amber-50 border border-amber-200">✨ Teacher Career Corner (Resume &amp; Interview)</a>
       <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Google Drive Hub &amp; FAQ</a>
       <div class="pt-3 grid grid-cols-2 gap-3">
         <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="mobile-link text-center bg-indigo-900 text-white font-semibold py-3 rounded-xl text-sm">Free Material (Drive)</a>
-        <a href="https://wa.me/919306088260?text=Hello%20ShikshakSetu%20(%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%95%E0%A4%B8%E0%A5%87%E0%A4%A4%E0%A5%81)!%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" class="mobile-link text-center bg-emerald-600 text-white font-semibold py-3 rounded-xl text-sm">WhatsApp Us</a>
+        <a href="#register" onclick="switchFormTab('student')" class="mobile-link text-center bg-emerald-600 text-white font-semibold py-3 rounded-xl text-sm">WhatsApp Support</a>
       </div>
     </div>
   </header>
@@ -160,8 +161,8 @@
               <p class="text-xs sm:text-sm text-slate-500">School to Sainik/Navodaya</p>
             </div>
             <div>
-              <p class="font-display font-extrabold text-xl sm:text-2xl text-indigo-950">Self-Update</p>
-              <p class="text-xs sm:text-sm text-slate-500">Vacancies &amp; Tuition Board</p>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-indigo-950">Direct Apply</p>
+              <p class="text-xs sm:text-sm text-slate-500">School &amp; Board Updates</p>
             </div>
             <div>
               <p class="font-display font-extrabold text-xl sm:text-2xl text-emerald-700">Drive Hub</p>
@@ -187,8 +188,8 @@
               <div class="flex items-start gap-4 p-4 rounded-2xl bg-amber-50/80 border border-amber-200/70">
                 <div class="w-10 h-10 rounded-xl bg-amber-500 text-indigo-950 flex items-center justify-center font-bold shrink-0">2</div>
                 <div>
-                  <h3 class="font-bold text-indigo-950 text-sm sm:text-base">School Vacancies &amp; Online Tuition Offers</h3>
-                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Self-update board to add, edit, or remove school vacancies &amp; online tuition offers, plus WhatsApp posting.</p>
+                  <h3 class="font-bold text-indigo-950 text-sm sm:text-base">School Vacancies &amp; Direct Apply</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Self-update board for vacancies &amp; online tuition offers, plus direct school application links where provided.</p>
                 </div>
               </div>
               <div class="flex items-start gap-4 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
@@ -263,9 +264,9 @@
             <a href="#register" onclick="selectModeAndScroll('Online Tuition')" class="inline-flex items-center text-sm font-bold text-amber-400 hover:text-amber-300 transition">
               Book Online Demo →
             </a>
-            <a href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Test%20Series%20aur%20Online%20Tuition%20Offer%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-bold text-emerald-300 hover:text-emerald-200 transition">
+            <button type="button" onclick="prepareSupportInquiry('Paid Test Series & Online Tuition Offer')" class="inline-flex items-center text-sm font-bold text-emerald-300 hover:text-emerald-200 transition">
               Paid Test Series →
-            </a>
+            </button>
           </div>
         </div>
 
@@ -281,7 +282,7 @@
               From languages, yoga, music, art, and coding to school vacancies, self-updated listings, resume building, and interview prep.
             </p>
             <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
-              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> School Vacancy Self-Update Board</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> School Vacancy Board &amp; Direct Apply</li>
               <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Free Teacher Resume Maker &amp; Interview Tips</li>
               <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Spoken English, Yoga, Music, Art &amp; Coding</li>
             </ul>
@@ -306,22 +307,22 @@
       </div>
 
       <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" id="category-filters">
-        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-900 text-white shadow-sm transition">
+        <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-900 text-white shadow-sm transition">
           All Fields
         </button>
-        <button data-filter="school" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+        <button type="button" data-filter="school" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
           School Academics (Class 1–12)
         </button>
-        <button data-filter="competitive" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+        <button type="button" data-filter="competitive" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
           Sainik School, Navodaya &amp; Exams
         </button>
-        <button data-filter="languages" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+        <button type="button" data-filter="languages" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
           Spoken English &amp; Languages
         </button>
-        <button data-filter="creative" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+        <button type="button" data-filter="creative" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
           Music, Art &amp; Yoga
         </button>
-        <button data-filter="tech" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+        <button type="button" data-filter="tech" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
           Coding &amp; Digital Skills
         </button>
       </div>
@@ -337,7 +338,7 @@
         <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Schools, Vacancies &amp; Online Tuition Offers</span>
         <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-2">School Job Vacancies &amp; Self-Update Board</h2>
         <p class="text-slate-600 mt-3 text-sm sm:text-base">
-          Schools and tutors can add, edit/update, or remove vacancies and online tuition offers on the interactive board below, or post directly to <strong>+91 93060 88260</strong> via WhatsApp.
+          Add, edit/update, or remove vacancies and online tuition offers on the interactive board below. Where a school provides a direct application/contact link, teachers can use <strong>Direct Apply to School</strong>.
         </p>
       </div>
 
@@ -350,12 +351,12 @@
             </span>
             <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-950">Add / Edit School Vacancy or Online Tuition Offer</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-              Update entries right here (saved in your browser) and send formatted details directly to WhatsApp (<strong>+91 93060 88260</strong>).
+              Update entries right here (saved in your browser) and prepare formatted details for <strong>WhatsApp Support</strong> or a direct school link.
             </p>
           </div>
-          <a href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Online%20Tuition%20Offer%20%2F%20School%20Vacancy%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl text-center transition shrink-0">
-            Online Tuition Offer (WhatsApp)
-          </a>
+          <button type="button" onclick="prepareSupportInquiry('Online Tuition Offer / School Vacancy')" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl text-center transition shrink-0">
+            Online Tuition Offer (WhatsApp Support)
+          </button>
         </div>
 
         <form id="self-board-form" class="space-y-4">
@@ -371,11 +372,11 @@
             </div>
             <div>
               <label for="board-org" class="block text-xs font-bold text-slate-700 mb-1">School / Teacher / Batch Name *</label>
-              <input type="text" id="board-org" required placeholder="e.g., Global Indus / Online English Batch" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <input type="text" id="board-org" required placeholder="e.g., Modern Public School / Online Batch" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
             </div>
             <div>
               <label for="board-location" class="block text-xs font-bold text-slate-700 mb-1">Location / Online Mode *</label>
-              <input type="text" id="board-location" required placeholder="e.g., Kotkasim / Rewari / Live Online" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <input type="text" id="board-location" required placeholder="e.g., Rewari / Haryana / Live Online" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
             </div>
             <div>
               <label for="board-subjects" class="block text-xs font-bold text-slate-700 mb-1">Subjects, Classes &amp; Offer *</label>
@@ -383,9 +384,15 @@
             </div>
           </div>
 
-          <div>
-            <label for="board-notes" class="block text-xs font-bold text-slate-700 mb-1">Salary / Fee Offer &amp; Contact Notes</label>
-            <input type="text" id="board-notes" placeholder="e.g., Special online tuition offer / Salary details / Contact info" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="board-notes" class="block text-xs font-bold text-slate-700 mb-1">Salary / Fee Offer &amp; Notes</label>
+              <input type="text" id="board-notes" placeholder="e.g., Special online tuition offer / Salary details" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label for="board-apply-url" class="block text-xs font-bold text-slate-700 mb-1">Direct School Apply / Form Link (Optional)</label>
+              <input type="url" id="board-apply-url" placeholder="https://school-website.edu.in/careers" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -395,10 +402,11 @@
             <button type="button" id="board-clear-btn" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
               Clear Form
             </button>
-            <a id="board-wa-btn" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20School%20Vacancy%20%2F%20Online%20Tuition%20Offer%20update%20karna%20hai." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition">
-              Send Update to WhatsApp
-            </a>
+            <button type="button" id="board-support-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition">
+              Prepare WhatsApp Support Message
+            </button>
           </div>
+          <p id="board-status-msg" class="hidden text-xs font-semibold text-emerald-800 bg-emerald-100/80 border border-emerald-200 rounded-xl px-4 py-2.5"></p>
         </form>
 
         <div id="self-board-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
@@ -406,16 +414,16 @@
 
       <!-- Vacancy Category Filter Pills -->
       <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" id="vacancy-filters">
-        <button data-vfilter="all" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-900 text-white shadow-sm transition">
+        <button type="button" data-vfilter="all" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-900 text-white shadow-sm transition">
           All Featured Vacancies
         </button>
-        <button data-vfilter="primary" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+        <button type="button" data-vfilter="primary" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
           Pre-Primary &amp; Primary
         </button>
-        <button data-vfilter="tgt-pgt" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+        <button type="button" data-vfilter="tgt-pgt" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
           TGT &amp; PGT (Classes 6–12)
         </button>
-        <button data-vfilter="specialist" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+        <button type="button" data-vfilter="specialist" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
           Specialists &amp; Online Faculty
         </button>
       </div>
@@ -424,14 +432,14 @@
       <div id="vacancies-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14"></div>
 
       <!-- Post a School Job Vacancy Form Card -->
-      <div class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-lg max-w-4xl mx-auto">
+      <div id="school-vacancy-form-card" class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-lg max-w-4xl mx-auto">
         <div class="border-b border-slate-200 pb-4 mb-6">
           <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">
             For Schools &amp; Principals
           </span>
-          <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-950">Post a School Job Vacancy via WhatsApp</h3>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-950">Post a School Job Vacancy via WhatsApp Support</h3>
           <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Share your opening details below—it formats a message straight to ShikshakSetu (शिक्षकसेतु) WhatsApp (<strong>+91 93060 88260</strong>) so we can review, publish, and share suitable teacher profiles.
+            Share your opening details below—it formats a clean application/vacancy note for <strong>WhatsApp Support</strong> and lets schools include a direct application link or email.
           </p>
         </div>
 
@@ -443,18 +451,18 @@
             </div>
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1">Contact Person &amp; Role *</label>
-              <input type="text" name="contact_person" required placeholder="e.g., Rajesh Kumar (Principal)" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <input type="text" name="contact_person" required placeholder="e.g., School Hiring Desk / Principal" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">School Phone / WhatsApp Number *</label>
-              <input type="tel" name="school_phone" required placeholder="e.g., +91 93060 88260" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Direct School Apply Link or Email (Optional)</label>
+              <input type="text" name="direct_apply_target" placeholder="e.g., https://school-site.org/apply or hr@school.org" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
             </div>
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1">City, Area &amp; State *</label>
-              <input type="text" name="location" required placeholder="e.g., Kotkasim / Rewari, Haryana" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <input type="text" name="location" required placeholder="e.g., Rewari / Kotkasim, Haryana" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
             </div>
           </div>
 
@@ -499,19 +507,23 @@
           </div>
 
           <button type="submit" class="w-full bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-900/20 transition text-sm sm:text-base">
-            Send School Vacancy on WhatsApp (+91 93060 88260)
+            Prepare School Vacancy for WhatsApp Support
           </button>
         </form>
 
         <div id="vacancy-success-box" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950">
           <div class="flex items-start gap-3">
             <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">✓</div>
-            <div class="space-y-2">
+            <div class="space-y-2 w-full">
               <h4 id="vacancy-success-title" class="font-display font-bold text-lg">School Vacancy Details Ready!</h4>
               <p id="vacancy-success-message" class="text-sm text-emerald-800 leading-relaxed"></p>
+              <pre id="vacancy-formatted-preview" class="text-xs bg-white/90 border border-emerald-200 rounded-xl p-3 text-slate-700 whitespace-pre-wrap"></pre>
               <div class="pt-2 flex flex-wrap gap-3">
-                <a id="vacancy-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
-                  <span>Open WhatsApp to Post Vacancy</span>
+                <button type="button" id="vacancy-copy-btn" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                  <span>Copy Vacancy Message for WhatsApp Support</span>
+                </button>
+                <a id="vacancy-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 bg-indigo-900 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                  <span>Open Direct School Apply Link</span>
                 </a>
                 <button type="button" onclick="resetVacancyForm()" class="text-xs sm:text-sm font-semibold text-emerald-800 underline px-2 py-2">
                   Post Another Vacancy
@@ -573,7 +585,7 @@
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h4 class="font-bold text-indigo-950">Paid Test Series &amp; Sainik/Navodaya Pack</h4>
-                <p class="text-xs sm:text-sm text-slate-600">Mock sets, practice sheets &amp; exam guidance • <a href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Test%20Series%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer" class="text-indigo-800 font-semibold underline">Inquire on WhatsApp</a></p>
+                <p class="text-xs sm:text-sm text-slate-600">Mock sets, practice sheets &amp; exam guidance • <button type="button" onclick="prepareSupportInquiry('Paid Test Series & Sainik/Navodaya Pack')" class="text-indigo-800 font-semibold underline">Ask WhatsApp Support</button></p>
               </div>
               <div class="sm:text-right">
                 <span class="font-display font-extrabold text-xl text-indigo-900">₹999</span>
@@ -606,9 +618,9 @@
             </div>
 
             <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
-              <h4 class="font-bold text-amber-300 text-sm sm:text-base">3. Free Registration, Resume &amp; Vacancy Board</h4>
+              <h4 class="font-bold text-amber-300 text-sm sm:text-base">3. Free Registration, Resume &amp; Direct School Apply</h4>
               <p class="text-xs sm:text-sm text-indigo-100 mt-1">
-                Register free, build your resume, prepare for interviews, and explore school openings in one place.
+                Register free, build your resume, prepare for interviews, and apply directly where school links are provided.
               </p>
             </div>
           </div>
@@ -671,15 +683,15 @@
         <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Get Started in 60 Seconds</span>
         <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-2">Book a Tutor or Register as a Teacher</h2>
         <p class="text-slate-600 mt-2 text-sm sm:text-base">
-          Choose your tab below and fill in the form to send your request straight to WhatsApp (<strong>+91 93060 88260</strong>).
+          Choose your tab below and fill in the form to generate a clean inquiry summary for <strong>WhatsApp Support</strong>.
         </p>
       </div>
 
       <div class="grid grid-cols-2 bg-slate-200/80 p-1.5 rounded-2xl max-w-md mx-auto mb-8">
-        <button id="tab-student-btn" onclick="switchFormTab('student')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow transition">
+        <button type="button" id="tab-student-btn" onclick="switchFormTab('student')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow transition">
           🎓 I Want a Tutor / Demo
         </button>
-        <button id="tab-teacher-btn" onclick="switchFormTab('teacher')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-indigo-950 transition">
+        <button type="button" id="tab-teacher-btn" onclick="switchFormTab('teacher')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-indigo-950 transition">
           👩‍🏫 I Want to Teach &amp; Earn
         </button>
       </div>
@@ -688,7 +700,7 @@
         <form id="student-form" class="space-y-5">
           <div class="border-b border-slate-100 pb-4">
             <h3 class="font-display font-bold text-xl text-indigo-950">Book Your Free Demo Class / Test Series Inquiry</h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">Tell us what you want to learn, and we will connect you with the right tutor or test pack.</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Tell us what you want to learn, and prepare your request for WhatsApp Support.</p>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
@@ -697,8 +709,8 @@
               <input type="text" name="name" required placeholder="e.g., Priya Sharma" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
-              <input type="tel" name="phone" required placeholder="e.g., +91 93060 88260" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Contact / WhatsApp Handle *</label>
+              <input type="text" name="phone" required placeholder="e.g., WhatsApp / Phone for callback" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
             </div>
           </div>
 
@@ -719,11 +731,11 @@
 
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1">City &amp; Area / Locality *</label>
-            <input type="text" name="city" required placeholder="e.g., Kotkasim, Rewari, Jhajjar, Delhi NCR..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            <input type="text" name="city" required placeholder="e.g., Rewari, Haryana, Delhi NCR..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
           </div>
 
           <button type="submit" class="w-full bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-900/20 transition text-sm sm:text-base">
-            Confirm Free Demo / Inquiry Request
+            Prepare Free Demo / Inquiry for WhatsApp Support
           </button>
         </form>
 
@@ -736,11 +748,11 @@
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name *</label>
-              <input type="text" name="name" required placeholder="e.g., Poonam Kadian" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <input type="text" name="name" required placeholder="e.g., Educator Full Name" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
-              <input type="tel" name="phone" required placeholder="e.g., +91 93060 88260" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Contact / WhatsApp Handle *</label>
+              <input type="text" name="phone" required placeholder="e.g., WhatsApp / Phone for updates" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
             </div>
           </div>
 
@@ -766,25 +778,26 @@
             </div>
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1">Your City &amp; State *</label>
-              <input type="text" name="city" required placeholder="e.g., Rewari / Jhajjar, Haryana" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <input type="text" name="city" required placeholder="e.g., Rewari, Haryana" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
             </div>
           </div>
 
           <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-indigo-950 font-extrabold py-4 rounded-2xl shadow-lg transition text-sm sm:text-base">
-            Submit Teacher Application (Free)
+            Prepare Teacher Application (Free)
           </button>
         </form>
 
         <div id="form-success-box" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950">
           <div class="flex items-start gap-3">
             <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">✓</div>
-            <div class="space-y-2">
+            <div class="space-y-2 w-full">
               <h4 id="success-title" class="font-display font-bold text-lg">Thank You! Your Request is Ready.</h4>
               <p id="success-message" class="text-sm text-emerald-800 leading-relaxed"></p>
+              <pre id="success-formatted-text" class="text-xs bg-white/90 border border-emerald-200 rounded-xl p-3 text-slate-700 whitespace-pre-wrap"></pre>
               <div class="pt-2 flex flex-wrap gap-3">
-                <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
-                  <span>Send Directly on WhatsApp</span>
-                </a>
+                <button type="button" id="copy-inquiry-btn" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                  <span>Copy Message for WhatsApp Support</span>
+                </button>
                 <button type="button" onclick="resetForms()" class="text-xs sm:text-sm font-semibold text-emerald-800 underline px-2 py-2">
                   Submit Another Response
                 </button>
@@ -812,10 +825,10 @@
       </div>
 
       <div class="grid grid-cols-2 bg-slate-200/80 p-1.5 rounded-2xl max-w-lg mx-auto mb-10">
-        <button id="corner-tab-resume" onclick="switchCornerTab('resume')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow transition">
+        <button type="button" id="corner-tab-resume" onclick="switchCornerTab('resume')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow transition">
           📄 Instant Resume Maker
         </button>
-        <button id="corner-tab-interview" onclick="switchCornerTab('interview')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-indigo-950 transition">
+        <button type="button" id="corner-tab-interview" onclick="switchCornerTab('interview')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-indigo-950 transition">
           🎤 Interview &amp; Demo Prep
         </button>
       </div>
@@ -835,18 +848,18 @@
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
-              <input type="text" id="res-name" oninput="updateResumePreview()" placeholder="e.g., Sunita Yadav" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <input type="text" id="res-name" oninput="updateResumePreview()" placeholder="e.g., Ananya Sharma" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp *</label>
-              <input type="text" id="res-phone" oninput="updateResumePreview()" placeholder="e.g., +91 93060 88260" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Contact / WhatsApp *</label>
+              <input type="text" id="res-phone" oninput="updateResumePreview()" placeholder="e.g., Available via WhatsApp Support" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
-              <input type="email" id="res-email" oninput="updateResumePreview()" placeholder="e.g., educator@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email / Portfolio</label>
+              <input type="text" id="res-email" oninput="updateResumePreview()" placeholder="e.g., educator-profile@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">City &amp; State *</label>
@@ -900,8 +913,8 @@
                 <p id="prev-subjects" class="text-amber-700 font-bold text-sm sm:text-base mt-0.5">Subject / Teaching Field Specialist</p>
               </div>
               <div class="text-xs text-slate-600 sm:text-right space-y-0.5">
-                <p id="prev-phone">📞 +91 93060 88260</p>
-                <p id="prev-email">💬 WhatsApp: +91 93060 88260</p>
+                <p id="prev-phone">💬 Via WhatsApp Support</p>
+                <p id="prev-email">✉️ Educator Profile</p>
                 <p id="prev-city">📍 Your City, India</p>
               </div>
             </div>
@@ -955,26 +968,26 @@
             </button>
           </div>
           <p id="copy-resume-feedback" class="hidden text-xs font-semibold text-emerald-700 text-center">
-            ✓ Resume copied! You can paste it directly into WhatsApp.
+            ✓ Resume copied! You can paste it directly into WhatsApp Support or your application.
           </p>
         </div>
       </div>
 
       <div id="corner-panel-interview" class="hidden space-y-8">
         <div class="flex flex-wrap justify-center gap-2 sm:gap-3" id="interview-filters">
-          <button data-icat="all" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow-sm transition">
+          <button type="button" data-icat="all" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow-sm transition">
             All Questions (8)
           </button>
-          <button data-icat="general" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          <button type="button" data-icat="general" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
             General &amp; HR Questions
           </button>
-          <button data-icat="demo" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          <button type="button" data-icat="demo" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
             Demo Class &amp; Teaching Style
           </button>
-          <button data-icat="parents" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          <button type="button" data-icat="parents" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
             Parent &amp; Student Handling
           </button>
-          <button data-icat="online" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          <button type="button" data-icat="online" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
             Home &amp; Online Tuition
           </button>
         </div>
@@ -1042,11 +1055,11 @@
             <strong>ShikshakSetu (शिक्षकसेतु)</strong> connects dedicated educators, schools, and learners across India with free starter material on Google Drive, Sainik School &amp; Navodaya exam prep, paid test series, home/online tuition offers, and career tools.
           </p>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Whether you are a school updating vacancies, a parent booking a demo or test series, or a teacher preparing a resume and demo class, everything stays in one clear place.
+            Personal details are kept safe from public display, teacher career tools remain intact, and teachers can use direct school apply links whenever a school provides one.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <span class="bg-indigo-50 text-indigo-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-indigo-100">✓ Drive-Backed Free Material</span>
-            <span class="bg-amber-50 text-amber-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-amber-200">✓ Sainik/Navodaya &amp; Test Series</span>
+            <span class="bg-amber-50 text-amber-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-amber-200">✓ Direct Apply to School Support</span>
             <span class="bg-emerald-50 text-emerald-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-emerald-200">✓ Self-Update Vacancy &amp; Tuition Board</span>
           </div>
         </div>
@@ -1066,11 +1079,11 @@
 
           <details class="group bg-slate-50 rounded-2xl p-5 border border-slate-200/80 open:bg-amber-50/40 open:border-amber-300 transition">
             <summary class="font-bold text-sm sm:text-base text-indigo-950 cursor-pointer list-none flex justify-between items-center">
-              <span>How can schools update vacancies or post online tuition offers?</span>
+              <span>Can teachers apply directly to schools?</span>
               <span class="text-amber-600 font-bold text-lg group-open:rotate-45 transition">+</span>
             </summary>
             <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
-              Use the <strong>Self-Update Live Board</strong> under <em>School Vacancies &amp; Tuition</em> to add, edit/update, or remove listings, and tap <strong>Send Update to WhatsApp</strong> to share directly with <strong>+91 93060 88260</strong>.
+              Yes. Whenever a school vacancy includes a direct school application link or email, a <strong>Direct Apply to School</strong> action is provided while keeping personal details private.
             </p>
           </details>
 
@@ -1080,7 +1093,7 @@
               <span class="text-amber-600 font-bold text-lg group-open:rotate-45 transition">+</span>
             </summary>
             <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
-              Yes! You can explore Sainik School, Navodaya &amp; Olympiad prep in the subjects explorer and inquire about Paid Test Series or online tuition offers directly on WhatsApp.
+              Yes! You can explore Sainik School, Navodaya &amp; Olympiad prep in the subjects explorer and prepare a Paid Test Series or online tuition inquiry through WhatsApp Support.
             </p>
           </details>
         </div>
@@ -1108,6 +1121,7 @@
           <ul class="space-y-2 text-sm">
             <li><a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">Free Material &amp; Demo (Drive)</a></li>
             <li><a href="#subjects" class="hover:text-amber-400 transition">Subjects &amp; Sainik/Navodaya</a></li>
+            <li><a href="#school-vacancy-form-card" class="hover:text-amber-400 transition">Schools (Post Vacancy)</a></li>
             <li><a href="#school-vacancies" class="hover:text-amber-400 transition">Vacancies &amp; Online Tuition</a></li>
             <li><a href="#pricing" class="hover:text-amber-400 transition">Fees, Test Series &amp; Earnings</a></li>
             <li><a href="#teacher-corner" class="hover:text-amber-400 transition">Resume Maker &amp; Interview Prep</a></li>
@@ -1116,11 +1130,11 @@
         </div>
 
         <div>
-          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Contact Us</h4>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Support &amp; Hub</h4>
           <ul class="space-y-2 text-sm text-indigo-300">
             <li>📍 Serving All India (Online &amp; Home)</li>
-            <li>📞 <a href="tel:+919306088260" class="hover:text-amber-400 transition font-semibold text-white">+91 93060 88260</a></li>
-            <li>💬 <a href="https://wa.me/919306088260?text=Hello%20ShikshakSetu%20(%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%95%E0%A4%B8%E0%A5%87%E0%A4%A4%E0%A5%81)!" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">WhatsApp: +91 93060 88260</a></li>
+            <li>💬 <a href="#register" onclick="switchFormTab('student')" class="hover:text-amber-400 transition font-semibold text-white">WhatsApp Support Desk</a></li>
+            <li>🏫 <a href="#school-vacancy-form-card" class="hover:text-amber-400 transition">Direct School Vacancy Desk</a></li>
             <li>🕒 Mon – Sun: 9:00 AM – 8:00 PM</li>
           </ul>
         </div>
@@ -1133,16 +1147,37 @@
     </div>
   </footer>
 
-  <!-- FLOATING WHATSAPP QUICK BUTTON -->
-  <a href="https://wa.me/919306088260?text=Hello%20ShikshakSetu%20(%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%95%E0%A4%B8%E0%A5%87%E0%A4%A4%E0%A5%81)!%20I%20would%20like%20to%20inquire%20about%20tuition%20%2F%20test%20series%20%2F%20vacancy." target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp" class="fixed bottom-5 right-5 z-30 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-3 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm transition transform hover:scale-105">
-    <span>💬 WhatsApp: 93060 88260</span>
+  <!-- FLOATING WHATSAPP SUPPORT QUICK BUTTON -->
+  <a href="#register" onclick="switchFormTab('student')" title="WhatsApp Support" class="fixed bottom-5 right-5 z-30 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-3 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm transition transform hover:scale-105">
+    <span>💬 WhatsApp Support</span>
   </a>
 
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
-    const FOUNDER_WHATSAPP = "919306088260";
     const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link";
+
+    function copyPlainText(text, onDone) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (onDone) onDone();
+        }).catch(() => {
+          fallbackCopy(text, onDone);
+        });
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      if (onDone) onDone();
+    }
 
     // 1. Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -1150,17 +1185,34 @@
     const menuIconOpen = document.getElementById('menu-icon-open');
     const menuIconClose = document.getElementById('menu-icon-close');
 
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-      menuIconOpen.classList.toggle('hidden');
-      menuIconClose.classList.toggle('hidden');
-    });
+    function setMobileMenuState(isOpen) {
+      if (!mobileMenu) return;
+      mobileMenu.classList.toggle('hidden', !isOpen);
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      if (menuIconOpen) menuIconOpen.classList.toggle('hidden', isOpen);
+      if (menuIconClose) menuIconClose.classList.toggle('hidden', !isOpen);
+    }
+
+    function toggleMobileMenu() {
+      if (!mobileMenu) return;
+      setMobileMenuState(mobileMenu.classList.contains('hidden'));
+    }
+
+    function closeMobileMenu() {
+      setMobileMenuState(false);
+    }
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleMobileMenu();
+      });
+    }
 
     document.querySelectorAll('.mobile-link').forEach(link => {
       link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        menuIconOpen.classList.remove('hidden');
-        menuIconClose.classList.add('hidden');
+        closeMobileMenu();
       });
     });
 
@@ -1234,6 +1286,13 @@
     const subjectsGrid = document.getElementById('subjects-grid');
     const filterButtons = document.querySelectorAll('.filter-btn');
 
+    function prepareSupportInquiry(topicLabel) {
+      switchFormTab('student');
+      const input = document.getElementById('student-subject-input');
+      if (input) input.value = topicLabel;
+      document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+    }
+
     function renderSubjects(filter = 'all') {
       subjectsGrid.innerHTML = '';
       const filtered = filter === 'all'
@@ -1241,7 +1300,6 @@
         : subjectsData.filter(item => item.category === filter);
 
       filtered.forEach(item => {
-        const testSeriesUrl = `https://wa.me/${FOUNDER_WHATSAPP}?text=${encodeURIComponent(`Namaste ShikshakSetu, mujhe [${item.title}] ke liye Paid Test Series / Demo / Tuition ki jankari chahiye.`)}`;
         const card = document.createElement('div');
         card.className = 'bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between';
         card.innerHTML = `
@@ -1254,13 +1312,13 @@
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">${item.desc}</p>
           </div>
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <button onclick="bookSpecificSubject('${item.title.replace(/'/g, "\\'")}')" class="text-xs sm:text-sm font-bold text-indigo-900 hover:text-amber-600 transition">
+            <button type="button" onclick="bookSpecificSubject('${item.title.replace(/'/g, "\\'")}')" class="text-xs sm:text-sm font-bold text-indigo-900 hover:text-amber-600 transition">
               Book Demo →
             </button>
-            <a href="${testSeriesUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 transition">
+            <button type="button" onclick="prepareSupportInquiry('${item.title.replace(/'/g, "\\'")} — Test Series / Offer')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 transition">
               Test Series / Offer
-            </a>
-            <button onclick="teachSpecificSubject('${item.title.replace(/'/g, "\\'")}')" class="text-xs font-semibold text-slate-500 hover:text-indigo-900 transition">
+            </button>
+            <button type="button" onclick="teachSpecificSubject('${item.title.replace(/'/g, "\\'")}')" class="text-xs font-semibold text-slate-500 hover:text-indigo-900 transition">
               Teach This
             </button>
           </div>
@@ -1284,21 +1342,23 @@
     renderSubjects('all');
 
     // 2A. Self-Update School Vacancy & Online Tuition Offer Board
-    const SELF_BOARD_KEY = "shikshaksetu_self_board_v1";
+    const SELF_BOARD_KEY = "shikshaksetu_self_board_v2";
     const defaultBoardItems = [
       {
         type: "School Vacancy",
         org: "Partner School Opening",
-        location: "Kotkasim / Nearby NCR",
+        location: "Rewari / Haryana",
         subjects: "PRT / TGT English & Science",
-        notes: "Schools can edit/update this vacancy or add a new opening anytime."
+        notes: "Schools can edit/update this vacancy or add a direct apply link anytime.",
+        applyUrl: ""
       },
       {
         type: "Online Tuition Offer",
         org: "ShikshakSetu Online Tuition",
         location: "Live Online (Pan-India)",
         subjects: "Classes 6–10 & Sainik / Navodaya Prep",
-        notes: "Free demo class + special online tuition offer & test series guidance."
+        notes: "Free demo class + special online tuition offer & test series guidance.",
+        applyUrl: ""
       }
     ];
 
@@ -1309,9 +1369,11 @@
     const boardLocation = document.getElementById('board-location');
     const boardSubjects = document.getElementById('board-subjects');
     const boardNotes = document.getElementById('board-notes');
+    const boardApplyUrl = document.getElementById('board-apply-url');
     const boardSaveBtn = document.getElementById('board-save-btn');
     const boardClearBtn = document.getElementById('board-clear-btn');
-    const boardWaBtn = document.getElementById('board-wa-btn');
+    const boardSupportBtn = document.getElementById('board-support-btn');
+    const boardStatusMsg = document.getElementById('board-status-msg');
     const selfBoardList = document.getElementById('self-board-list');
 
     function loadBoardItems() {
@@ -1331,14 +1393,21 @@
       } catch (e) {}
     }
 
-    function syncBoardWaLink() {
-      const text =
-        `Namaste ShikshakSetu (${boardType.value})\n` +
+    function showBoardStatus(msg) {
+      boardStatusMsg.textContent = msg;
+      boardStatusMsg.classList.remove('hidden');
+      setTimeout(() => boardStatusMsg.classList.add('hidden'), 3500);
+    }
+
+    function buildBoardSummaryText() {
+      return (
+        `ShikshakSetu (शिक्षकसेतु) — ${boardType.value}\n` +
         `Name: ${boardOrg.value.trim() || '-'}\n` +
         `Location/Mode: ${boardLocation.value.trim() || '-'}\n` +
         `Subjects/Offer: ${boardSubjects.value.trim() || '-'}\n` +
-        `Notes: ${boardNotes.value.trim() || '-'}`;
-      boardWaBtn.href = `https://wa.me/${FOUNDER_WHATSAPP}?text=${encodeURIComponent(text)}`;
+        `Notes: ${boardNotes.value.trim() || '-'}\n` +
+        `Direct Apply Link: ${boardApplyUrl.value.trim() || 'Via WhatsApp Support'}`
+      );
     }
 
     function renderSelfBoard() {
@@ -1350,9 +1419,11 @@
       }
 
       items.forEach((item, idx) => {
-        const waInquiry = encodeURIComponent(
-          `Namaste ShikshakSetu, mujhe [${item.type}] ${item.org} (${item.subjects}) ke baare mein baat karni hai.`
-        );
+        const hasDirectLink = Boolean(item.applyUrl && /^https?:\/\//i.test(item.applyUrl.trim()));
+        const actionHtml = hasDirectLink
+          ? `<a href="${item.applyUrl.trim()}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg transition">Direct Apply to School</a>`
+          : `<button type="button" onclick="prepareSupportInquiry('${String(item.type + ': ' + item.org).replace(/'/g, "\\'")}')" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg transition">WhatsApp Support</button>`;
+
         const card = document.createElement('div');
         card.className = 'bg-white rounded-2xl p-4 border border-amber-200 shadow-sm flex flex-col justify-between';
         card.innerHTML = `
@@ -1370,9 +1441,7 @@
             <button type="button" data-action="delete" data-idx="${idx}" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 rounded-lg transition">
               Remove
             </button>
-            <a href="https://wa.me/${FOUNDER_WHATSAPP}?text=${waInquiry}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg transition">
-              WhatsApp
-            </a>
+            ${actionHtml}
           </div>
         `;
         selfBoardList.appendChild(card);
@@ -1389,8 +1458,8 @@
           boardLocation.value = current.location || '';
           boardSubjects.value = current.subjects || '';
           boardNotes.value = current.notes || '';
+          boardApplyUrl.value = current.applyUrl || '';
           boardSaveBtn.textContent = 'Update Listing';
-          syncBoardWaLink();
           boardForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
       });
@@ -1405,9 +1474,10 @@
       });
     }
 
-    [boardType, boardOrg, boardLocation, boardSubjects, boardNotes].forEach(el => {
-      el.addEventListener('input', syncBoardWaLink);
-      el.addEventListener('change', syncBoardWaLink);
+    boardSupportBtn.addEventListener('click', () => {
+      copyPlainText(buildBoardSummaryText(), () => {
+        showBoardStatus('✓ Formatted update copied for WhatsApp Support.');
+      });
     });
 
     boardForm.addEventListener('submit', e => {
@@ -1418,7 +1488,8 @@
         org: boardOrg.value.trim(),
         location: boardLocation.value.trim(),
         subjects: boardSubjects.value.trim(),
-        notes: boardNotes.value.trim()
+        notes: boardNotes.value.trim(),
+        applyUrl: boardApplyUrl.value.trim()
       };
       if (boardEditIndex.value !== '' && items[Number(boardEditIndex.value)]) {
         items[Number(boardEditIndex.value)] = entry;
@@ -1430,20 +1501,18 @@
       boardEditIndex.value = '';
       boardSaveBtn.textContent = 'Save & Update Board';
       boardForm.reset();
-      syncBoardWaLink();
+      showBoardStatus('✓ Board updated successfully.');
     });
 
     boardClearBtn.addEventListener('click', () => {
       boardEditIndex.value = '';
       boardSaveBtn.textContent = 'Save & Update Board';
       boardForm.reset();
-      syncBoardWaLink();
     });
 
     renderSelfBoard();
-    syncBoardWaLink();
 
-    // 2B. Featured School Job Vacancies & WhatsApp Apply
+    // 2B. Featured School Job Vacancies & Direct Apply to School
     const vacanciesData = [
       {
         id: "prt-english-evs",
@@ -1455,7 +1524,8 @@
         location: "Rewari, Haryana",
         classLevel: "Classes 1 – 5",
         qualification: "B.A. / B.Sc. with B.Ed. or D.El.Ed.",
-        salary: "₹16,000 – ₹22,000 / month"
+        salary: "₹16,000 – ₹22,000 / month",
+        directApplyUrl: ""
       },
       {
         id: "tgt-maths-science",
@@ -1467,7 +1537,8 @@
         location: "Gurugram & Nearby NCR",
         classLevel: "Classes 6 – 10",
         qualification: "B.Sc. / M.Sc. with B.Ed.",
-        salary: "₹24,000 – ₹34,000 / month"
+        salary: "₹24,000 – ₹34,000 / month",
+        directApplyUrl: ""
       },
       {
         id: "pgt-physics-chem",
@@ -1479,7 +1550,8 @@
         location: "Jaipur, Rajasthan",
         classLevel: "Classes 11 – 12",
         qualification: "M.Sc. Physics, B.Ed.",
-        salary: "₹30,000 – ₹45,000 / month"
+        salary: "₹30,000 – ₹45,000 / month",
+        directApplyUrl: ""
       },
       {
         id: "online-spoken-english",
@@ -1491,7 +1563,8 @@
         location: "Remote / Pan-India",
         classLevel: "School & College Learners",
         qualification: "Graduate / Fluent English Trainer",
-        salary: "₹15,000 – ₹25,000 / month"
+        salary: "₹15,000 – ₹25,000 / month",
+        directApplyUrl: ""
       },
       {
         id: "ntt-activity-teacher",
@@ -1503,7 +1576,8 @@
         location: "Rohtak, Haryana",
         classLevel: "Nursery – Class 2",
         qualification: "NTT / Diploma in Early Childhood & Art",
-        salary: "₹14,000 – ₹19,000 / month"
+        salary: "₹14,000 – ₹19,000 / month",
+        directApplyUrl: ""
       },
       {
         id: "computer-coding-mentor",
@@ -1515,7 +1589,8 @@
         location: "Bhiwani, Haryana",
         classLevel: "Classes 4 – 10",
         qualification: "BCA / B.Tech / PGDCA or Strong Coding Skills",
-        salary: "₹20,000 – ₹30,000 / month"
+        salary: "₹20,000 – ₹30,000 / month",
+        directApplyUrl: ""
       }
     ];
 
@@ -1531,10 +1606,10 @@
         : vacanciesData.filter(v => v.category === filter);
 
       filtered.forEach(job => {
-        const waApplyText = encodeURIComponent(
-          `Hello ShikshakSetu (शिक्षकसेतु)! I would like to apply for this school vacancy:\nRole: ${job.role}\nSchool: ${job.school}\nLocation: ${job.location}\nClass Level: ${job.classLevel}\nMode: ${job.mode}\nQualification Required: ${job.qualification}\nSalary: ${job.salary}`
-        );
-        const waApplyUrl = `https://wa.me/${FOUNDER_WHATSAPP}?text=${waApplyText}`;
+        const hasDirectUrl = Boolean(job.directApplyUrl && /^https?:\/\//i.test(job.directApplyUrl));
+        const ctaHtml = hasDirectUrl
+          ? `<a href="${job.directApplyUrl}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition">Direct Apply to School</a>`
+          : `<button type="button" onclick="prepareSupportInquiry('School Vacancy: ${job.role.replace(/'/g, "\\'")} (${job.school.replace(/'/g, "\\'")})')" class="w-full text-center bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition">Apply via WhatsApp Support</button>`;
 
         const card = document.createElement('div');
         card.className = 'bg-slate-50 rounded-2xl p-6 border border-slate-200/90 hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between';
@@ -1552,9 +1627,7 @@
               <p><strong class="text-slate-800">Salary:</strong> <span class="text-emerald-700 font-bold">${job.salary}</span></p>
             </div>
           </div>
-          <a href="${waApplyUrl}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition">
-            Apply via WhatsApp (+91 93060 88260)
-          </a>
+          ${ctaHtml}
         `;
         vacanciesGrid.appendChild(card);
       });
@@ -1576,6 +1649,9 @@
 
     const schoolVacancyForm = document.getElementById('school-vacancy-form');
     const vacancySuccessBox = document.getElementById('vacancy-success-box');
+    const vacancyCopyBtn = document.getElementById('vacancy-copy-btn');
+    const vacancyDirectLink = document.getElementById('vacancy-direct-link');
+    let latestVacancyMessage = '';
 
     if (schoolVacancyForm) {
       schoolVacancyForm.addEventListener('submit', function(e) {
@@ -1583,7 +1659,7 @@
         const data = new FormData(schoolVacancyForm);
         const schoolName = data.get('school_name');
         const contactPerson = data.get('contact_person');
-        const schoolPhone = data.get('school_phone');
+        const directTarget = (data.get('direct_apply_target') || '').trim();
         const location = data.get('location');
         const subject = data.get('subject');
         const classLevel = data.get('class_level');
@@ -1592,17 +1668,43 @@
         const salary = data.get('salary');
         const notes = data.get('notes') || 'None';
 
-        const waVacancyText = encodeURIComponent(
-          `Hello ShikshakSetu (शिक्षकसेतु)! We want to post a School Job Vacancy:\nSchool: ${schoolName}\nContact Person: ${contactPerson}\nContact Phone: ${schoolPhone}\nLocation: ${location}\nSubject(s): ${subject}\nClass Level: ${classLevel}\nWork Mode: ${workMode}\nQualification: ${qualification}\nSalary: ${salary}\nNotes: ${notes}`
-        );
+        latestVacancyMessage =
+          `ShikshakSetu (शिक्षकसेतु) — School Job Vacancy\n` +
+          `School: ${schoolName}\n` +
+          `Contact Desk: ${contactPerson}\n` +
+          `Direct Apply Link/Email: ${directTarget || 'Via WhatsApp Support'}\n` +
+          `Location: ${location}\n` +
+          `Subject(s): ${subject}\n` +
+          `Class Level: ${classLevel}\n` +
+          `Work Mode: ${workMode}\n` +
+          `Qualification: ${qualification}\n` +
+          `Salary: ${salary}\n` +
+          `Notes: ${notes}`;
 
         document.getElementById('vacancy-success-title').textContent = `Vacancy Ready for ${schoolName}!`;
         document.getElementById('vacancy-success-message').textContent =
-          `Your opening for ${subject} (${classLevel}, ${workMode}) in ${location} is formatted and ready to send to ShikshakSetu (शिक्षकसेतु) WhatsApp (+91 93060 88260).`;
-        document.getElementById('vacancy-whatsapp-link').href = `https://wa.me/${FOUNDER_WHATSAPP}?text=${waVacancyText}`;
+          `Your opening for ${subject} (${classLevel}, ${workMode}) in ${location} is formatted below. Copy it for WhatsApp Support or open the direct school apply link if provided.`;
+        document.getElementById('vacancy-formatted-preview').textContent = latestVacancyMessage;
+
+        if (/^https?:\/\//i.test(directTarget)) {
+          vacancyDirectLink.href = directTarget;
+          vacancyDirectLink.classList.remove('hidden');
+        } else {
+          vacancyDirectLink.classList.add('hidden');
+        }
 
         schoolVacancyForm.classList.add('hidden');
         vacancySuccessBox.classList.remove('hidden');
+      });
+    }
+
+    if (vacancyCopyBtn) {
+      vacancyCopyBtn.addEventListener('click', () => {
+        copyPlainText(latestVacancyMessage, () => {
+          const orig = vacancyCopyBtn.textContent;
+          vacancyCopyBtn.textContent = '✓ Copied for WhatsApp Support!';
+          setTimeout(() => { vacancyCopyBtn.textContent = orig; }, 2500);
+        });
       });
     }
 
@@ -1648,6 +1750,8 @@
     const studentForm = document.getElementById('student-form');
     const teacherForm = document.getElementById('teacher-form');
     const formSuccessBox = document.getElementById('form-success-box');
+    const copyInquiryBtn = document.getElementById('copy-inquiry-btn');
+    let latestInquiryText = '';
 
     function switchFormTab(tab) {
       formSuccessBox.classList.add('hidden');
@@ -1690,9 +1794,287 @@
 
     studentForm.addEventListener('submit', function(e) {
       e.preventDefault();
-      const formData = new Form
+      const formData = new FormData(studentForm);
+      const name = formData.get('name');
+      const subject = formData.get('subject');
+      const mode = formData.get('mode');
+      const city = formData.get('city');
+      const phone = formData.get('phone');
 
-      
-      
-    
-   
+      latestInquiryText =
+        `ShikshakSetu (शिक्षकसेतु) — Demo / Test Series Inquiry\n` +
+        `Name: ${name}\n` +
+        `Subject/Exam/Skill: ${subject}\n` +
+        `Mode: ${mode}\n` +
+        `City: ${city}\n` +
+        `Contact Note: ${phone}`;
+
+      document.getElementById('success-title').textContent = `Namaste ${name}! Your Request is Ready.`;
+      document.getElementById('success-message').textContent =
+        `We prepared your request for ${subject} (${mode}) in ${city}. Copy the message below for WhatsApp Support, or explore our Google Drive folder (${DRIVE_FOLDER_URL}) for free starter material.`;
+      document.getElementById('success-formatted-text').textContent = latestInquiryText;
+
+      studentForm.classList.add('hidden');
+      formSuccessBox.classList.remove('hidden');
+    });
+
+    teacherForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(teacherForm);
+      const name = formData.get('name');
+      const subjects = formData.get('subjects');
+      const mode = formData.get('teach_mode');
+      const city = formData.get('city');
+      const qual = formData.get('qualification');
+      const phone = formData.get('phone');
+
+      latestInquiryText =
+        `ShikshakSetu (शिक्षकसेतु) — Teacher Registration\n` +
+        `Name: ${name}\n` +
+        `Subjects/Skills: ${subjects}\n` +
+        `Mode: ${mode}\n` +
+        `Qualification: ${qual}\n` +
+        `City: ${city}\n` +
+        `Contact Note: ${phone}`;
+
+      document.getElementById('success-title').textContent = `Welcome aboard, ${name}!`;
+      document.getElementById('success-message').textContent =
+        `Your teacher profile for ${subjects} (${mode}) in ${city} is ready below. Copy it to send to WhatsApp Support.`;
+      document.getElementById('success-formatted-text').textContent = latestInquiryText;
+
+      teacherForm.classList.add('hidden');
+      formSuccessBox.classList.remove('hidden');
+    });
+
+    if (copyInquiryBtn) {
+      copyInquiryBtn.addEventListener('click', () => {
+        copyPlainText(latestInquiryText, () => {
+          const orig = copyInquiryBtn.textContent;
+          copyInquiryBtn.textContent = '✓ Copied for WhatsApp Support!';
+          setTimeout(() => { copyInquiryBtn.textContent = orig; }, 2500);
+        });
+      });
+    }
+
+    function resetForms() {
+      studentForm.reset();
+      teacherForm.reset();
+      switchFormTab('student');
+    }
+
+    // 5. Teacher Career Corner: Resume Maker & Interview Prep
+    function switchCornerTab(tab) {
+      const resumeBtn = document.getElementById('corner-tab-resume');
+      const interviewBtn = document.getElementById('corner-tab-interview');
+      const resumePanel = document.getElementById('corner-panel-resume');
+      const interviewPanel = document.getElementById('corner-panel-interview');
+
+      if (tab === 'resume') {
+        resumePanel.classList.remove('hidden');
+        interviewPanel.classList.add('hidden');
+        resumeBtn.classList.add('bg-indigo-900', 'text-white', 'shadow');
+        resumeBtn.classList.remove('text-slate-700');
+        interviewBtn.classList.remove('bg-indigo-900', 'text-white', 'shadow');
+        interviewBtn.classList.add('text-slate-700');
+      } else {
+        interviewPanel.classList.remove('hidden');
+        resumePanel.classList.add('hidden');
+        interviewBtn.classList.add('bg-indigo-900', 'text-white', 'shadow');
+        interviewBtn.classList.remove('text-slate-700');
+        resumeBtn.classList.remove('bg-indigo-900', 'text-white', 'shadow');
+        resumeBtn.classList.add('text-slate-700');
+      }
+    }
+
+    function updateResumePreview() {
+      const name = document.getElementById('res-name').value.trim() || 'Your Full Name';
+      const phone = document.getElementById('res-phone').value.trim() || 'Available via WhatsApp Support';
+      const email = document.getElementById('res-email').value.trim() || 'Educator Profile';
+      const city = document.getElementById('res-city').value.trim() || 'Your City, India';
+      const qual = document.getElementById('res-qual').value.trim() || 'Graduate / Post-Graduate / Certified';
+      const exp = document.getElementById('res-exp').value.trim() || 'Experienced Educator';
+      const subjects = document.getElementById('res-subjects').value.trim() || 'Subject / Teaching Field Specialist';
+      const mode = document.getElementById('res-mode').value;
+      const bio = document.getElementById('res-bio').value.trim() ||
+        'Dedicated and patient educator passionate about building strong fundamentals, boosting student confidence, and making complex topics simple and enjoyable through interactive lessons.';
+      const skillsRaw = document.getElementById('res-skills').value.trim();
+
+      document.getElementById('prev-name').textContent = name;
+      document.getElementById('prev-phone').textContent = `💬 ${phone}`;
+      document.getElementById('prev-email').textContent = email.includes('@') ? `✉️ ${email}` : `📌 ${email}`;
+      document.getElementById('prev-city').textContent = `📍 ${city}`;
+      document.getElementById('prev-qual').textContent = qual;
+      document.getElementById('prev-exp').textContent = exp;
+      document.getElementById('prev-subjects').textContent = subjects;
+      document.getElementById('prev-mode').textContent = mode;
+      document.getElementById('prev-bio').textContent = bio;
+
+      const skillsContainer = document.getElementById('prev-skills');
+      const skillsList = skillsRaw
+        ? skillsRaw.split(',').map(s => s.trim()).filter(Boolean)
+        : ['Concept Clarity', '1-on-1 Mentoring', 'Exam Preparation', 'Student Engagement'];
+
+      skillsContainer.innerHTML = skillsList
+        .map(skill => `<span class="bg-indigo-50 text-indigo-900 border border-indigo-100 text-xs font-semibold px-3 py-1 rounded-lg">${skill}</span>`)
+        .join('');
+    }
+
+    function fillSampleResume() {
+      document.getElementById('res-name').value = 'Ananya Sharma';
+      document.getElementById('res-phone').value = 'Via WhatsApp Support';
+      document.getElementById('res-email').value = 'ananya.educator@example.com';
+      document.getElementById('res-city').value = 'Rewari, Haryana';
+      document.getElementById('res-qual').value = 'M.A., B.Ed.';
+      document.getElementById('res-exp').value = '4 Years Teaching Experience';
+      document.getElementById('res-subjects').value = 'English & Social Science (Class 6–10) & Sainik/Navodaya Prep';
+      document.getElementById('res-mode').value = 'Home Tuition & Online Classes';
+      document.getElementById('res-skills').value = 'CBSE Syllabus, Concept Clarity, Weekly Tests, Doubt Solving, Patient Mentoring';
+      document.getElementById('res-bio').value = 'Passionate educator helping students build strong fundamentals, exam confidence, and clear concepts through structured practice and personal guidance.';
+      updateResumePreview();
+    }
+
+    function copyResumeText() {
+      const name = document.getElementById('prev-name').textContent;
+      const subjects = document.getElementById('prev-subjects').textContent;
+      const phone = document.getElementById('prev-phone').textContent;
+      const email = document.getElementById('prev-email').textContent;
+      const city = document.getElementById('prev-city').textContent;
+      const qual = document.getElementById('prev-qual').textContent;
+      const exp = document.getElementById('prev-exp').textContent;
+      const mode = document.getElementById('prev-mode').textContent;
+      const bio = document.getElementById('prev-bio').textContent;
+      const skills = Array.from(document.querySelectorAll('#prev-skills span')).map(el => el.textContent).join(', ');
+
+      const formattedText = `TEACHER PROFILE — SHIKSHAKSETU (शिक्षकसेतु)\n----------------------------------------------\nName: ${name}\nField / Subjects: ${subjects}\n${phone} | ${email} | ${city}\nQualification: ${qual}\nExperience: ${exp}\nMode: ${mode}\nKey Skills: ${skills}\n\nAbout Me:\n${bio}`;
+
+      copyPlainText(formattedText, () => {
+        const feedback = document.getElementById('copy-resume-feedback');
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 3500);
+      });
+    }
+
+    const interviewQuestions = [
+      {
+        category: 'general',
+        tag: 'General & HR',
+        question: 'Tell us about yourself and why you enjoy teaching.',
+        why: 'Schools and parents want to see warmth, clear communication, and genuine passion—not just degrees.',
+        answer: 'I am a dedicated educator specializing in [Your Subject/Skill] with [X years / strong passion] for mentoring learners. I enjoy teaching because seeing a student go from confused to confident gives me real satisfaction. My focus is always on explaining concepts in simple, everyday language rather than rote memorization.'
+      },
+      {
+        category: 'demo',
+        tag: 'Demo Class & Style',
+        question: 'How do you explain a difficult topic to a weak or shy student?',
+        why: 'Parents often hire home or online tutors specifically because their child hesitates to ask questions in a crowded classroom.',
+        answer: 'First, I create a friendly, judgment-free environment so the student feels safe making mistakes. I break the topic into small, step-by-step parts, connect it to a real-life example they already know, and ask them to solve one easy question with me before moving to harder ones.'
+      },
+      {
+        category: 'parents',
+        tag: 'Parent Handling',
+        question: 'How do you keep parents updated about their child’s progress?',
+        why: 'Parents want reassurance that their time and tuition fees are producing visible improvement.',
+        answer: 'I conduct a short weekly revision test or oral check every Saturday and share a 2-minute update with parents highlighting what improved and which topic we will focus on next week. Clear communication builds trust.'
+      },
+      {
+        category: 'online',
+        tag: 'Online & Home Tuition',
+        question: 'How do you keep students attentive during online classes?',
+        why: 'Interviewers want to ensure your online sessions are interactive rather than a one-way lecture.',
+        answer: 'I keep online classes interactive by asking a quick question every 5–7 minutes, using digital notes or screen-sharing for diagrams, and giving short 10-minute practice tasks right during the session so the student stays actively involved.'
+      },
+      {
+        category: 'general',
+        tag: 'General & HR',
+        question: 'What if you are a fresher or switching into teaching from another field?',
+        why: 'Many skilled professionals, homemakers, and graduates make wonderful tutors when they highlight practical knowledge.',
+        answer: 'While I am starting my formal tutoring journey, my strong command over [Your Subject/Skill] and my patience allow me to explain concepts clearly. I prepare structured lesson plans before every class and offer a free demo session so parents can judge my teaching quality firsthand.'
+      },
+      {
+        category: 'demo',
+        tag: 'Demo Class & Style',
+        question: 'How do you structure a typical 45-to-60-minute tuition class?',
+        why: 'A structured routine shows professionalism and time management.',
+        answer: 'I divide each hour into three parts: the first 10 minutes for quick revision and homework doubts, the next 30 minutes for learning the new concept with examples, and the final 15 minutes for guided practice questions so the student remembers what they learned.'
+      },
+      {
+        category: 'parents',
+        tag: 'Parent Handling',
+        question: 'What do you do if a student is not completing homework regularly?',
+        why: 'Tests how calmly and constructively you handle discipline without losing patience.',
+        answer: 'Instead of scolding, I first check if the homework felt too difficult or overwhelming. I break assignments into smaller daily targets of 15–20 minutes and praise them when they complete it on time, which naturally builds a consistent study habit.'
+      },
+      {
+        category: 'online',
+        tag: 'Online & Home Tuition',
+        question: 'What setup do you use for online tuition from home?',
+        why: 'Confirms you are reliable and ready to conduct smooth classes without technical interruptions.',
+        answer: 'I teach from a quiet, well-lit corner at home with a stable internet connection, smartphone/laptop stand, and clear audio. I also share PDF notes and practice worksheets for easy revision.'
+      }
+    ];
+
+    const interviewListEl = document.getElementById('interview-questions-list');
+    const icatButtons = document.querySelectorAll('.icat-btn');
+
+    function renderInterviewQuestions(cat = 'all') {
+      interviewListEl.innerHTML = '';
+      const filtered = cat === 'all'
+        ? interviewQuestions
+        : interviewQuestions.filter(q => q.category === cat);
+
+      filtered.forEach((item, index) => {
+        const card = document.createElement('details');
+        card.className = 'group bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm open:border-indigo-400 open:shadow-md transition';
+        if (index === 0) card.open = true;
+
+        card.innerHTML = `
+          <summary class="cursor-pointer list-none flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-800 px-2.5 py-0.5 rounded-full mb-1.5">${item.tag}</span>
+              <h4 class="font-display font-bold text-base sm:text-lg text-indigo-950">${item.question}</h4>
+            </div>
+            <span class="w-8 h-8 rounded-xl bg-slate-100 group-open:bg-indigo-900 group-open:text-white text-slate-700 flex items-center justify-center font-bold shrink-0 transition">+</span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-100 space-y-3 text-xs sm:text-sm">
+            <div class="bg-amber-50/80 border border-amber-200/70 p-3.5 rounded-xl text-amber-950">
+              <strong>💡 Why they ask this:</strong> ${item.why}
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl text-slate-700 leading-relaxed">
+              <strong class="text-indigo-950 block mb-1">✅ Sample Winning Answer:</strong>
+              "${item.answer}"
+            </div>
+            <div class="flex justify-end">
+              <button type="button" onclick="copySampleAnswer(this, '${item.answer.replace(/'/g, "\\'")}')" class="text-xs font-bold text-indigo-800 hover:text-amber-600 bg-indigo-50 px-3.5 py-2 rounded-lg transition">
+                📋 Copy Answer
+              </button>
+            </div>
+          </div>
+        `;
+        interviewListEl.appendChild(card);
+      });
+    }
+
+    function copySampleAnswer(btn, text) {
+      copyPlainText(text, () => {
+        const original = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = original; }, 2000);
+      });
+    }
+
+    icatButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        icatButtons.forEach(b => {
+          b.classList.remove('bg-indigo-900', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        btn.classList.add('bg-indigo-900', 'text-white', 'shadow-sm');
+        renderInterviewQuestions(btn.dataset.icat);
+      });
+    });
+
+    renderInterviewQuestions('all');
+  </script>
+</body>
+</html>
