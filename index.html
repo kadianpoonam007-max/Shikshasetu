@@ -1,518 +1,1698 @@
-<!DOCTYPE html>
-<html lang="en">
+
+      <!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShikshakSetu (शिक्षकसेतु) — Complete Drive, Vacancy, Online Tuition &amp; Exam Hub</title>
-  <meta name="description" content="ShikshakSetu (शिक्षकसेतु) — Google Drive powered study material &amp; demo tests, Sainik School &amp; Navodaya mock tests, paid test series, school vacancies with self-update, online tuition &amp; tuition offers, and teacher enrollment." />
+  <title>ShikshakSetu (शिक्षकसेतु) — Home & Online Tuition, Drive Hub, Vacancies & Exam Prep</title>
+  <meta name="description" content="ShikshakSetu (शिक्षकसेतु) — Google Drive study material & demo hub, Sainik School & Navodaya mock tests, paid test series, self-updatable school vacancies & online tuition offers, fee calculator, resume builder, and interview prep." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#1E293B',
+              primary: '#312E81',
+              accent: '#F59E0B',
+              warm: '#FFFBEB',
+              emerald: '#059669'
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg: #f3f6fb;
-      --card: #ffffff;
-      --ink: #131d2e;
-      --muted: #4b5b73;
-      --primary: #1d4ed8;
-      --primary-dark: #172554;
-      --accent: #0f766e;
-      --warm: #b45309;
-      --soft: #eff6ff;
-      --soft-warm: #fffbeb;
-      --soft-green: #f0fdfa;
-      --border: #dbe3ef;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.58;
-      padding: 16px;
-    }
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-    header.hero {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 26px 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 28px rgba(23, 37, 84, 0.18);
-    }
-    header.hero h1 {
-      font-size: 1.8rem;
-      margin-bottom: 8px;
-      letter-spacing: -0.01em;
-    }
-    header.hero p {
-      color: #dbeafe;
-      font-size: 0.98rem;
-      max-width: 860px;
-    }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .badge {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-    }
-    .quick-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .nav-pill {
-      text-decoration: none;
-      background: var(--card);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 4px 14px rgba(19, 29, 46, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card h2 {
-      font-size: 1.24rem;
-      margin-bottom: 6px;
-      color: var(--primary-dark);
-    }
-    .card p.sub {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-    ul.features {
-      list-style: none;
-      margin-bottom: 18px;
-    }
-    ul.features li {
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.93rem;
-    }
-    ul.features li:last-child { border-bottom: none; }
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: auto;
-    }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: 1px solid transparent;
-      text-align: center;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-accent { background: var(--accent); color: #ffffff; }
-    .btn-warm { background: var(--warm); color: #ffffff; }
-    .btn-outline {
-      background: var(--soft);
-      color: var(--primary-dark);
-      border-color: #bfdbfe;
-    }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 14px rgba(19, 29, 46, 0.04);
-    }
-    .panel h2 {
-      font-size: 1.24rem;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-    .panel p.sub {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin-bottom: 14px;
-    }
-    .drive-strip {
-      background: var(--soft-green);
-      border: 1px solid #99f6e4;
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-      color: #134e4a;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--ink);
-    }
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--ink);
-      background: #ffffff;
-    }
-    .field textarea {
-      min-height: 78px;
-      resize: vertical;
-    }
-    .board-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .board-item {
-      background: var(--soft-warm);
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .board-item h3 {
-      font-size: 1rem;
-      color: #78350f;
-      margin-bottom: 4px;
-    }
-    .board-item p {
-      font-size: 0.88rem;
-      color: #451a03;
-      margin-bottom: 8px;
-    }
-    .board-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-      padding: 10px 0 6px;
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-resume, #printable-resume * {
+        visibility: visible !important;
+      }
+      #printable-resume {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 20px !important;
+        background: #ffffff !important;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header class="hero">
-      <h1>ShikshakSetu (शिक्षकसेतु)</h1>
-      <p>Google Drive powered study material &amp; demo tests, Sainik School &amp; Navodaya mock tests, paid test series, school vacancies with self-update, online &amp; home tuition offers, and free teacher enrollment—all in one place.</p>
-      <div class="badge-row">
-        <span class="badge">Google Drive Live Hub</span>
-        <span class="badge">School Vacancy Self-Update</span>
-        <span class="badge">Online Tuition &amp; Offers</span>
-        <span class="badge">Sainik School &amp; Navodaya Prep</span>
-        <span class="badge">Teacher Enrollment &amp; Jobs</span>
-      </div>
-    </header>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-indigo-950">
 
-    <nav class="quick-nav" aria-label="Section links">
-      <a class="nav-pill" href="#students-zone">Students Zone</a>
-      <a class="nav-pill" href="#teachers-zone">Teachers &amp; Jobs</a>
-      <a class="nav-pill" href="#vacancy-tuition-board">Vacancy &amp; Online Tuition</a>
-      <a class="nav-pill" href="#drive-connect">Drive &amp; WhatsApp</a>
-    </nav>
-
-    <div class="grid">
-      <section class="card" id="students-zone">
-        <div>
-          <h2>Students Zone &amp; Online Tuition</h2>
-          <p class="sub">Free material aur demo tests se shuru karein, phir mock tests, test series aur online tuition offer se aage badhein.</p>
-          <ul class="features">
-            <li><strong>Free Starter Pack (Google Drive):</strong> Sample notes, worksheets, concept sheets aur free demo tests.</li>
-            <li><strong>Advance Exam Mock Tests:</strong> Sainik School, Navodaya, Olympiads aur school exams ke liye practice sets.</li>
-            <li><strong>Paid Test Series &amp; Online Tuition:</strong> Full mock sets, guidance, aur special online tuition / offer slots.</li>
-          </ul>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer">Free Material &amp; Demo (Drive)</a>
-          <a class="btn btn-primary" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Online%20Tuition%20%2F%20Tuition%20Offer%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer">Online Tuition Offer</a>
-          <a class="btn btn-accent" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Test%20Series%20%2F%20Advance%20Exam%20Mock%20Tests%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer">Paid Test Series</a>
-        </div>
-      </section>
-
-      <section class="card" id="teachers-zone">
-        <div>
-          <h2>Teachers Zone, Vacancies &amp; Offers</h2>
-          <p class="sub">Free teacher enrollment, school vacancy updates, online/home tuition offers aur paid services sab ek jagah.</p>
-          <ul class="features">
-            <li><strong>Free Teacher Enrollment:</strong> Apne subjects, classes, experience aur location free register karein.</li>
-            <li><strong>School Vacancy &amp; Self-Update:</strong> Schools khud vacancy add/update kar sakein aur teachers direct connect karein.</li>
-            <li><strong>Online Tuition Offer &amp; Paid Services:</strong> Online batch/tuition offers, priority leads aur ready teaching resources.</li>
-          </ul>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-accent" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Free%20Teacher%20Enrollment%20karna%20hai." target="_blank" rel="noopener noreferrer">Free Teacher Enroll</a>
-          <a class="btn btn-warm" href="#vacancy-tuition-board">Post / Update Vacancy</a>
-          <a class="btn btn-primary" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Teacher%20Services%20%2F%20Tuition%20Offer%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer">Paid &amp; Tuition Offer</a>
-        </div>
-      </section>
-    </div>
-
-    <section class="panel" id="vacancy-tuition-board">
-      <h2>School Vacancy Self-Update &amp; Online Tuition Offer Board</h2>
-      <p class="sub">Schools aur educators apni vacancy ya online tuition offer yahan add, edit/update, ya remove kar sakte hain—aur ek tap mein WhatsApp par bhi bhej sakte hain.</p>
-
-      <form id="vacancyForm">
-        <input type="hidden" id="editIndex" value="" />
-        <div class="form-grid">
-          <div class="field">
-            <label for="entryType">Category</label>
-            <select id="entryType" required>
-              <option value="School Vacancy">School Vacancy</option>
-              <option value="Online Tuition Offer">Online Tuition Offer</option>
-              <option value="Home / Batch Tuition">Home / Batch Tuition</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="orgName">School / Teacher / Academy Name</label>
-            <input type="text" id="orgName" placeholder="e.g., School Name / Online Tuition Batch" required />
-          </div>
-          <div class="field">
-            <label for="locationMode">Location / Online Mode</label>
-            <input type="text" id="locationMode" placeholder="e.g., Kotkasim / Jhajjar / Online Live" required />
-          </div>
-          <div class="field">
-            <label for="subjectsClasses">Subjects, Classes &amp; Offer</label>
-            <input type="text" id="subjectsClasses" placeholder="e.g., PRT/TGT English, Class 6-10, Demo Free" required />
-          </div>
-        </div>
-        <div class="field" style="margin-bottom: 14px;">
-          <label for="notesContact">Salary / Fee Offer &amp; Contact Notes</label>
-          <textarea id="notesContact" placeholder="e.g., Salary / Special online tuition offer details &amp; contact notes."></textarea>
-        </div>
-        <div class="btn-group">
-          <button type="submit" class="btn btn-primary" id="saveEntryBtn">Save &amp; Update Board</button>
-          <button type="button" class="btn btn-outline" id="clearFormBtn">Clear</button>
-          <a class="btn btn-accent" id="waSubmitLink" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20School%20Vacancy%20%2F%20Online%20Tuition%20Offer%20post%20ya%20update%20karna%20hai." target="_blank" rel="noopener noreferrer">Send to WhatsApp</a>
-        </div>
-      </form>
-
-      <div class="board-list" id="boardList"></div>
-    </section>
-
-    <section class="panel" id="drive-connect">
-      <h2>Google Drive Content Hub &amp; Direct WhatsApp Connect</h2>
-      <div class="drive-strip">
-        <strong>Drive-First Update Flow:</strong> Apne saare free notes, demo tests, worksheets, aur updated materials Google Drive folder mein rakhein taaki baar-baar website code badalne ki zaroorat na pade.
-      </div>
-      <div class="btn-group">
-        <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer">Open Google Drive Folder</a>
-        <a class="btn btn-primary" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Sainik%20School%20%2F%20Navodaya%20Mock%20Tests%20aur%20guidance%20chahiye." target="_blank" rel="noopener noreferrer">Advance Exam Prep</a>
-        <a class="btn btn-accent" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20direct%20baat%20karni%20hai." target="_blank" rel="noopener noreferrer">WhatsApp Connect</a>
-      </div>
-    </section>
-
-    <footer>
-      ShikshakSetu (शिक्षकसेतु) &bull; Direct, Simple &amp; Independent Platform
-    </footer>
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-indigo-950 text-white text-xs sm:text-sm py-2 px-4 text-center">
+    <span class="inline-block bg-amber-500 text-indigo-950 font-bold px-2 py-0.5 rounded-full mr-2">DRIVE + LIVE</span>
+    Free Material &amp; Demo on Drive • Book a <strong>100% Free Demo Class</strong> or WhatsApp <a href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%20(%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%95%E0%A4%B8%E0%A5%87%E0%A4%A4%E0%A5%81)!%20I%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="underline font-semibold text-amber-300 hover:text-amber-200">+91 93060 88260</a>!
   </div>
 
+  <!-- NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 sm:h-20">
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-800 to-indigo-950 flex items-center justify-center text-amber-400 shadow-md group-hover:scale-105 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-indigo-950">Shikshak</span>
+            <span class="font-display font-bold text-xl sm:text-2xl text-amber-600">Setu</span>
+            <span class="hidden sm:inline-block text-xs sm:text-sm font-semibold text-slate-600 ml-1">(शिक्षकसेतु)</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
+          <a href="#home" class="hover:text-indigo-800 transition">Home</a>
+          <a href="#services" class="hover:text-indigo-800 transition">Services</a>
+          <a href="#subjects" class="hover:text-indigo-800 transition">Subjects &amp; Exams</a>
+          <a href="#school-vacancies" class="hover:text-indigo-800 transition">Vacancies &amp; Tuition</a>
+          <a href="#pricing" class="hover:text-indigo-800 transition">Fees &amp; Earnings</a>
+          <a href="#teacher-corner" class="inline-flex items-center gap-1.5 text-indigo-900 font-semibold bg-amber-100/80 hover:bg-amber-200/80 px-3 py-1.5 rounded-lg transition">
+            <span>Teacher Corner</span>
+          </a>
+          <a href="#about" class="hover:text-indigo-800 transition">Drive &amp; FAQ</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2.5">
+          <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-2 rounded-xl transition">
+            📁 Free Material (Drive)
+          </a>
+          <a href="#register" onclick="switchFormTab('student')" class="bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+            Book Free Demo
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+          <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Home</a>
+      <a href="#services" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Services</a>
+      <a href="#subjects" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Subjects, Sainik/Navodaya &amp; Fields</a>
+      <a href="#school-vacancies" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">School Vacancies &amp; Online Tuition Board</a>
+      <a href="#pricing" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Fees, Test Series &amp; Earning Plans</a>
+      <a href="#teacher-corner" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-bold text-indigo-950 bg-amber-50 border border-amber-200">✨ Teacher Career Corner (Resume &amp; Interview)</a>
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900">Google Drive Hub &amp; FAQ</a>
+      <div class="pt-3 grid grid-cols-2 gap-3">
+        <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="mobile-link text-center bg-indigo-900 text-white font-semibold py-3 rounded-xl text-sm">Free Material (Drive)</a>
+        <a href="https://wa.me/919306088260?text=Hello%20ShikshakSetu%20(%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%95%E0%A4%B8%E0%A5%87%E0%A4%A4%E0%A5%81)!%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" class="mobile-link text-center bg-emerald-600 text-white font-semibold py-3 rounded-xl text-sm">WhatsApp Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-amber-50/70 via-white to-slate-50 pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-amber-100/90 border border-amber-300 text-amber-900 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+            <span>🇮🇳 Drive Study Hub • Sainik/Navodaya &amp; Test Series • Vacancies &amp; Tuition</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-indigo-950 leading-tight">
+            Connecting <span class="text-amber-600">Teachers</span>, <span class="text-indigo-700">Students</span> &amp; <span class="text-emerald-700">Schools</span> on One Complete Hub.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Access free notes &amp; demo tests from Google Drive, prepare for Sainik School, Navodaya &amp; paid test series, post or update school vacancies &amp; online tuition offers, and build your teaching career—all in <strong>ShikshakSetu (शिक्षकसेतु)</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-6 py-4 rounded-2xl shadow-md transition transform hover:-translate-y-0.5">
+              <span>Free Material &amp; Demo (Drive)</span>
+            </a>
+            <a href="#register" onclick="switchFormTab('student')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-900 hover:bg-indigo-800 text-white font-semibold px-6 py-4 rounded-2xl shadow-lg shadow-indigo-900/20 transition transform hover:-translate-y-0.5">
+              <span>Book Free Demo / Test Series</span>
+            </a>
+            <a href="#school-vacancies" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-indigo-950 font-bold px-6 py-4 rounded-2xl shadow-md transition transform hover:-translate-y-0.5">
+              <span>Vacancies &amp; Online Tuition</span>
+            </a>
+          </div>
+
+          <div class="pt-4 grid grid-cols-3 gap-4 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-indigo-950">All Fields</p>
+              <p class="text-xs sm:text-sm text-slate-500">School to Sainik/Navodaya</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-indigo-950">Self-Update</p>
+              <p class="text-xs sm:text-sm text-slate-500">Vacancies &amp; Tuition Board</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-emerald-700">Drive Hub</p>
+              <p class="text-xs sm:text-sm text-slate-500">Easy Material Updates</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 relative">
+            <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+              Complete All-in-One Setup
+            </div>
+            <h2 class="font-display font-bold text-xl text-indigo-950 mb-4">Everything in One Place</h2>
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                <div class="w-10 h-10 rounded-xl bg-indigo-900 text-white flex items-center justify-center font-bold shrink-0">1</div>
+                <div>
+                  <h3 class="font-bold text-indigo-950 text-sm sm:text-base">Students, Exams &amp; Paid Test Series</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Free material &amp; demos on Google Drive, Sainik School &amp; Navodaya prep, plus home/online tuition and paid test series.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-amber-50/80 border border-amber-200/70">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-indigo-950 flex items-center justify-center font-bold shrink-0">2</div>
+                <div>
+                  <h3 class="font-bold text-indigo-950 text-sm sm:text-base">School Vacancies &amp; Online Tuition Offers</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Self-update board to add, edit, or remove school vacancies &amp; online tuition offers, plus WhatsApp posting.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">3</div>
+                <div>
+                  <h3 class="font-bold text-indigo-950 text-sm sm:text-base">Teacher Career Corner &amp; Calculator</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Instant printable resume maker, interview prep, fee/earning estimator, and free teacher registration.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="py-16 sm:py-20 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">How We Help You Grow</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-2">Flexible Learning, Exam &amp; Teaching Modes</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Tailored for Indian households, schools, and educators—combine home/online tuition, Drive resources, and exam test series.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/80 hover:border-indigo-300 hover:shadow-lg transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-900 flex items-center justify-center mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-indigo-950 mb-2">1-on-1 Home Tuition</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Dedicated teachers visit your home for distraction-free, personalized attention, daily homework support, and exam confidence.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Local, verified tutors &amp; mentors</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Custom pace &amp; regular parent feedback</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> 3, 5, or 6 days/week flexible slots</li>
+            </ul>
+          </div>
+          <a href="#register" onclick="selectModeAndScroll('Home Tuition')" class="inline-flex items-center text-sm font-bold text-indigo-900 hover:text-amber-600 transition">
+            Request a Home Tutor →
+          </a>
+        </div>
+
+        <div class="bg-indigo-950 text-white rounded-3xl p-7 shadow-xl relative flex flex-col justify-between">
+          <div class="absolute top-5 right-5 bg-amber-500 text-indigo-950 text-xs font-extrabold px-3 py-1 rounded-full">
+            Most Popular
+          </div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-white/10 text-amber-400 flex items-center justify-center mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">Live Online Tuition &amp; Test Series</h3>
+            <p class="text-indigo-200 text-sm leading-relaxed mb-4">
+              Live online classes, special online tuition offers, Sainik School &amp; Navodaya mock practice, and paid test series guidance.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-indigo-100 mb-6">
+              <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Free notes &amp; demo tests on Google Drive</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Sainik School, Navodaya &amp; Paid Test Series</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Online tuition offers &amp; batch options</li>
+            </ul>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="#register" onclick="selectModeAndScroll('Online Tuition')" class="inline-flex items-center text-sm font-bold text-amber-400 hover:text-amber-300 transition">
+              Book Online Demo →
+            </a>
+            <a href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Test%20Series%20aur%20Online%20Tuition%20Offer%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-bold text-emerald-300 hover:text-emerald-200 transition">
+              Paid Test Series →
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/80 hover:border-amber-400 hover:shadow-lg transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-indigo-950 mb-2">All-Fields Skills, Vacancies &amp; Careers</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              From languages, yoga, music, art, and coding to school vacancies, self-updated listings, resume building, and interview prep.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> School Vacancy Self-Update Board</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Free Teacher Resume Maker &amp; Interview Tips</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Spoken English, Yoga, Music, Art &amp; Coding</li>
+            </ul>
+          </div>
+          <a href="#school-vacancies" class="inline-flex items-center text-sm font-bold text-indigo-900 hover:text-amber-600 transition">
+            Open Vacancies &amp; Offers →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SUBJECT & EXAM EXPLORER -->
+  <section id="subjects" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Every Subject, Every Exam, Every Passion</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-2">Explore Subjects, Sainik/Navodaya &amp; Fields</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Tap a category below to filter courses, Sainik School &amp; Navodaya exam prep, and skills available for home or online tuition.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" id="category-filters">
+        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-900 text-white shadow-sm transition">
+          All Fields
+        </button>
+        <button data-filter="school" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          School Academics (Class 1–12)
+        </button>
+        <button data-filter="competitive" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          Sainik School, Navodaya &amp; Exams
+        </button>
+        <button data-filter="languages" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          Spoken English &amp; Languages
+        </button>
+        <button data-filter="creative" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          Music, Art &amp; Yoga
+        </button>
+        <button data-filter="tech" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          Coding &amp; Digital Skills
+        </button>
+      </div>
+
+      <div id="subjects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- SCHOOL JOB VACANCIES, SELF-UPDATE BOARD & ONLINE TUITION OFFERS -->
+  <section id="school-vacancies" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Schools, Vacancies &amp; Online Tuition Offers</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-2">School Job Vacancies &amp; Self-Update Board</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Schools and tutors can add, edit/update, or remove vacancies and online tuition offers on the interactive board below, or post directly to <strong>+91 93060 88260</strong> via WhatsApp.
+        </p>
+      </div>
+
+      <!-- Self-Update Vacancy & Online Tuition Offer Board -->
+      <div class="bg-amber-50/70 rounded-3xl p-6 sm:p-8 border border-amber-200/90 shadow-md mb-12">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-amber-200/80 pb-4 mb-5">
+          <div>
+            <span class="inline-block bg-amber-500 text-indigo-950 text-xs font-extrabold px-3 py-1 rounded-full mb-1.5">
+              Self-Update Live Board
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-950">Add / Edit School Vacancy or Online Tuition Offer</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Update entries right here (saved in your browser) and send formatted details directly to WhatsApp (<strong>+91 93060 88260</strong>).
+            </p>
+          </div>
+          <a href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Online%20Tuition%20Offer%20%2F%20School%20Vacancy%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl text-center transition shrink-0">
+            Online Tuition Offer (WhatsApp)
+          </a>
+        </div>
+
+        <form id="self-board-form" class="space-y-4">
+          <input type="hidden" id="board-edit-index" value="" />
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label for="board-type" class="block text-xs font-bold text-slate-700 mb-1">Listing Type *</label>
+              <select id="board-type" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <option value="School Vacancy">School Vacancy</option>
+                <option value="Online Tuition Offer">Online Tuition Offer</option>
+                <option value="Home / Batch Tuition">Home / Batch Tuition</option>
+              </select>
+            </div>
+            <div>
+              <label for="board-org" class="block text-xs font-bold text-slate-700 mb-1">School / Teacher / Batch Name *</label>
+              <input type="text" id="board-org" required placeholder="e.g., Global Indus / Online English Batch" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label for="board-location" class="block text-xs font-bold text-slate-700 mb-1">Location / Online Mode *</label>
+              <input type="text" id="board-location" required placeholder="e.g., Kotkasim / Rewari / Live Online" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label for="board-subjects" class="block text-xs font-bold text-slate-700 mb-1">Subjects, Classes &amp; Offer *</label>
+              <input type="text" id="board-subjects" required placeholder="e.g., PRT/TGT English, Class 6-10, Demo Free" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+          </div>
+
+          <div>
+            <label for="board-notes" class="block text-xs font-bold text-slate-700 mb-1">Salary / Fee Offer &amp; Contact Notes</label>
+            <input type="text" id="board-notes" placeholder="e.g., Special online tuition offer / Salary details / Contact info" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" id="board-save-btn" class="bg-indigo-900 hover:bg-indigo-800 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition">
+              Save &amp; Update Board
+            </button>
+            <button type="button" id="board-clear-btn" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
+              Clear Form
+            </button>
+            <a id="board-wa-btn" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20School%20Vacancy%20%2F%20Online%20Tuition%20Offer%20update%20karna%20hai." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition">
+              Send Update to WhatsApp
+            </a>
+          </div>
+        </form>
+
+        <div id="self-board-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+      </div>
+
+      <!-- Vacancy Category Filter Pills -->
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" id="vacancy-filters">
+        <button data-vfilter="all" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-900 text-white shadow-sm transition">
+          All Featured Vacancies
+        </button>
+        <button data-vfilter="primary" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          Pre-Primary &amp; Primary
+        </button>
+        <button data-vfilter="tgt-pgt" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          TGT &amp; PGT (Classes 6–12)
+        </button>
+        <button data-vfilter="specialist" class="vfilter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+          Specialists &amp; Online Faculty
+        </button>
+      </div>
+
+      <!-- Featured School Vacancy Cards Grid -->
+      <div id="vacancies-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14"></div>
+
+      <!-- Post a School Job Vacancy Form Card -->
+      <div class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-lg max-w-4xl mx-auto">
+        <div class="border-b border-slate-200 pb-4 mb-6">
+          <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">
+            For Schools &amp; Principals
+          </span>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-950">Post a School Job Vacancy via WhatsApp</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Share your opening details below—it formats a message straight to ShikshakSetu (शिक्षकसेतु) WhatsApp (<strong>+91 93060 88260</strong>) so we can review, publish, and share suitable teacher profiles.
+          </p>
+        </div>
+
+        <form id="school-vacancy-form" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">School / Institute Name *</label>
+              <input type="text" name="school_name" required placeholder="e.g., Saraswati Vidya Public School" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Contact Person &amp; Role *</label>
+              <input type="text" name="contact_person" required placeholder="e.g., Rajesh Kumar (Principal)" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">School Phone / WhatsApp Number *</label>
+              <input type="tel" name="school_phone" required placeholder="e.g., +91 93060 88260" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">City, Area &amp; State *</label>
+              <input type="text" name="location" required placeholder="e.g., Kotkasim / Rewari, Haryana" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Subject(s) Needed *</label>
+              <input type="text" name="subject" required placeholder="e.g., Mathematics, English, PRT" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Class Level *</label>
+              <select name="class_level" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <option value="Pre-Primary & Primary (Nursery–5)">Pre-Primary &amp; Primary (Nursery–5)</option>
+                <option value="TGT (Classes 6–10)">TGT (Classes 6–10)</option>
+                <option value="PGT (Classes 11–12)">PGT (Classes 11–12)</option>
+                <option value="Specialist / Activity / Online">Specialist / Activity / Online</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Work Mode *</label>
+              <select name="work_mode" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <option value="On-Campus (Full-Time)">On-Campus (Full-Time)</option>
+                <option value="On-Campus (Part-Time)">On-Campus (Part-Time)</option>
+                <option value="Online / Hybrid Teaching">Online / Hybrid Teaching</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Qualification Required *</label>
+              <input type="text" name="qualification" required placeholder="e.g., B.Sc. B.Ed., M.A., NTT, or Skilled" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Offered Salary / Pay Range *</label>
+              <input type="text" name="salary" required placeholder="e.g., ₹18,000 – ₹28,000/month" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Additional Notes (Optional)</label>
+            <textarea name="notes" rows="2" placeholder="e.g., Immediate joining, demo class required, CBSE board..." class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-900/20 transition text-sm sm:text-base">
+            Send School Vacancy on WhatsApp (+91 93060 88260)
+          </button>
+        </form>
+
+        <div id="vacancy-success-box" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">✓</div>
+            <div class="space-y-2">
+              <h4 id="vacancy-success-title" class="font-display font-bold text-lg">School Vacancy Details Ready!</h4>
+              <p id="vacancy-success-message" class="text-sm text-emerald-800 leading-relaxed"></p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a id="vacancy-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                  <span>Open WhatsApp to Post Vacancy</span>
+                </a>
+                <button type="button" onclick="resetVacancyForm()" class="text-xs sm:text-sm font-semibold text-emerald-800 underline px-2 py-2">
+                  Post Another Vacancy
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEES, TEST SERIES, EARNINGS & CALCULATOR SECTION -->
+  <section id="pricing" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Transparent &amp; Affordable</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-2">Student Plans, Test Series &amp; Teacher Earnings</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Clear options in INR (₹) for home/online tuition, paid test series, and educator earnings.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 mb-14">
+        <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">For Parents &amp; Learners</span>
+              <h3 class="font-display font-bold text-2xl text-indigo-950 mt-2">Tuition &amp; Test Series Plans</h3>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-indigo-950">Online 1-on-1 Starter &amp; Tuition Offer</h4>
+                <p class="text-xs sm:text-sm text-slate-600">12 live classes/month (3 days/week) • Free demo &amp; Drive notes</p>
+              </div>
+              <div class="sm:text-right">
+                <span class="font-display font-extrabold text-xl text-indigo-900">₹1,800</span>
+                <span class="text-xs text-slate-500 block">/month onwards</span>
+              </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border-2 border-amber-400 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="font-bold text-indigo-950">Home Tuition Regular</h4>
+                  <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Popular</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600">20 home visits/month (5 days/week) • Personalized 1-on-1</p>
+              </div>
+              <div class="sm:text-right">
+                <span class="font-display font-extrabold text-xl text-indigo-900">₹3,500</span>
+                <span class="text-xs text-slate-500 block">/month onwards</span>
+              </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-indigo-950">Paid Test Series &amp; Sainik/Navodaya Pack</h4>
+                <p class="text-xs sm:text-sm text-slate-600">Mock sets, practice sheets &amp; exam guidance • <a href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Test%20Series%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer" class="text-indigo-800 font-semibold underline">Inquire on WhatsApp</a></p>
+              </div>
+              <div class="sm:text-right">
+                <span class="font-display font-extrabold text-xl text-indigo-900">₹999</span>
+                <span class="text-xs text-slate-500 block">pack onwards</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-indigo-950 to-indigo-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-950 bg-amber-400 px-3 py-1 rounded-full">For Educators</span>
+          <h3 class="font-display font-bold text-2xl mt-3 mb-2">How You Earn with ShikshakSetu (शिक्षकसेतु)</h3>
+          <p class="text-indigo-200 text-sm mb-6">
+            Whether you teach students directly, take online tuition offers, or connect with schools &amp; learners:
+          </p>
+
+          <div class="space-y-4">
+            <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+              <h4 class="font-bold text-amber-300 text-sm sm:text-base">1. Direct Teaching Income (₹250 – ₹800/hour)</h4>
+              <p class="text-xs sm:text-sm text-indigo-100 mt-1">
+                Teach 2–3 students a day from home or online and earn <strong>₹12,000 to ₹35,000+ per month</strong> on your own schedule.
+              </p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+              <h4 class="font-bold text-amber-300 text-sm sm:text-base">2. Online Tuition Batches &amp; Exam Prep</h4>
+              <p class="text-xs sm:text-sm text-indigo-100 mt-1">
+                Host online batches for Spoken English, Sainik/Navodaya foundation, or Board Exam revision.
+              </p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+              <h4 class="font-bold text-amber-300 text-sm sm:text-base">3. Free Registration, Resume &amp; Vacancy Board</h4>
+              <p class="text-xs sm:text-sm text-indigo-100 mt-1">
+                Register free, build your resume, prepare for interviews, and explore school openings in one place.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-amber-50/80 border border-amber-200 rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto">
+        <div class="text-center mb-6">
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-950">Quick Monthly Fee &amp; Earning Estimator</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Move the sliders to estimate monthly tuition fees or teacher earnings.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 items-center">
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-sm font-semibold text-indigo-950 mb-1.5">
+                <label for="calc-students">Number of Students / Batches:</label>
+                <span id="calc-students-val" class="text-indigo-700 font-bold">3 Students</span>
+              </div>
+              <input id="calc-students" type="range" min="1" max="15" value="3" class="w-full accent-indigo-900 cursor-pointer">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-semibold text-indigo-950 mb-1.5">
+                <label for="calc-classes">Classes per Week (each):</label>
+                <span id="calc-classes-val" class="text-indigo-700 font-bold">4 Days/Week</span>
+              </div>
+              <input id="calc-classes" type="range" min="1" max="6" value="4" class="w-full accent-indigo-900 cursor-pointer">
+            </div>
+
+            <div>
+              <label for="calc-mode" class="block text-sm font-semibold text-indigo-950 mb-1.5">Tuition Mode &amp; Level:</label>
+              <select id="calc-mode" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <option value="200">Online Tuition — Primary / Skill Hobby (₹200/session)</option>
+                <option value="300" selected>Home or Online — High School Class 9–12 (₹300/session)</option>
+                <option value="450">Specialist — Sainik/Navodaya / Coding / 1-on-1 Pro (₹450/session)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-sm text-center">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Estimated Monthly Total (4 Weeks)</p>
+            <p id="calc-total" class="font-display font-extrabold text-3xl sm:text-4xl text-emerald-700 my-2">₹14,400</p>
+            <p id="calc-breakdown" class="text-xs sm:text-sm text-slate-600">
+              Based on 48 total sessions/month at ₹300 per session.
+            </p>
+            <a href="#register" onclick="switchFormTab('teacher')" class="mt-4 inline-block bg-indigo-900 hover:bg-indigo-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl transition">
+              Start Earning Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUAL REGISTRATION & BOOKING SECTION -->
+  <section id="register" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Get Started in 60 Seconds</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-2">Book a Tutor or Register as a Teacher</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Choose your tab below and fill in the form to send your request straight to WhatsApp (<strong>+91 93060 88260</strong>).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 bg-slate-200/80 p-1.5 rounded-2xl max-w-md mx-auto mb-8">
+        <button id="tab-student-btn" onclick="switchFormTab('student')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow transition">
+          🎓 I Want a Tutor / Demo
+        </button>
+        <button id="tab-teacher-btn" onclick="switchFormTab('teacher')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-indigo-950 transition">
+          👩‍🏫 I Want to Teach &amp; Earn
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200/80">
+        <form id="student-form" class="space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="font-display font-bold text-xl text-indigo-950">Book Your Free Demo Class / Test Series Inquiry</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Tell us what you want to learn, and we will connect you with the right tutor or test pack.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Parent / Student Name *</label>
+              <input type="text" name="name" required placeholder="e.g., Priya Sharma" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+              <input type="tel" name="phone" required placeholder="e.g., +91 93060 88260" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Class / Subject / Exam / Skill Needed *</label>
+              <input type="text" id="student-subject-input" name="subject" required placeholder="e.g., Sainik School, Class 10 Maths, Paid Test Series" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Preferred Tuition Mode *</label>
+              <select id="student-mode-select" name="mode" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <option value="Online Tuition">Online Tuition (Anywhere in India)</option>
+                <option value="Home Tuition">Home Tuition (Tutor visits home)</option>
+                <option value="Both / Flexible">Open to Both Home or Online</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">City &amp; Area / Locality *</label>
+            <input type="text" name="city" required placeholder="e.g., Kotkasim, Rewari, Jhajjar, Delhi NCR..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+          </div>
+
+          <button type="submit" class="w-full bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-900/20 transition text-sm sm:text-base">
+            Confirm Free Demo / Inquiry Request
+          </button>
+        </form>
+
+        <form id="teacher-form" class="space-y-5 hidden">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="font-display font-bold text-xl text-indigo-950">Register as a Teacher &amp; Start Earning</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Open to school teachers, college tutors, subject experts, language trainers, artists, and wellness coaches.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name *</label>
+              <input type="text" name="name" required placeholder="e.g., Poonam Kadian" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+              <input type="tel" name="phone" required placeholder="e.g., +91 93060 88260" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Subjects or Skills You Teach *</label>
+              <input type="text" name="subjects" required placeholder="e.g., English, Science, Sainik/Navodaya, Yoga" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">How Would You Like to Teach? *</label>
+              <select name="teach_mode" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="Online Tuition">Online Classes (From My Home)</option>
+                <option value="Home Tuition">Home Tuition (Visit Nearby Students)</option>
+                <option value="Both Home & Online">Both Home &amp; Online Tuition</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Qualification &amp; Experience *</label>
+              <input type="text" name="qualification" required placeholder="e.g., M.A., B.Ed., teaching experience" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Your City &amp; State *</label>
+              <input type="text" name="city" required placeholder="e.g., Rewari / Jhajjar, Haryana" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-indigo-950 font-extrabold py-4 rounded-2xl shadow-lg transition text-sm sm:text-base">
+            Submit Teacher Application (Free)
+          </button>
+        </form>
+
+        <div id="form-success-box" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">✓</div>
+            <div class="space-y-2">
+              <h4 id="success-title" class="font-display font-bold text-lg">Thank You! Your Request is Ready.</h4>
+              <p id="success-message" class="text-sm text-emerald-800 leading-relaxed"></p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                  <span>Send Directly on WhatsApp</span>
+                </a>
+                <button type="button" onclick="resetForms()" class="text-xs sm:text-sm font-semibold text-emerald-800 underline px-2 py-2">
+                  Submit Another Response
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHER CAREER CORNER (RESUME MAKER & INTERVIEW PREP) -->
+  <section id="teacher-corner" class="py-16 sm:py-20 bg-gradient-to-b from-amber-50/60 via-white to-slate-50 border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm uppercase tracking-wider px-3.5 py-1 rounded-full">
+          Free Educator Toolkit
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-3">
+          Teacher Career Corner: Free Resume Builder &amp; Interview Prep
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Create a clean teaching resume in 2 minutes and practice winning answers for school, home tuition, and online demo interviews.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 bg-slate-200/80 p-1.5 rounded-2xl max-w-lg mx-auto mb-10">
+        <button id="corner-tab-resume" onclick="switchCornerTab('resume')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow transition">
+          📄 Instant Resume Maker
+        </button>
+        <button id="corner-tab-interview" onclick="switchCornerTab('interview')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-indigo-950 transition">
+          🎤 Interview &amp; Demo Prep
+        </button>
+      </div>
+
+      <div id="corner-panel-resume" class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200/80 space-y-4">
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-indigo-950">Fill Your Details</h3>
+              <p class="text-xs text-slate-500">Your resume updates live on the right as you type.</p>
+            </div>
+            <button type="button" onclick="fillSampleResume()" class="text-xs font-semibold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition">
+              Fill Sample
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+              <input type="text" id="res-name" oninput="updateResumePreview()" placeholder="e.g., Sunita Yadav" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp *</label>
+              <input type="text" id="res-phone" oninput="updateResumePreview()" placeholder="e.g., +91 93060 88260" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+              <input type="email" id="res-email" oninput="updateResumePreview()" placeholder="e.g., educator@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">City &amp; State *</label>
+              <input type="text" id="res-city" oninput="updateResumePreview()" placeholder="e.g., Rewari, Haryana" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Highest Qualification *</label>
+              <input type="text" id="res-qual" oninput="updateResumePreview()" placeholder="e.g., M.A., B.Ed." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Years of Experience *</label>
+              <input type="text" id="res-exp" oninput="updateResumePreview()" placeholder="e.g., 4 Years / Fresher" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Subjects / Teaching Field *</label>
+              <input type="text" id="res-subjects" oninput="updateResumePreview()" placeholder="e.g., English & Social Science (Class 6–10)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Teaching Mode *</label>
+              <select id="res-mode" onchange="updateResumePreview()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <option value="Home Tuition & Online Classes">Home Tuition &amp; Online Classes</option>
+                <option value="Online Tuition (Pan-India)">Online Tuition (Pan-India)</option>
+                <option value="1-on-1 Home Tuition">1-on-1 Home Tuition</option>
+                <option value="School / Institute Faculty">School / Institute Faculty</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Key Skills &amp; Strengths (comma separated)</label>
+            <input type="text" id="res-skills" oninput="updateResumePreview()" placeholder="e.g., CBSE Syllabus, Concept Clarity, Lesson Planning, Doubt Solving" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Short Bio / Teaching Style</label>
+            <textarea id="res-bio" rows="3" oninput="updateResumePreview()" placeholder="Write 2–3 lines about how you help students learn easily..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600"></textarea>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <div id="printable-resume" class="bg-white rounded-3xl p-6 sm:p-9 shadow-xl border border-slate-200 text-slate-800">
+            <div class="border-b-2 border-indigo-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h3 id="prev-name" class="font-display font-extrabold text-2xl sm:text-3xl text-indigo-950 uppercase tracking-tight">Your Full Name</h3>
+                <p id="prev-subjects" class="text-amber-700 font-bold text-sm sm:text-base mt-0.5">Subject / Teaching Field Specialist</p>
+              </div>
+              <div class="text-xs text-slate-600 sm:text-right space-y-0.5">
+                <p id="prev-phone">📞 +91 93060 88260</p>
+                <p id="prev-email">💬 WhatsApp: +91 93060 88260</p>
+                <p id="prev-city">📍 Your City, India</p>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-5 text-sm">
+              <div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-900 border-b border-slate-200 pb-1 mb-2">Teaching Profile &amp; Objective</h4>
+                <p id="prev-bio" class="text-slate-700 leading-relaxed text-xs sm:text-sm">
+                  Dedicated and patient educator passionate about building strong fundamentals, boosting student confidence, and making complex topics simple and enjoyable through interactive lessons.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-slate-500 block">Qualification</span>
+                  <span id="prev-qual" class="font-bold text-indigo-950 text-xs sm:text-sm">Graduate / Post-Graduate / Certified</span>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-slate-500 block">Teaching Experience</span>
+                  <span id="prev-exp" class="font-bold text-indigo-950 text-xs sm:text-sm">Experienced Educator</span>
+                </div>
+                <div class="col-span-2">
+                  <span class="text-[11px] font-bold uppercase text-slate-500 block">Preferred Mode</span>
+                  <span id="prev-mode" class="font-semibold text-emerald-700 text-xs sm:text-sm">Home Tuition &amp; Online Classes</span>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-900 border-b border-slate-200 pb-1 mb-2.5">Core Teaching Skills</h4>
+                <div id="prev-skills" class="flex flex-wrap gap-2">
+                  <span class="bg-indigo-50 text-indigo-900 border border-indigo-100 text-xs font-semibold px-3 py-1 rounded-lg">Concept Clarity</span>
+                  <span class="bg-indigo-50 text-indigo-900 border border-indigo-100 text-xs font-semibold px-3 py-1 rounded-lg">1-on-1 Mentoring</span>
+                  <span class="bg-indigo-50 text-indigo-900 border border-indigo-100 text-xs font-semibold px-3 py-1 rounded-lg">Exam Preparation</span>
+                  <span class="bg-indigo-50 text-indigo-900 border border-indigo-100 text-xs font-semibold px-3 py-1 rounded-lg">Student Engagement</span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                <span>Verified Educator Profile • ShikshakSetu (शिक्षकसेतु)</span>
+                <span>Available for Free Demo Class</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="window.print()" class="flex-1 min-w-[180px] bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition text-xs sm:text-sm flex items-center justify-center gap-2">
+              <span>🖨️ Download / Print Resume (PDF)</span>
+            </button>
+            <button type="button" onclick="copyResumeText()" id="copy-resume-btn" class="bg-amber-500 hover:bg-amber-400 text-indigo-950 font-bold py-3.5 px-5 rounded-2xl shadow-sm transition text-xs sm:text-sm">
+              📋 Copy Resume Text
+            </button>
+          </div>
+          <p id="copy-resume-feedback" class="hidden text-xs font-semibold text-emerald-700 text-center">
+            ✓ Resume copied! You can paste it directly into WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div id="corner-panel-interview" class="hidden space-y-8">
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3" id="interview-filters">
+          <button data-icat="all" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow-sm transition">
+            All Questions (8)
+          </button>
+          <button data-icat="general" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+            General &amp; HR Questions
+          </button>
+          <button data-icat="demo" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+            Demo Class &amp; Teaching Style
+          </button>
+          <button data-icat="parents" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+            Parent &amp; Student Handling
+          </button>
+          <button data-icat="online" class="icat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 transition">
+            Home &amp; Online Tuition
+          </button>
+        </div>
+
+        <div id="interview-questions-list" class="max-w-4xl mx-auto space-y-4"></div>
+
+        <div class="max-w-4xl mx-auto bg-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Bonus Tip for New &amp; Experienced Tutors</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl mt-1">5-Point Checklist to Win Any Demo Class</h3>
+            </div>
+            <a href="#register" onclick="switchFormTab('teacher')" class="bg-amber-500 hover:bg-amber-400 text-indigo-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl text-center transition">
+              Apply to Teach Now →
+            </a>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs sm:text-sm">
+            <div class="bg-white/10 p-4 rounded-2xl border border-white/10">
+              <span class="font-extrabold text-amber-400 block mb-1">1. Smile &amp; Greet</span>
+              Start with a warm hello to both the student and parent.
+            </div>
+            <div class="bg-white/10 p-4 rounded-2xl border border-white/10">
+              <span class="font-extrabold text-amber-400 block mb-1">2. Ask First</span>
+              Ask the student which topic feels hardest before teaching.
+            </div>
+            <div class="bg-white/10 p-4 rounded-2xl border border-white/10">
+              <span class="font-extrabold text-amber-400 block mb-1">3. Real Examples</span>
+              Explain 1 core concept using a simple daily-life example.
+            </div>
+            <div class="bg-white/10 p-4 rounded-2xl border border-white/10">
+              <span class="font-extrabold text-amber-400 block mb-1">4. Mini Practice</span>
+              Let the student solve 2 easy questions to feel confident.
+            </div>
+            <div class="bg-white/10 p-4 rounded-2xl border border-white/10">
+              <span class="font-extrabold text-amber-400 block mb-1">5. Parent Recap</span>
+              Give a 2-minute polite summary of a weekly study plan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE DRIVE HUB, ABOUT & FAQ SECTION -->
+  <section id="about" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-6 sm:p-8 mb-12 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Google Drive Content Hub</span>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-950">Free Notes, Worksheets &amp; Demo Tests Folder</h3>
+          <p class="text-xs sm:text-sm text-slate-700">
+            Update files and folders inside Google Drive anytime—learners get instant access without changing website code every time.
+          </p>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-2xl shadow-sm text-center transition shrink-0">
+          Open Google Drive Folder →
+        </a>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Our Mission</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-indigo-950">About ShikshakSetu (शिक्षकसेतु)</h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <strong>ShikshakSetu (शिक्षकसेतु)</strong> connects dedicated educators, schools, and learners across India with free starter material on Google Drive, Sainik School &amp; Navodaya exam prep, paid test series, home/online tuition offers, and career tools.
+          </p>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Whether you are a school updating vacancies, a parent booking a demo or test series, or a teacher preparing a resume and demo class, everything stays in one clear place.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <span class="bg-indigo-50 text-indigo-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-indigo-100">✓ Drive-Backed Free Material</span>
+            <span class="bg-amber-50 text-amber-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-amber-200">✓ Sainik/Navodaya &amp; Test Series</span>
+            <span class="bg-emerald-50 text-emerald-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-emerald-200">✓ Self-Update Vacancy &amp; Tuition Board</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3">
+          <h3 class="font-display font-bold text-xl text-indigo-950 mb-4">Frequently Asked Questions</h3>
+
+          <details class="group bg-slate-50 rounded-2xl p-5 border border-slate-200/80 open:bg-amber-50/40 open:border-amber-300 transition">
+            <summary class="font-bold text-sm sm:text-base text-indigo-950 cursor-pointer list-none flex justify-between items-center">
+              <span>Where can students access free notes and demo tests?</span>
+              <span class="text-amber-600 font-bold text-lg group-open:rotate-45 transition">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+              Directly from our <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-indigo-800 font-semibold underline">Google Drive folder</a>. Whenever new PDFs, worksheets, or demo tests are added to Drive, learners see the latest files there.
+            </p>
+          </details>
+
+          <details class="group bg-slate-50 rounded-2xl p-5 border border-slate-200/80 open:bg-amber-50/40 open:border-amber-300 transition">
+            <summary class="font-bold text-sm sm:text-base text-indigo-950 cursor-pointer list-none flex justify-between items-center">
+              <span>How can schools update vacancies or post online tuition offers?</span>
+              <span class="text-amber-600 font-bold text-lg group-open:rotate-45 transition">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+              Use the <strong>Self-Update Live Board</strong> under <em>School Vacancies &amp; Tuition</em> to add, edit/update, or remove listings, and tap <strong>Send Update to WhatsApp</strong> to share directly with <strong>+91 93060 88260</strong>.
+            </p>
+          </details>
+
+          <details class="group bg-slate-50 rounded-2xl p-5 border border-slate-200/80 open:bg-amber-50/40 open:border-amber-300 transition">
+            <summary class="font-bold text-sm sm:text-base text-indigo-950 cursor-pointer list-none flex justify-between items-center">
+              <span>Do you offer Sainik School, Navodaya &amp; Paid Test Series?</span>
+              <span class="text-amber-600 font-bold text-lg group-open:rotate-45 transition">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+              Yes! You can explore Sainik School, Navodaya &amp; Olympiad prep in the subjects explorer and inquire about Paid Test Series or online tuition offers directly on WhatsApp.
+            </p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-indigo-950 text-indigo-200 py-12 border-t border-indigo-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-indigo-900">
+        <div class="sm:col-span-2">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="font-display font-extrabold text-2xl text-white">Shikshak</span>
+            <span class="font-display font-bold text-2xl text-amber-400">Setu</span>
+            <span class="text-sm font-semibold text-indigo-200">(शिक्षकसेतु)</span>
+          </div>
+          <p class="text-sm text-indigo-300 max-w-md leading-relaxed">
+            Empowering teachers, schools, and learners across India with Drive study resources, Sainik/Navodaya &amp; paid test series, self-updated vacancies &amp; online tuition offers, and career tools.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">Free Material &amp; Demo (Drive)</a></li>
+            <li><a href="#subjects" class="hover:text-amber-400 transition">Subjects &amp; Sainik/Navodaya</a></li>
+            <li><a href="#school-vacancies" class="hover:text-amber-400 transition">Vacancies &amp; Online Tuition</a></li>
+            <li><a href="#pricing" class="hover:text-amber-400 transition">Fees, Test Series &amp; Earnings</a></li>
+            <li><a href="#teacher-corner" class="hover:text-amber-400 transition">Resume Maker &amp; Interview Prep</a></li>
+            <li><a href="#register" class="hover:text-amber-400 transition">Book Demo / Register</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Contact Us</h4>
+          <ul class="space-y-2 text-sm text-indigo-300">
+            <li>📍 Serving All India (Online &amp; Home)</li>
+            <li>📞 <a href="tel:+919306088260" class="hover:text-amber-400 transition font-semibold text-white">+91 93060 88260</a></li>
+            <li>💬 <a href="https://wa.me/919306088260?text=Hello%20ShikshakSetu%20(%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%95%E0%A4%B8%E0%A5%87%E0%A4%A4%E0%A5%81)!" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">WhatsApp: +91 93060 88260</a></li>
+            <li>🕒 Mon – Sun: 9:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-indigo-400 gap-3">
+        <p>© <span id="current-year"></span> ShikshakSetu (शिक्षकसेतु). All rights reserved.</p>
+        <p>Made with care for Teachers, Schools &amp; Learners across India 🇮🇳</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP QUICK BUTTON -->
+  <a href="https://wa.me/919306088260?text=Hello%20ShikshakSetu%20(%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%95%E0%A4%B8%E0%A5%87%E0%A4%A4%E0%A5%81)!%20I%20would%20like%20to%20inquire%20about%20tuition%20%2F%20test%20series%20%2F%20vacancy." target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp" class="fixed bottom-5 right-5 z-30 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-3 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm transition transform hover:scale-105">
+    <span>💬 WhatsApp: 93060 88260</span>
+  </a>
+
   <script>
-    (function () {
-      const STORAGE_KEY = "shikshaksetu_listings_v2";
-      const WA_NUMBER = "919306088260";
+    document.getElementById('current-year').textContent = new Date().getFullYear();
 
-      const defaultItems = [
-        {
-          type: "School Vacancy",
-          org: "Partner School Opening",
-          location: "Kotkasim / Nearby Area",
-          subjects: "PRT / TGT English & Core Subjects",
-          notes: "Schools can edit/update this vacancy or post a new one directly."
-        },
-        {
-          type: "Online Tuition Offer",
-          org: "ShikshakSetu Online Tuition",
-          location: "Online (Live Interactive)",
-          subjects: "Classes 6–10 & Sainik / Navodaya Prep",
-          notes: "Free demo class + special online tuition offer available."
-        }
-      ];
+    const FOUNDER_WHATSAPP = "919306088260";
+    const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link";
 
-      const form = document.getElementById("vacancyForm");
-      const editIndexInput = document.getElementById("editIndex");
-      const typeInput = document.getElementById("entryType");
-      const orgInput = document.getElementById("orgName");
-      const locInput = document.getElementById("locationMode");
-      const subjInput = document.getElementById("subjectsClasses");
-      const notesInput = document.getElementById("notesContact");
-      const saveBtn = document.getElementById("saveEntryBtn");
-      const clearBtn = document.getElementById("clearFormBtn");
-      const waSubmitLink = document.getElementById("waSubmitLink");
-      const boardList = document.getElementById("boardList");
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
 
-      function loadItems() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return defaultItems.slice();
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : defaultItems.slice();
-        } catch (e) {
-          return defaultItems.slice();
-        }
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Subject & Exam Explorer (Includes Sainik School, Navodaya & Paid Test Series)
+    const subjectsData = [
+      {
+        title: "School All-Subjects (Class 1–8)",
+        category: "school",
+        badge: "CBSE • ICSE • State Boards",
+        desc: "Strong foundation in Maths, Science, English, Hindi, and Social Studies with Drive worksheets & homework help.",
+        mode: "Home & Online"
+      },
+      {
+        title: "High School Science & Maths (Class 9–12)",
+        category: "school",
+        badge: "Board Exam Focus",
+        desc: "Physics, Chemistry, Biology, Mathematics, Accountancy, and Economics with practice sets & guidance.",
+        mode: "Home & Online"
+      },
+      {
+        title: "Sainik School, Navodaya & Olympiads",
+        category: "competitive",
+        badge: "AISSEE • JNVST • Paid Test Series",
+        desc: "Dedicated preparation, reasoning & maths practice, demo sheets on Drive, and paid mock test series.",
+        mode: "Online & Home"
+      },
+      {
+        title: "Spoken English & Personality Development",
+        category: "languages",
+        badge: "Kids & Adults",
+        desc: "Build fluent English speaking, confidence, interview readiness, and clear communication skills.",
+        mode: "Online & Home"
+      },
+      {
+        title: "Yoga, Meditation & Wellness",
+        category: "creative",
+        badge: "Certified Instructors",
+        desc: "Morning and evening personalized yoga, pranayama, and stress-relief sessions for all age groups.",
+        mode: "Home & Online"
+      },
+      {
+        title: "Music, Singing & Fine Arts",
+        category: "creative",
+        badge: "Hobby & Certification",
+        desc: "Classical & Bollywood vocals, harmonium, guitar, sketching, and painting from passionate artists.",
+        mode: "Home & Online"
+      },
+      {
+        title: "Coding, Python & Computer Basics",
+        category: "tech",
+        badge: "Future-Ready Skills",
+        desc: "Scratch for kids, Python, Web Design, MS Office, and digital literacy taught in simple steps.",
+        mode: "Live Online"
+      },
+      {
+        title: "Hindi, Sanskrit & Regional Languages",
+        category: "languages",
+        badge: "All Age Groups",
+        desc: "Reading, writing, grammar, and conversational fluency in Indian languages with patient tutors.",
+        mode: "Home & Online"
+      },
+      {
+        title: "Commerce, Tally & Competitive Prep",
+        category: "competitive",
+        badge: "CUET • B.Com • Govt Exams",
+        desc: "Financial accounting, aptitude, reasoning, and paid test series support for serious aspirants.",
+        mode: "Online & Home"
       }
+    ];
 
-      function saveItems(items) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        } catch (e) {}
-      }
+    const subjectsGrid = document.getElementById('subjects-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
 
-      function updateWaLink() {
-        const msg =
-          "Namaste ShikshakSetu (" + (typeInput.value || "Update") + ")\n" +
-          "Name: " + (orgInput.value.trim() || "-") + "\n" +
-          "Location/Mode: " + (locInput.value.trim() || "-") + "\n" +
-          "Subjects/Offer: " + (subjInput.value.trim() || "-") + "\n" +
-          "Details: " + (notesInput.value.trim() || "-");
-        waSubmitLink.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
-      }
+    function renderSubjects(filter = 'all') {
+      subjectsGrid.innerHTML = '';
+      const filtered = filter === 'all'
+        ? subjectsData
+        : subjectsData.filter(item => item.category === filter);
 
-      function renderBoard() {
-        const items = loadItems();
-        boardList.innerHTML = "";
-        if (!items.length) {
-          boardList.innerHTML = '<p class="sub">Abhi koi vacancy ya online tuition offer list nahi hai. Upar form se add karein.</p>';
-          return;
-        }
-        items.forEach((item, idx) => {
-          const div = document.createElement("div");
-          div.className = "board-item";
+      filtered.forEach(item => {
+        const testSeriesUrl = `https://wa.me/${FOUNDER_WHATSAPP}?text=${encodeURIComponent(`Namaste ShikshakSetu, mujhe [${item.title}] ke liye Paid Test Series / Demo / Tuition ki jankari chahiye.`)}`;
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wide bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">${item.badge}</span>
+              <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${item.mode}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-indigo-950 mb-2">${item.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">${item.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <button onclick="bookSpecificSubject('${item.title.replace(/'/g, "\\'")}')" class="text-xs sm:text-sm font-bold text-indigo-900 hover:text-amber-600 transition">
+              Book Demo →
+            </button>
+            <a href="${testSeriesUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 transition">
+              Test Series / Offer
+            </a>
+            <button onclick="teachSpecificSubject('${item.title.replace(/'/g, "\\'")}')" class="text-xs font-semibold text-slate-500 hover:text-indigo-900 transition">
+              Teach This
+            </button>
+          </div>
+        `;
+        subjectsGrid.appendChild(card);
+      });
+    }
 
-          const h3 = document.createElement("h3");
-          h3.textContent = item.type + " — " + item.org;
-
-          const p1 = document.createElement("p");
-          p1.textContent = item.location + " | " + item.subjects;
-
-          const p2 = document.createElement("p");
-          p2.textContent = item.notes || "";
-
-          const actions = document.createElement("div");
-          actions.className = "board-actions";
-
-          const editBtn = document.createElement("button");
-          editBtn.type = "button";
-          editBtn.className = "btn btn-outline btn-sm";
-          editBtn.textContent = "Edit / Update";
-          editBtn.addEventListener("click", function () {
-            editIndexInput.value = String(idx);
-            typeInput.value = item.type || "School Vacancy";
-            orgInput.value = item.org || "";
-            locInput.value = item.location || "";
-            subjInput.value = item.subjects || "";
-            notesInput.value = item.notes || "";
-            saveBtn.textContent = "Update Listing";
-            updateWaLink();
-            form.scrollIntoView({ behavior: "smooth", block: "center" });
-          });
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn btn-warm btn-sm";
-          delBtn.textContent = "Remove";
-          delBtn.addEventListener("click", function () {
-            const next = loadItems().filter((_, i) => i !== idx);
-            saveItems(next);
-            renderBoard();
-          });
-
-          const inquiryLink = document.createElement("a");
-          inquiryLink.className = "btn btn-accent btn-sm";
-          inquiryLink.target = "_blank";
-          inquiryLink.rel = "noopener noreferrer";
-          inquiryLink.textContent = "WhatsApp";
-          const qMsg = "Namaste ShikshakSetu, mujhe [" + item.type + "] " + item.org + " (" + item.subjects + ") ke baare mein baat karni hai.";
-          inquiryLink.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(qMsg);
-
-          actions.appendChild(editBtn);
-          actions.appendChild(delBtn);
-          actions.appendChild(inquiryLink);
-
-          div.appendChild(h3);
-          div.appendChild(p1);
-          if (item.notes) div.appendChild(p2);
-          div.appendChild(actions);
-          boardList.appendChild(div);
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-indigo-900', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
         });
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        btn.classList.add('bg-indigo-900', 'text-white', 'shadow-sm');
+        renderSubjects(btn.dataset.filter);
+      });
+    });
+
+    renderSubjects('all');
+
+    // 2A. Self-Update School Vacancy & Online Tuition Offer Board
+    const SELF_BOARD_KEY = "shikshaksetu_self_board_v1";
+    const defaultBoardItems = [
+      {
+        type: "School Vacancy",
+        org: "Partner School Opening",
+        location: "Kotkasim / Nearby NCR",
+        subjects: "PRT / TGT English & Science",
+        notes: "Schools can edit/update this vacancy or add a new opening anytime."
+      },
+      {
+        type: "Online Tuition Offer",
+        org: "ShikshakSetu Online Tuition",
+        location: "Live Online (Pan-India)",
+        subjects: "Classes 6–10 & Sainik / Navodaya Prep",
+        notes: "Free demo class + special online tuition offer & test series guidance."
+      }
+    ];
+
+    const boardForm = document.getElementById('self-board-form');
+    const boardEditIndex = document.getElementById('board-edit-index');
+    const boardType = document.getElementById('board-type');
+    const boardOrg = document.getElementById('board-org');
+    const boardLocation = document.getElementById('board-location');
+    const boardSubjects = document.getElementById('board-subjects');
+    const boardNotes = document.getElementById('board-notes');
+    const boardSaveBtn = document.getElementById('board-save-btn');
+    const boardClearBtn = document.getElementById('board-clear-btn');
+    const boardWaBtn = document.getElementById('board-wa-btn');
+    const selfBoardList = document.getElementById('self-board-list');
+
+    function loadBoardItems() {
+      try {
+        const raw = localStorage.getItem(SELF_BOARD_KEY);
+        if (!raw) return defaultBoardItems.slice();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : defaultBoardItems.slice();
+      } catch (e) {
+        return defaultBoardItems.slice();
+      }
+    }
+
+    function saveBoardItems(items) {
+      try {
+        localStorage.setItem(SELF_BOARD_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function syncBoardWaLink() {
+      const text =
+        `Namaste ShikshakSetu (${boardType.value})\n` +
+        `Name: ${boardOrg.value.trim() || '-'}\n` +
+        `Location/Mode: ${boardLocation.value.trim() || '-'}\n` +
+        `Subjects/Offer: ${boardSubjects.value.trim() || '-'}\n` +
+        `Notes: ${boardNotes.value.trim() || '-'}`;
+      boardWaBtn.href = `https://wa.me/${FOUNDER_WHATSAPP}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderSelfBoard() {
+      const items = loadBoardItems();
+      selfBoardList.innerHTML = '';
+      if (!items.length) {
+        selfBoardList.innerHTML = '<p class="text-xs sm:text-sm text-slate-600 col-span-full">No listings on the self-update board yet. Add one above.</p>';
+        return;
       }
 
-      [typeInput, orgInput, locInput, subjInput, notesInput].forEach((el) => {
-        el.addEventListener("input", updateWaLink);
-        el.addEventListener("change", updateWaLink);
+      items.forEach((item, idx) => {
+        const waInquiry = encodeURIComponent(
+          `Namaste ShikshakSetu, mujhe [${item.type}] ${item.org} (${item.subjects}) ke baare mein baat karni hai.`
+        );
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 border border-amber-200 shadow-sm flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full mb-1.5">${item.type}</span>
+            <h4 class="font-display font-bold text-base text-indigo-950">${item.org}</h4>
+            <p class="text-xs text-slate-600 mt-1"><strong>Mode/Place:</strong> ${item.location}</p>
+            <p class="text-xs text-slate-700 mt-0.5"><strong>Subjects/Offer:</strong> ${item.subjects}</p>
+            ${item.notes ? `<p class="text-xs text-slate-500 mt-1.5">${item.notes}</p>` : ''}
+          </div>
+          <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-slate-100">
+            <button type="button" data-action="edit" data-idx="${idx}" class="text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 px-3 py-1.5 rounded-lg transition">
+              Edit / Update
+            </button>
+            <button type="button" data-action="delete" data-idx="${idx}" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 rounded-lg transition">
+              Remove
+            </button>
+            <a href="https://wa.me/${FOUNDER_WHATSAPP}?text=${waInquiry}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg transition">
+              WhatsApp
+            </a>
+          </div>
+        `;
+        selfBoardList.appendChild(card);
       });
 
-      form.addEventListener("submit", function (e) {
+      selfBoardList.querySelectorAll('button[data-action="edit"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const current = loadBoardItems()[idx];
+          if (!current) return;
+          boardEditIndex.value = String(idx);
+          boardType.value = current.type || 'School Vacancy';
+          boardOrg.value = current.org || '';
+          boardLocation.value = current.location || '';
+          boardSubjects.value = current.subjects || '';
+          boardNotes.value = current.notes || '';
+          boardSaveBtn.textContent = 'Update Listing';
+          syncBoardWaLink();
+          boardForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      selfBoardList.querySelectorAll('button[data-action="delete"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const next = loadBoardItems().filter((_, i) => i !== idx);
+          saveBoardItems(next);
+          renderSelfBoard();
+        });
+      });
+    }
+
+    [boardType, boardOrg, boardLocation, boardSubjects, boardNotes].forEach(el => {
+      el.addEventListener('input', syncBoardWaLink);
+      el.addEventListener('change', syncBoardWaLink);
+    });
+
+    boardForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const items = loadBoardItems();
+      const entry = {
+        type: boardType.value,
+        org: boardOrg.value.trim(),
+        location: boardLocation.value.trim(),
+        subjects: boardSubjects.value.trim(),
+        notes: boardNotes.value.trim()
+      };
+      if (boardEditIndex.value !== '' && items[Number(boardEditIndex.value)]) {
+        items[Number(boardEditIndex.value)] = entry;
+      } else {
+        items.unshift(entry);
+      }
+      saveBoardItems(items);
+      renderSelfBoard();
+      boardEditIndex.value = '';
+      boardSaveBtn.textContent = 'Save & Update Board';
+      boardForm.reset();
+      syncBoardWaLink();
+    });
+
+    boardClearBtn.addEventListener('click', () => {
+      boardEditIndex.value = '';
+      boardSaveBtn.textContent = 'Save & Update Board';
+      boardForm.reset();
+      syncBoardWaLink();
+    });
+
+    renderSelfBoard();
+    syncBoardWaLink();
+
+    // 2B. Featured School Job Vacancies & WhatsApp Apply
+    const vacanciesData = [
+      {
+        id: "prt-english-evs",
+        category: "primary",
+        badge: "Pre-Primary & Primary",
+        mode: "On-Campus (Full-Time)",
+        role: "PRT Teacher — English & EVS",
+        school: "Adarsh Bal Mandir Senior Secondary School",
+        location: "Rewari, Haryana",
+        classLevel: "Classes 1 – 5",
+        qualification: "B.A. / B.Sc. with B.Ed. or D.El.Ed.",
+        salary: "₹16,000 – ₹22,000 / month"
+      },
+      {
+        id: "tgt-maths-science",
+        category: "tgt-pgt",
+        badge: "TGT (Classes 6–10)",
+        mode: "On-Campus (Full-Time)",
+        role: "TGT Mathematics & Science Faculty",
+        school: "Shivalik Public School",
+        location: "Gurugram & Nearby NCR",
+        classLevel: "Classes 6 – 10",
+        qualification: "B.Sc. / M.Sc. with B.Ed.",
+        salary: "₹24,000 – ₹34,000 / month"
+      },
+      {
+        id: "pgt-physics-chem",
+        category: "tgt-pgt",
+        badge: "TGT & PGT",
+        mode: "On-Campus (Full-Time)",
+        role: "PGT Physics & Senior Science Educator",
+        school: "Green Valley Academy",
+        location: "Jaipur, Rajasthan",
+        classLevel: "Classes 11 – 12",
+        qualification: "M.Sc. Physics, B.Ed.",
+        salary: "₹30,000 – ₹45,000 / month"
+      },
+      {
+        id: "online-spoken-english",
+        category: "specialist",
+        badge: "Specialist & Online",
+        mode: "Online / Hybrid Teaching",
+        role: "Online Spoken English & Communication Trainer",
+        school: "VidyaSetu Digital Learning Wing",
+        location: "Remote / Pan-India",
+        classLevel: "School & College Learners",
+        qualification: "Graduate / Fluent English Trainer",
+        salary: "₹15,000 – ₹25,000 / month"
+      },
+      {
+        id: "ntt-activity-teacher",
+        category: "primary",
+        badge: "Pre-Primary & Primary",
+        mode: "On-Campus (Morning Shift)",
+        role: "NTT / Activity & Art Teacher",
+        school: "Little Scholars International School",
+        location: "Rohtak, Haryana",
+        classLevel: "Nursery – Class 2",
+        qualification: "NTT / Diploma in Early Childhood & Art",
+        salary: "₹14,000 – ₹19,000 / month"
+      },
+      {
+        id: "computer-coding-mentor",
+        category: "specialist",
+        badge: "Specialist & Online",
+        mode: "On-Campus / Hybrid",
+        role: "Computer Basics & Coding Instructor",
+        school: "Modern Heritage School",
+        location: "Bhiwani, Haryana",
+        classLevel: "Classes 4 – 10",
+        qualification: "BCA / B.Tech / PGDCA or Strong Coding Skills",
+        salary: "₹20,000 – ₹30,000 / month"
+      }
+    ];
+
+    const vacanciesGrid = document.getElementById('vacancies-grid');
+    const vacancyFilterBtns = document.querySelectorAll('.vfilter-btn');
+
+    function renderVacancies(filter = 'all') {
+      if (!vacanciesGrid) return;
+      vacanciesGrid.innerHTML = '';
+
+      const filtered = filter === 'all'
+        ? vacanciesData
+        : vacanciesData.filter(v => v.category === filter);
+
+      filtered.forEach(job => {
+        const waApplyText = encodeURIComponent(
+          `Hello ShikshakSetu (शिक्षकसेतु)! I would like to apply for this school vacancy:\nRole: ${job.role}\nSchool: ${job.school}\nLocation: ${job.location}\nClass Level: ${job.classLevel}\nMode: ${job.mode}\nQualification Required: ${job.qualification}\nSalary: ${job.salary}`
+        );
+        const waApplyUrl = `https://wa.me/${FOUNDER_WHATSAPP}?text=${waApplyText}`;
+
+        const card = document.createElement('div');
+        card.className = 'bg-slate-50 rounded-2xl p-6 border border-slate-200/90 hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wide bg-indigo-100 text-indigo-900 px-2.5 py-1 rounded-full">${job.badge}</span>
+              <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">${job.mode}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-indigo-950 mb-1">${job.role}</h3>
+            <p class="text-xs sm:text-sm font-semibold text-amber-800 mb-3">${job.school} • ${job.location}</p>
+            <div class="space-y-1.5 text-xs sm:text-sm text-slate-600 bg-white p-3.5 rounded-xl border border-slate-200/70 mb-5">
+              <p><strong class="text-slate-800">Classes:</strong> ${job.classLevel}</p>
+              <p><strong class="text-slate-800">Qualification:</strong> ${job.qualification}</p>
+              <p><strong class="text-slate-800">Salary:</strong> <span class="text-emerald-700 font-bold">${job.salary}</span></p>
+            </div>
+          </div>
+          <a href="${waApplyUrl}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition">
+            Apply via WhatsApp (+91 93060 88260)
+          </a>
+        `;
+        vacanciesGrid.appendChild(card);
+      });
+    }
+
+    vacancyFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        vacancyFilterBtns.forEach(b => {
+          b.classList.remove('bg-indigo-900', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        btn.classList.add('bg-indigo-900', 'text-white', 'shadow-sm');
+        renderVacancies(btn.dataset.vfilter);
+      });
+    });
+
+    renderVacancies('all');
+
+    const schoolVacancyForm = document.getElementById('school-vacancy-form');
+    const vacancySuccessBox = document.getElementById('vacancy-success-box');
+
+    if (schoolVacancyForm) {
+      schoolVacancyForm.addEventListener('submit', function(e) {
         e.preventDefault();
-        const items = loadItems();
-        const entry = {
-          type: typeInput.value,
-          org: orgInput.value.trim(),
-          location: locInput.value.trim(),
-          subjects: subjInput.value.trim(),
-          notes: notesInput.value.trim()
-        };
-        const idxStr = editIndexInput.value;
-        if (idxStr !== "" && items[Number(idxStr)]) {
-          items[Number(idxStr)] = entry;
-        } else {
-          items.unshift(entry);
-        }
-        saveItems(items);
-        renderBoard();
-        updateWaLink();
-        editIndexInput.value = "";
-        saveBtn.textContent = "Save & Update Board";
-        form.reset();
-        updateWaLink();
-      });
+        const data = new FormData(schoolVacancyForm);
+        const schoolName = data.get('school_name');
+        const contactPerson = data.get('contact_person');
+        const schoolPhone = data.get('school_phone');
+        const location = data.get('location');
+        const subject = data.get('subject');
+        const classLevel = data.get('class_level');
+        const workMode = data.get('work_mode');
+        const qualification = data.get('qualification');
+        const salary = data.get('salary');
+        const notes = data.get('notes') || 'None';
 
-      clearBtn.addEventListener("click", function () {
-        editIndexInput.value = "";
+        const waVacancyText = encodeURIComponent(
+          `Hello ShikshakSetu (शिक्षकसेतु)! We want to post a School Job Vacancy:\nSchool: ${schoolName}\nContact Person: ${contactPerson}\nContact Phone: ${schoolPhone}\nLocation: ${location}\nSubject(s): ${subject}\nClass Level: ${classLevel}\nWork Mode: ${workMode}\nQualification: ${qualification}\nSalary: ${salary}\nNotes: ${notes}`
+        );
+
+        document.getElementById('vacancy-success-title').textContent = `Vacancy Ready for ${schoolName}!`;
+        document.getElementById('vacancy-success-message').textContent =
+          `Your opening for ${subject} (${classLevel}, ${workMode}) in ${location} is formatted and ready to send to ShikshakSetu (शिक्षकसेतु) WhatsApp (+91 93060 88260).`;
+        document.getElementById('vacancy-whatsapp-link').href = `https://wa.me/${FOUNDER_WHATSAPP}?text=${waVacancyText}`;
+
+        schoolVacancyForm.classList.add('hidden');
+        vacancySuccessBox.classList.remove('hidden');
+      });
+    }
+
+    function resetVacancyForm() {
+      if (!schoolVacancyForm || !vacancySuccessBox) return;
+      schoolVacancyForm.reset();
+      vacancySuccessBox.classList.add('hidden');
+      schoolVacancyForm.classList.remove('hidden');
+    }
+
+    // 3. Fee & Earning Calculator
+    const calcStudents = document.getElementById('calc-students');
+    const calcClasses = document.getElementById('calc-classes');
+    const calcMode = document.getElementById('calc-mode');
+    const calcStudentsVal = document.getElementById('calc-students-val');
+    const calcClassesVal = document.getElementById('calc-classes-val');
+    const calcTotal = document.getElementById('calc-total');
+    const calcBreakdown = document.getElementById('calc-breakdown');
+
+    function updateCalculator() {
+      const students = parseInt(calcStudents.value, 10);
+      const classesPerWeek = parseInt(calcClasses.value, 10);
+      const ratePerSession = parseInt(calcMode.value, 10);
+
+      calcStudentsVal.textContent = `${students} ${students === 1 ? 'Student' : 'Students'}`;
+      calcClassesVal.textContent = `${classesPerWeek} ${classesPerWeek === 1 ? 'Day' : 'Days'}/Week`;
+
+      const totalSessionsMonth = students * classesPerWeek * 4;
+      const monthlyTotal = totalSessionsMonth * ratePerSession;
+
+      calcTotal.textContent = `₹${monthlyTotal.toLocaleString('en-IN')}`;
+      calcBreakdown.textContent = `Based on ${totalSessionsMonth} total sessions/month at ₹${ratePerSession} per session.`;
+    }
+
+    calcStudents.addEventListener('input', updateCalculator);
+    calcClasses.addEventListener('input', updateCalculator);
+    calcMode.addEventListener('change', updateCalculator);
+    updateCalculator();
+
+    // 4. Dual Form Tabs & Helpers
+    const tabStudentBtn = document.getElementById('tab-student-btn');
+    const tabTeacherBtn = document.getElementById('tab-teacher-btn');
+    const studentForm = document.getElementById('student-form');
+    const teacherForm = document.getElementById('teacher-form');
+    const formSuccessBox = document.getElementById('form-success-box');
+
+    function switchFormTab(tab) {
+      formSuccessBox.classList.add('hidden');
+      if (tab === 'student') {
+        studentForm.classList.remove('hidden');
+        teacherForm.classList.add('hidden');
+        tabStudentBtn.classList.add('bg-indigo-900', 'text-white', 'shadow');
+        tabStudentBtn.classList.remove('text-slate-700');
+        tabTeacherBtn.classList.remove('bg-amber-500', 'text-indigo-950', 'shadow');
+        tabTeacherBtn.classList.add('text-slate-700');
+      } else {
+        teacherForm.classList.remove('hidden');
+        studentForm.classList.add('hidden');
+        tabTeacherBtn.classList.add('bg-amber-500', 'text-indigo-950', 'shadow');
+        tabTeacherBtn.classList.remove('text-slate-700');
+        tabStudentBtn.classList.remove('bg-indigo-900', 'text-white', 'shadow');
+        tabStudentBtn.classList.add('text-slate-700');
+      }
+    }
+
+    function selectModeAndScroll(mode) {
+      switchFormTab('student');
+      const modeSelect = document.getElementById('student-mode-select');
+      if (modeSelect) modeSelect.value = mode;
+    }
+
+    function bookSpecificSubject(subjectName) {
+      switchFormTab('student');
+      const input = document.getElementById('student-subject-input');
+      if (input) input.value = subjectName;
+      document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function teachSpecificSubject(subjectName) {
+      switchFormTab('teacher');
+      const input = teacherForm.querySelector('input[name="subjects"]');
+      if (input) input.value = subjectName;
+      document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    studentForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new Form
+
+      
+      
+    
    
