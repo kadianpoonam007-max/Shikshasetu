@@ -3,744 +3,194 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShikshakSetu (शिक्षकसेतु) — Professional Educator Network, Tuition & Direct School Jobs</title>
-  <meta name="description" content="ShikshakSetu (शिक्षकसेतु) — LinkedIn-style professional network for teachers, students, and schools. Find home tuition, online tuition, direct school vacancies, and build your verified teacher profile." />
-  <meta name="keywords" content="ShikshakSetu, शिक्षकसेतु, teacher network, home tuition, online tuition, school jobs, teacher vacancy, teacher resume builder, Global Indus Valley School Kotkasim" />
-
+  <title>ShikshakSetu (शिक्षकसेतु) — Students & Teachers Hub</title>
   <style>
     :root {
-      --linkedin-blue: #0a66c2;
-      --linkedin-blue-dark: #004182;
-      --linkedin-blue-light: #e8f3ff;
-      --bg: #f3f2ef;
+      --bg: #f4f7fb;
       --card: #ffffff;
-      --text: #191919;
-      --muted: #666666;
-      --border: #e0dfdc;
-      --green: #057642;
-      --green-light: #e6f4ea;
+      --ink: #162032;
+      --muted: #526075;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0f766e;
+      --soft: #eef4ff;
+      --border: #dbe3ef;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 16px;
     }
-
-    /* TOP LINKEDIN-STYLE NAVBAR */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 0.55rem 1rem;
-    }
-
-    .nav-inner {
-      max-width: 1128px;
+    .container {
+      max-width: 980px;
       margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      flex-wrap: wrap;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      text-decoration: none;
-    }
-
-    .brand-logo {
-      background: var(--linkedin-blue);
+    header.hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      font-weight: 800;
-      font-size: 1.15rem;
-      padding: 0.28rem 0.52rem;
-      border-radius: 6px;
-      letter-spacing: -0.02em;
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
     }
-
-    .brand-text {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text);
-    }
-
-    .brand-text span {
-      color: var(--linkedin-blue);
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .nav-links {
+    header.hero h1 { font-size: 1.65rem; margin-bottom: 6px; }
+    header.hero p { color: #e2ecff; font-size: 0.98rem; max-width: 720px; }
+    .badge-row {
       display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      overflow-x: auto;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
     }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.4rem 0.65rem;
-      border-radius: 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      white-space: nowrap;
-      transition: all 0.15s;
     }
-
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--text);
-      background: #f3f2ef;
-    }
-
-    .nav-icon {
-      font-size: 1.05rem;
-      margin-bottom: 1px;
-    }
-
-    /* 3-COLUMN LINKEDIN FEED LAYOUT */
-    .layout {
-      max-width: 1128px;
-      margin: 1.2rem auto 3rem;
-      padding: 0 0.8rem;
+    .grid {
       display: grid;
-      grid-template-columns: 240px 1fr 290px;
-      gap: 1.2rem;
-      align-items: start;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
     }
-
-    @media (max-width: 960px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 0.9rem;
+      border-radius: 14px;
+      padding: 20px;
     }
-
-    .card-body {
-      padding: 1rem 1.1rem;
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
     }
-
-    /* LEFT PROFILE SIDEBAR */
-    .cover-banner {
-      height: 58px;
-      background: linear-gradient(135deg, #0a66c2, #378fe9);
-    }
-
-    .profile-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
-      margin: -32px auto 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--linkedin-blue);
-    }
-
-    .profile-center {
-      text-align: center;
-      padding: 0 1rem 0.9rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .profile-center h2 {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .profile-center p {
-      font-size: 0.8rem;
+    .card p.sub {
       color: var(--muted);
-      margin-top: 0.2rem;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
     }
-
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.55rem 1rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
+    ul.features {
+      list-style: none;
+      margin-bottom: 16px;
     }
-
-    .stat-row strong {
-      color: var(--linkedin-blue);
+    ul.features li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.93rem;
     }
-
-    .quick-menu {
-      padding: 0.6rem 0;
-    }
-
-    .quick-menu a {
-      display: block;
-      padding: 0.45rem 1rem;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .quick-menu a:hover {
-      background: #f3f2ef;
-      color: var(--linkedin-blue);
-    }
-
-    /* FEED COMPOSER / INQUIRY CARD */
-    .composer-top {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .mini-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--linkedin-blue-light);
-      color: var(--linkedin-blue);
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .composer-title h1 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .composer-title p {
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.28rem;
-      margin-bottom: 0.75rem;
-    }
-
-    label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 0.58rem 0.75rem;
-      border: 1px solid #b8b6b2;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      color: var(--text);
-      background: #fff;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--linkedin-blue);
-      box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.15);
-    }
-
-    /* LINKEDIN PILL BUTTONS */
-    .btn-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.58rem 1.2rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      border: none;
-      transition: background 0.15s;
-    }
-
-    .btn-primary {
-      background: var(--linkedin-blue);
-      color: #ffffff;
-      width: 100%;
-    }
-
-    .btn-primary:hover {
-      background: var(--linkedin-blue-dark);
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--linkedin-blue);
-      border: 1.5px solid var(--linkedin-blue);
-    }
-
-    .btn-outline:hover {
-      background: var(--linkedin-blue-light);
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .btn-green:hover {
-      background: #045932;
-    }
-
-    /* FEED POSTS / SCHOOL VACANCY CARDS */
-    .feed-divider {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin: 0.6rem 0 0.8rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .feed-divider hr {
-      flex: 1;
-      border: none;
-      border-top: 1px solid var(--border);
-    }
-
-    .post-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.7rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .post-author {
-      display: flex;
-      gap: 0.65rem;
-      align-items: center;
-    }
-
-    .school-badge-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background: #eef3f8;
-      color: var(--linkedin-blue);
-      font-weight: 800;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .post-author h3 {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .post-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .tag-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: var(--green-light);
-      color: var(--green);
-      white-space: nowrap;
-    }
-
-    .post-content {
-      font-size: 0.9rem;
-      color: var(--text);
-      margin-bottom: 0.8rem;
-    }
-
-    .post-content ul {
-      padding-left: 1.2rem;
-      margin-top: 0.4rem;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .post-actions {
+    ul.features li:last-child { border-bottom: none; }
+    .btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
-      padding-top: 0.7rem;
-      border-top: 1px solid var(--border);
+      gap: 10px;
     }
-
-    /* RIGHT SIDEBAR NEWS & EARNINGS */
-    .sidebar-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 0.65rem;
-      color: var(--text);
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+      cursor: pointer;
+      border: none;
     }
-
-    .news-item {
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid #f0efec;
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
     }
-
-    .news-item:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
     }
-
-    .news-item h4 {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text);
+    .btn-outline {
+      background: var(--soft);
+      color: var(--primary-dark);
+      border: 1px solid #c7d7f5;
     }
-
-    .news-item p {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
+    .box-highlight {
+      background: var(--soft);
+      border: 1px solid #c7d7f5;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
     }
-
-    .hidden {
-      display: none;
+    .box-highlight h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
     }
-
-    .resume-box {
-      margin-top: 0.9rem;
-      padding: 1rem;
-      border: 1.5px solid var(--linkedin-blue);
-      border-radius: 8px;
-      background: #fafcff;
-    }
-
-    .resume-box h3 {
-      color: var(--linkedin-blue);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.35rem;
-      margin-bottom: 0.5rem;
-    }
-
     footer {
       text-align: center;
-      font-size: 0.8rem;
       color: var(--muted);
-      padding: 1rem;
-    }
-
-    @media print {
-      .navbar, .left-col, .right-col, #inquiry-card, #jobs-feed, .no-print, footer {
-        display: none !important;
-      }
-      .layout {
-        display: block;
-      }
-      .resume-box {
-        border: none;
-      }
+      font-size: 0.85rem;
+      padding: 10px 0 20px;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header class="hero">
+      <h1>ShikshakSetu (शिक्षकसेतु)</h1>
+      <p>
+        Students ke liye free notes, mock tests aur advance exam test series—aur teachers ke liye free registration se lekar paid career & tuition opportunities tak ek hi jagah.
+      </p>
+      <div class="badge-row">
+        <span class="badge">Start Free</span>
+        <span class="badge">Advance Exam Test Series</span>
+        <span class="badge">Teacher Network & Paid Services</span>
+      </div>
+    </header>
 
-  <!-- TOP LINKEDIN-STYLE NAVIGATION -->
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-logo">SS</span>
-        <span class="brand-text">ShikshakSetu <span>शिक्षकसेतु</span></span>
-      </a>
-      <nav class="nav-links">
-        <a href="#inquiry-card" class="active"><span class="nav-icon">&#127968;</span>Home / Register</a>
-        <a href="#jobs-feed"><span class="nav-icon">&#128188;</span>School Jobs</a>
-        <a href="#earnings-box"><span class="nav-icon">&#128176;</span>Tuition & Earnings</a>
-        <a href="#resume-card"><span class="nav-icon">&#128196;</span>Resume Builder</a>
-      </nav>
+    <div class="grid">
+      <!-- STUDENTS SECTION -->
+      <section class="card" id="students-zone">
+        <h2>Students Zone</h2>
+        <p class="sub">Pehle free study material aur demo test try karein, phir full test series unlock karein.</p>
+        <ul class="features">
+          <li><strong>Free Starter Pack:</strong> Sample notes, concept sheets, aur free demo tests.</li>
+          <li><strong>Advance Exam Mock Tests:</strong> Sainik School, Navodaya, Olympiads aur school exams ke liye practice tests.</li>
+          <li><strong>Paid Test Series:</strong> Complete mock test sets, practice sheets aur guidance.</li>
+        </ul>
+        <div class="btn-group">
+          <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener">Free Material & Demo</a>
+          <a class="btn btn-primary" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Test%20Series%20/%20Advance%20Exam%20Mock%20Test%20ke%20baare%20mein%20jankari%20chahiye." target="_blank" rel="noopener">Paid Test Series</a>
+        </div>
+      </section>
+
+      <!-- TEACHERS SECTION -->
+      <section class="card" id="teachers-zone">
+        <h2>Teachers Zone</h2>
+        <p class="sub">Shuruat mein free enroll karein; aage chal kar paid leads aur teaching services ka labh lein.</p>
+        <ul class="features">
+          <li><strong>Free Enrollment:</strong> Apni profile, subjects, aur teaching preference free register karein.</li>
+          <li><strong>Tuition & Batch Connect:</strong> Home tuition aur online batch inquiries se judne ka option.</li>
+          <li><strong>Paid Teacher Services:</strong> Priority leads, school connect, aur ready-to-use teaching resources.</li>
+        </ul>
+        <div class="btn-group">
+          <a class="btn btn-accent" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20main%20Teacher%20ke%20roop%20mein%20Free%20Enroll%20karna%20chahta/chahti%20hoon.%20Naam%3A%20%2C%20Subjects%3A%20%2C%20Location%3A%20" target="_blank" rel="noopener">Free Teacher Enroll</a>
+          <a class="btn btn-outline" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20Paid%20Teacher%20Services%20/%20Tuition%20Leads%20ke%20baare%20mein%20jankari%20chahiye." target="_blank" rel="noopener">Paid Services</a>
+        </div>
+      </section>
     </div>
-  </header>
 
-  <main class="layout">
-
-    <!-- LEFT COLUMN: EDUCATOR PROFILE CARD -->
-    <aside class="left-col">
-      <div class="card">
-        <div class="cover-banner"></div>
-        <div class="profile-avatar">&#127891;</div>
-        <div class="profile-center">
-          <h2>ShikshakSetu Network</h2>
-          <p>Verified Educators, Home Tutors, Online Mentors & Partner Schools</p>
-        </div>
-        <div class="stat-row">
-          <span>Direct School Connects</span>
-          <strong>Active</strong>
-        </div>
-        <div class="stat-row">
-          <span>Admin Inquiry Desk</span>
-          <strong>Private Form</strong>
-        </div>
-        <div class="quick-menu">
-          <a href="#inquiry-card">+ Register as Teacher / Student</a>
-          <a href="#jobs-feed">&#127979; Browse Direct School Jobs</a>
-          <a href="#resume-card">&#128221; Build Printable Resume</a>
-        </div>
+    <!-- ADVANCE EXAMS & DIRECT CONNECT -->
+    <section class="box-highlight" id="advance-exams">
+      <h3>Advance Exams & Direct Connect</h3>
+      <p style="font-size: 0.93rem; color: var(--muted); margin-bottom: 12px;">
+        Kisi bhi exam test series, tuition requirement, ya school/teacher inquiry ke liye seedha WhatsApp par judein.
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://wa.me/919306088260?text=Namaste%20ShikshakSetu%2C%20mujhe%20inquiry%20/%20admission%20/%20tuition%20ke%20baare%20mein%20baat%20karni%20hai." target="_blank" rel="noopener">WhatsApp Connect</a>
       </div>
-    </aside>
-
-    <!-- CENTER COLUMN: INQUIRY COMPOSER + SCHOOL JOBS FEED + RESUME BUILDER -->
-    <section class="center-col">
-
-      <!-- 1. DIRECT SUBMIT REGISTRATION / INQUIRY FORM (NO WHATSAPP REDIRECT) -->
-      <div class="card" id="inquiry-card">
-        <div class="card-body">
-          <div class="composer-top">
-            <div class="mini-avatar">SS</div>
-            <div class="composer-title">
-              <h1>Join ShikshakSetu — Teacher, Tuition & School Desk</h1>
-              <p>Fill out your details and click <strong>Submit</strong>. Submissions go straight to the admin dashboard without exposing personal phone numbers.</p>
-            </div>
-          </div>
-
-          <form name="shikshaksetu-network" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-            <input type="hidden" name="form-name" value="shikshaksetu-network" />
-            <p class="hidden">
-              <label>Don’t fill this out: <input name="bot-field" /></label>
-            </p>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="role">I am joining as *</label>
-                <select id="role" name="role" required>
-                  <option value="">-- Select Role --</option>
-                  <option value="Teacher (Home / Online Tuition)">Teacher (Home / Online Tuition)</option>
-                  <option value="Teacher (School Job Seeker)">Teacher (School Job Seeker)</option>
-                  <option value="Parent / Student (Need Home Tuition)">Parent / Student (Need Home Tuition)</option>
-                  <option value="Parent / Student (Need Online Tuition)">Parent / Student (Need Online Tuition)</option>
-                  <option value="School Principal / HR (Post Vacancy)">School Principal / HR (Post Vacancy)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="full_name">Full Name *</label>
-                <input type="text" id="full_name" name="full_name" placeholder="Your full name" required />
-              </div>
-
-              <div class="field">
-                <label for="phone">Contact Number *</label>
-                <input type="tel" id="phone" name="phone" placeholder="e.g. 9876543210" required />
-              </div>
-
-              <div class="field">
-                <label for="city">City / Locality *</label>
-                <input type="text" id="city" name="city" placeholder="e.g. Kotkasim, Rewari, Jhajjar" required />
-              </div>
-
-              <div class="field">
-                <label for="subjects">Subjects & Classes *</label>
-                <input type="text" id="subjects" name="subjects" placeholder="e.g. PRT All Subjects, Classes I to V" required />
-              </div>
-
-              <div class="field">
-                <label for="qualification">Qualification & Experience</label>
-                <input type="text" id="qualification" name="qualification" placeholder="e.g. D.El.Ed. / B.Ed., Graduate" />
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="notes">Message / Timings / Vacancy Summary</label>
-              <textarea id="notes" name="notes" rows="2" placeholder="Add preferred timing, home/online mode, or school requirement..."></textarea>
-            </div>
-
-            <button type="submit" class="btn-pill btn-primary">Submit Application / Inquiry</button>
-          </form>
-        </div>
-      </div>
-
-      <div class="feed-divider" id="jobs-feed">
-        <hr />
-        <span>DIRECT SCHOOL HIRING FEED</span>
-        <hr />
-      </div>
-
-      <!-- 2. FEATURED VACANCY: GLOBAL INDUS VALLEY SCHOOL, KOTKASIM (PRT STAFF) -->
-      <article class="card">
-        <div class="card-body">
-          <div class="post-header">
-            <div class="post-author">
-              <div class="school-badge-icon">GIVS</div>
-              <div>
-                <h3>Global Indus Valley School, Kotkasim</h3>
-                <div class="post-meta">Direct School Hiring • Kotkasim</div>
-              </div>
-            </div>
-            <span class="tag-pill">Direct School Connect</span>
-          </div>
-
-          <div class="post-content">
-            <p><strong>Vacancy: PRT Staff</strong></p>
-            <ul>
-              <li><strong>School:</strong> Global Indus Valley School, Kotkasim</li>
-              <li><strong>Role:</strong> PRT Staff (Primary Wing)</li>
-              <li><strong>Location:</strong> Kotkasim</li>
-              <li><strong>How to Apply:</strong> Submit your details via the application form above or prepare your resume below to apply directly with the school.</li>
-            </ul>
-          </div>
-
-          <div class="post-actions">
-            <a class="btn-pill btn-green" href="#inquiry-card">Apply Direct to School</a>
-            <a class="btn-pill btn-outline" href="#resume-card">Build Resume First</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 3. INSTANT TEACHER RESUME BUILDER CARD -->
-      <div class="card" id="resume-card">
-        <div class="card-body">
-          <div class="composer-top">
-            <div class="mini-avatar">CV</div>
-            <div class="composer-title">
-              <h2>Instant Teacher Resume Builder</h2>
-              <p>Create a clean, printable resume before applying directly to Global Indus Valley School, Kotkasim.</p>
-            </div>
-          </div>
-
-          <div class="no-print">
-            <div class="form-grid">
-              <div class="field">
-                <label for="r_name">Full Name</label>
-                <input type="text" id="r_name" placeholder="e.g. Sunita Sharma" />
-              </div>
-              <div class="field">
-                <label for="r_contact">Phone & Email</label>
-                <input type="text" id="r_contact" placeholder="e.g. 98XXXXXXXX | email@domain.com" />
-              </div>
-              <div class="field">
-                <label for="r_qual">Degrees & D.El.Ed. / B.Ed. / CTET</label>
-                <input type="text" id="r_qual" placeholder="e.g. B.A. / B.Sc., D.El.Ed. or B.Ed." />
-              </div>
-              <div class="field">
-                <label for="r_exp">Teaching Experience</label>
-                <input type="text" id="r_exp" placeholder="e.g. Primary Wing Teaching Experience" />
-              </div>
-              <div class="field">
-                <label for="r_subjects">Subjects & Strengths</label>
-                <input type="text" id="r_subjects" placeholder="e.g. PRT Subjects, Activity-Based Learning" />
-              </div>
-              <div class="field">
-                <label for="r_address">City / Location</label>
-                <input type="text" id="r_address" placeholder="e.g. Kotkasim" />
-              </div>
-            </div>
-            <button type="button" class="btn-pill btn-primary" onclick="buildResume()">Generate Resume Preview</button>
-          </div>
-
-          <div id="resume-output" class="resume-box hidden">
-            <h3 id="out_name"></h3>
-            <p id="out_contact"></p>
-            <p id="out_address"></p>
-            <br />
-            <p><strong>Qualification:</strong> <span id="out_qual"></span></p>
-            <p><strong>Experience:</strong> <span id="out_exp"></span></p>
-            <p><strong>Core Subjects & Skills:</strong> <span id="out_subjects"></span></p>
-            <br />
-            <button type="button" class="btn-pill btn-green no-print" onclick="window.print()">Print / Save PDF</button>
-          </div>
-        </div>
-      </div>
-
     </section>
 
-    <!-- RIGHT COLUMN: TUITION & TEACHER EARNINGS HIGHLIGHTS -->
-    <aside class="right-col" id="earnings-box">
-      <div class="card">
-        <div class="card-body">
-          <div class="sidebar-title">ShikshakSetu Opportunities</div>
-
-          <div class="news-item">
-            <h4>&#8226; Local Home Tuition</h4>
-            <p>Connect with nearby parents for evening 1-on-1 home tuitions in your city.</p>
-          </div>
-
-          <div class="news-item">
-            <h4>&#8226; Online Live Classes</h4>
-            <p>Teach CBSE, ICSE, and entrance exam batches online from home.</p>
-          </div>
-
-          <div class="news-item">
-            <h4>&#8226; Direct School Hiring</h4>
-            <p>Apply straight to schools with zero middleman delay.</p>
-          </div>
-
-          <div class="news-item">
-            <h4>&#8226; For School Principals</h4>
-            <p>Post your faculty requirement via the top form to get listed on the hiring feed.</p>
-          </div>
-        </div>
-      </div>
-
-      <footer>
-        ShikshakSetu (शिक्षकसेतु) &copy; 2026<br />
-        Professional Educator & School Network
-      </footer>
-    </aside>
-
-  </main>
-
-  <script>
-    function buildResume() {
-      const name = document.getElementById('r_name').value.trim();
-      if (!name) {
-        alert('Please enter your Full Name first.');
-        return;
-      }
-      document.getElementById('out_name').textContent = name;
-      document.getElementById('out_contact').textContent = document.getElementById('r_contact').value.trim();
-      document.getElementById('out_address').textContent = document.getElementById('r_address').value.trim();
-      document.getElementById('out_qual').textContent = document.getElementById('r_qual').value.trim();
-      document.getElementById('out_exp').textContent = document.getElementById('r_exp').value.trim();
-      document.getElementById('out_subjects').textContent = document.getElementById('r_subjects').value.trim();
-      document.getElementById('resume-output').classList.remove('hidden');
-    }
-  </script>
+    <footer>
+      ShikshakSetu (शिक्षकसेतु) • Direct, Simple & Independent Platform
+    </footer>
+  </div>
 </body>
 </html>
