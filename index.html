@@ -50,7 +50,39 @@
       }
     }
   </style>
-</head>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_CONFIG = {
+      url: "https://txopzzlpkbeoxjudgqia.supabase.co",
+      anonKey: "Sb_publishable_DQEfDWNI3VuS2d5uZ3la8w_4I19BbRE",
+      tables: {
+        vacancies: "school_vacancies",
+        educators: "educator_profiles",
+        inquiries: "platform_inquiries"
+      }
+    };
+    window.ShikshakSetuSupabase = (function() {
+      let client = null;
+      if (window.supabase && SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey) {
+        try { client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey); }
+        catch (e) { console.warn(e); }
+      }
+      return {
+        client: () => client,
+        fetchRows: async (key) => {
+          if (!client) return null;
+          const { data, error } = await client.from(SUPABASE_CONFIG.tables[key]).select("*").order("created_at", { ascending: false });
+          return error ? null : data;
+        },
+        insertRow: async (key, payload) => {
+          if (!client) return { synced: false };
+          const { data, error } = await client.from(SUPABASE_CONFIG.tables[key]).insert([payload]).select();
+          return error ? { synced: false, error: error.message } : { synced: true, data };
+        }
+      };
+    })();
+  </script>
+</head> 
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-indigo-950">
 
   <!-- TOP ANNOUNCEMENT BAR -->
