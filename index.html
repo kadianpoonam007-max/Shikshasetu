@@ -50,39 +50,52 @@
       }
     }
   </style>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const SUPABASE_CONFIG = {
       url: "https://txopzzlpkbeoxjudgqia.supabase.co",
       anonKey: "Sb_publishable_DQEfDWNI3VuS2d5uZ3la8w_4I19BbRE",
+      whatsappNumber: "", // Optional: add 10-digit or 91XXXXXXXXXX number if you want direct wa.me chat
       tables: {
         vacancies: "school_vacancies",
         educators: "educator_profiles",
+        applications: "job_applications",
         inquiries: "platform_inquiries"
       }
     };
     window.ShikshakSetuSupabase = (function() {
       let client = null;
       if (window.supabase && SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey) {
-        try { client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey); }
-        catch (e) { console.warn(e); }
+        try {
+          client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+        } catch (e) {
+          console.warn("Supabase init warning:", e);
+        }
       }
       return {
         client: () => client,
         fetchRows: async (key) => {
-          if (!client) return null;
-          const { data, error } = await client.from(SUPABASE_CONFIG.tables[key]).select("*").order("created_at", { ascending: false });
+          const tableName = SUPABASE_CONFIG.tables[key];
+          if (!client || !tableName) return null;
+          const { data, error } = await client
+            .from(tableName)
+            .select("*")
+            .order("created_at", { ascending: false });
           return error ? null : data;
         },
         insertRow: async (key, payload) => {
-          if (!client) return { synced: false };
-          const { data, error } = await client.from(SUPABASE_CONFIG.tables[key]).insert([payload]).select();
+          const tableName = SUPABASE_CONFIG.tables[key];
+          if (!client || !tableName) return { synced: false, error: "Client not initialized" };
+          const { data, error } = await client
+            .from(tableName)
+            .insert([payload])
+            .select();
           return error ? { synced: false, error: error.message } : { synced: true, data };
         }
       };
     })();
   </script>
-</head> 
+</head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-indigo-950">
 
   <!-- TOP ANNOUNCEMENT BAR -->
@@ -194,7 +207,7 @@
             </div>
             <div>
               <p class="font-display font-extrabold text-xl sm:text-2xl text-indigo-950">Direct Apply</p>
-              <p class="text-xs sm:text-sm text-slate-500">School &amp; Board Updates</p>
+              <p class="text-xs sm:text-sm text-slate-500">School &amp; WhatsApp Flow</p>
             </div>
             <div>
               <p class="font-display font-extrabold text-xl sm:text-2xl text-emerald-700">Drive Hub</p>
@@ -220,8 +233,8 @@
               <div class="flex items-start gap-4 p-4 rounded-2xl bg-amber-50/80 border border-amber-200/70">
                 <div class="w-10 h-10 rounded-xl bg-amber-500 text-indigo-950 flex items-center justify-center font-bold shrink-0">2</div>
                 <div>
-                  <h3 class="font-bold text-indigo-950 text-sm sm:text-base">School Vacancies &amp; Direct Apply</h3>
-                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Self-update board for vacancies &amp; online tuition offers, plus direct school application links where provided.</p>
+                  <h3 class="font-bold text-indigo-950 text-sm sm:text-base">School Vacancies, Direct Apply &amp; WhatsApp</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Apply directly to schools with live database tracking or reach out via WhatsApp alongside self-updated board listings.</p>
                 </div>
               </div>
               <div class="flex items-start gap-4 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
@@ -314,7 +327,7 @@
               From languages, yoga, music, art, and coding to school vacancies, self-updated listings, resume building, and interview prep.
             </p>
             <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
-              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> School Vacancy Board &amp; Direct Apply</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Direct Apply to School + WhatsApp Options</li>
               <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Free Teacher Resume Maker &amp; Interview Tips</li>
               <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Spoken English, Yoga, Music, Art &amp; Coding</li>
             </ul>
@@ -370,7 +383,7 @@
         <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Schools, Vacancies &amp; Online Tuition Offers</span>
         <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-2">School Job Vacancies &amp; Self-Update Board</h2>
         <p class="text-slate-600 mt-3 text-sm sm:text-base">
-          Add, edit/update, or remove vacancies and online tuition offers on the interactive board below. Where a school provides a direct application/contact link, teachers can use <strong>Direct Apply to School</strong>.
+          Add, edit/update, or remove vacancies and online tuition offers below. Every vacancy card gives teachers <strong>Direct Apply to School</strong> (saved in Supabase) as well as <strong>WhatsApp</strong>.
         </p>
       </div>
 
@@ -383,7 +396,7 @@
             </span>
             <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-950">Add / Edit School Vacancy or Online Tuition Offer</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-              Update entries right here (saved in your browser) and prepare formatted details for <strong>WhatsApp Support</strong> or a direct school link.
+              Update entries right here (synced with Supabase &amp; browser storage) and prepare formatted details for <strong>WhatsApp</strong>.
             </p>
           </div>
           <button type="button" onclick="prepareSupportInquiry('Online Tuition Offer / School Vacancy')" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl text-center transition shrink-0">
@@ -435,7 +448,7 @@
               Clear Form
             </button>
             <button type="button" id="board-support-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition">
-              Prepare WhatsApp Support Message
+              WhatsApp / Copy Update
             </button>
           </div>
           <p id="board-status-msg" class="hidden text-xs font-semibold text-emerald-800 bg-emerald-100/80 border border-emerald-200 rounded-xl px-4 py-2.5"></p>
@@ -469,9 +482,9 @@
           <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">
             For Schools &amp; Principals
           </span>
-          <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-950">Post a School Job Vacancy via WhatsApp Support</h3>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-950">Post a School Job Vacancy</h3>
           <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Share your opening details below—it formats a clean application/vacancy note for <strong>WhatsApp Support</strong> and lets schools include a direct application link or email.
+            Publish your opening to the vacancy board &amp; Supabase, format it for <strong>WhatsApp</strong>, and include a direct school application link or email.
           </p>
         </div>
 
@@ -539,7 +552,7 @@
           </div>
 
           <button type="submit" class="w-full bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-900/20 transition text-sm sm:text-base">
-            Prepare School Vacancy for WhatsApp Support
+            Publish School Vacancy &amp; Prepare WhatsApp Message
           </button>
         </form>
 
@@ -552,7 +565,7 @@
               <pre id="vacancy-formatted-preview" class="text-xs bg-white/90 border border-emerald-200 rounded-xl p-3 text-slate-700 whitespace-pre-wrap"></pre>
               <div class="pt-2 flex flex-wrap gap-3">
                 <button type="button" id="vacancy-copy-btn" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
-                  <span>Copy Vacancy Message for WhatsApp Support</span>
+                  <span>WhatsApp / Copy Vacancy Message</span>
                 </button>
                 <a id="vacancy-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 bg-indigo-900 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
                   <span>Open Direct School Apply Link</span>
@@ -567,6 +580,80 @@
       </div>
     </div>
   </section>
+
+  <!-- DIRECT APPLY TO SCHOOL MODAL -->
+  <div id="direct-apply-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+        <div>
+          <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3 py-1 rounded-full mb-1.5">
+            Direct Apply to School
+          </span>
+          <h3 id="apply-modal-title" class="font-display font-bold text-xl text-indigo-950">Apply for Teaching Role</h3>
+          <p id="apply-modal-subtitle" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeDirectApplyModal()" aria-label="Close application form" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 transition">
+          ✕
+        </button>
+      </div>
+
+      <form id="direct-apply-form" class="space-y-4">
+        <input type="hidden" id="apply-vacancy-id" />
+        <input type="hidden" id="apply-school-name" />
+        <input type="hidden" id="apply-post-title" />
+        <input type="hidden" id="apply-external-url" />
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="applicant-name" class="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
+            <input type="text" id="applicant-name" name="applicant_name" required placeholder="e.g., Poonam Kadian" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+          </div>
+          <div>
+            <label for="applicant-phone" class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+            <input type="tel" id="applicant-phone" name="applicant_phone" required placeholder="e.g., 98XXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="applicant-qual" class="block text-xs font-bold text-slate-700 mb-1">Qualification *</label>
+            <input type="text" id="applicant-qual" name="qualification" required placeholder="e.g., M.A., B.Ed. / B.Sc. D.El.Ed." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+          </div>
+          <div>
+            <label for="applicant-exp" class="block text-xs font-bold text-slate-700 mb-1">Experience *</label>
+            <input type="text" id="applicant-exp" name="experience" required placeholder="e.g., 3 Years / Fresher" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+          </div>
+        </div>
+
+        <div>
+          <label for="applicant-resume" class="block text-xs font-bold text-slate-700 mb-1">Resume / Portfolio Link or Short Note (Optional)</label>
+          <input type="text" id="applicant-resume" name="resume_link" placeholder="e.g., Google Drive / Portfolio link or available for demo" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="submit" id="direct-apply-submit-btn" class="flex-1 bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-3.5 px-5 rounded-xl shadow-md text-xs sm:text-sm transition">
+            Submit Direct Application
+          </button>
+          <button type="button" id="modal-whatsapp-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm transition">
+            WhatsApp
+          </button>
+        </div>
+      </form>
+
+      <div id="direct-apply-result" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950 space-y-2.5">
+        <p id="direct-apply-status-title" class="font-bold text-sm sm:text-base"></p>
+        <p id="direct-apply-status-detail" class="text-xs sm:text-sm text-emerald-800"></p>
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a id="direct-apply-school-portal-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+            Open School Link
+          </a>
+          <button type="button" onclick="closeDirectApplyModal()" class="bg-white border border-emerald-300 text-emerald-900 text-xs font-bold px-3.5 py-2 rounded-lg transition">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- FEES, TEST SERIES, EARNINGS & CALCULATOR SECTION -->
   <section id="pricing" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
@@ -652,7 +739,7 @@
             <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
               <h4 class="font-bold text-amber-300 text-sm sm:text-base">3. Free Registration, Resume &amp; Direct School Apply</h4>
               <p class="text-xs sm:text-sm text-indigo-100 mt-1">
-                Register free, build your resume, prepare for interviews, and apply directly where school links are provided.
+                Register free, build your resume, prepare for interviews, and apply directly to schools or via WhatsApp.
               </p>
             </div>
           </div>
@@ -715,7 +802,7 @@
         <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Get Started in 60 Seconds</span>
         <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-2">Book a Tutor or Register as a Teacher</h2>
         <p class="text-slate-600 mt-2 text-sm sm:text-base">
-          Choose your tab below and fill in the form to generate a clean inquiry summary for <strong>WhatsApp Support</strong>.
+          Choose your tab below and fill in the form to save your profile/inquiry and prepare a summary for <strong>WhatsApp Support</strong>.
         </p>
       </div>
 
@@ -767,7 +854,7 @@
           </div>
 
           <button type="submit" class="w-full bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-900/20 transition text-sm sm:text-base">
-            Prepare Free Demo / Inquiry for WhatsApp Support
+            Submit Inquiry &amp; Prepare WhatsApp Message
           </button>
         </form>
 
@@ -815,7 +902,7 @@
           </div>
 
           <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-indigo-950 font-extrabold py-4 rounded-2xl shadow-lg transition text-sm sm:text-base">
-            Prepare Teacher Application (Free)
+            Submit Educator Profile (Free)
           </button>
         </form>
 
@@ -828,7 +915,7 @@
               <pre id="success-formatted-text" class="text-xs bg-white/90 border border-emerald-200 rounded-xl p-3 text-slate-700 whitespace-pre-wrap"></pre>
               <div class="pt-2 flex flex-wrap gap-3">
                 <button type="button" id="copy-inquiry-btn" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
-                  <span>Copy Message for WhatsApp Support</span>
+                  <span>WhatsApp / Copy Message</span>
                 </button>
                 <button type="button" onclick="resetForms()" class="text-xs sm:text-sm font-semibold text-emerald-800 underline px-2 py-2">
                   Submit Another Response
@@ -1087,11 +1174,11 @@
             <strong>ShikshakSetu (शिक्षकसेतु)</strong> connects dedicated educators, schools, and learners across India with free starter material on Google Drive, Sainik School &amp; Navodaya exam prep, paid test series, home/online tuition offers, and career tools.
           </p>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Personal details are kept safe from public display, teacher career tools remain intact, and teachers can use direct school apply links whenever a school provides one.
+            Teachers can apply directly to schools with database recording or reach out via WhatsApp, while self-updated listings keep vacancies and tuition offers fresh.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <span class="bg-indigo-50 text-indigo-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-indigo-100">✓ Drive-Backed Free Material</span>
-            <span class="bg-amber-50 text-amber-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-amber-200">✓ Direct Apply to School Support</span>
+            <span class="bg-amber-50 text-amber-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-amber-200">✓ Direct Apply + WhatsApp Support</span>
             <span class="bg-emerald-50 text-emerald-900 text-xs font-semibold px-3.5 py-2 rounded-xl border border-emerald-200">✓ Self-Update Vacancy &amp; Tuition Board</span>
           </div>
         </div>
@@ -1111,11 +1198,11 @@
 
           <details class="group bg-slate-50 rounded-2xl p-5 border border-slate-200/80 open:bg-amber-50/40 open:border-amber-300 transition">
             <summary class="font-bold text-sm sm:text-base text-indigo-950 cursor-pointer list-none flex justify-between items-center">
-              <span>Can teachers apply directly to schools?</span>
+              <span>Can teachers apply directly to schools and also use WhatsApp?</span>
               <span class="text-amber-600 font-bold text-lg group-open:rotate-45 transition">+</span>
             </summary>
             <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
-              Yes. Whenever a school vacancy includes a direct school application link or email, a <strong>Direct Apply to School</strong> action is provided while keeping personal details private.
+              Yes. Every vacancy card includes both <strong>Direct Apply</strong> (which opens a quick application form saved to Supabase) and <strong>WhatsApp</strong> so you can choose either or both.
             </p>
           </details>
 
@@ -1189,6 +1276,15 @@
 
     const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link";
 
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function copyPlainText(text, onDone) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
@@ -1206,9 +1302,21 @@
       tempInput.value = text;
       document.body.appendChild(tempInput);
       tempInput.select();
-      document.execCommand('copy');
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
       document.body.removeChild(tempInput);
       if (onDone) onDone();
+    }
+
+    function openWhatsAppOrCopy(messageText, onCopied) {
+      const cleanNumber = String(SUPABASE_CONFIG.whatsappNumber || '').replace(/\D/g, '');
+      if (cleanNumber.length >= 10) {
+        const waUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(messageText)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        copyPlainText(messageText, onCopied);
+      }
     }
 
     // 1. Mobile Menu Toggle
@@ -1248,7 +1356,7 @@
       });
     });
 
-    // 2. Subject & Exam Explorer (Includes Sainik School, Navodaya & Paid Test Series)
+    // 2. Subject & Exam Explorer
     const subjectsData = [
       {
         title: "School All-Subjects (Class 1–8)",
@@ -1326,31 +1434,34 @@
     }
 
     function renderSubjects(filter = 'all') {
+      if (!subjectsGrid) return;
       subjectsGrid.innerHTML = '';
       const filtered = filter === 'all'
         ? subjectsData
         : subjectsData.filter(item => item.category === filter);
 
       filtered.forEach(item => {
+        const safeTitle = escapeHtml(item.title);
+        const jsTitle = item.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         const card = document.createElement('div');
         card.className = 'bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between';
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-bold uppercase tracking-wide bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">${item.badge}</span>
-              <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${item.mode}</span>
+              <span class="text-[11px] font-bold uppercase tracking-wide bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">${escapeHtml(item.badge)}</span>
+              <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${escapeHtml(item.mode)}</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-indigo-950 mb-2">${item.title}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">${item.desc}</p>
+            <h3 class="font-display font-bold text-lg text-indigo-950 mb-2">${safeTitle}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">${escapeHtml(item.desc)}</p>
           </div>
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <button type="button" onclick="bookSpecificSubject('${item.title.replace(/'/g, "\\'")}')" class="text-xs sm:text-sm font-bold text-indigo-900 hover:text-amber-600 transition">
+            <button type="button" onclick="bookSpecificSubject('${jsTitle}')" class="text-xs sm:text-sm font-bold text-indigo-900 hover:text-amber-600 transition">
               Book Demo →
             </button>
-            <button type="button" onclick="prepareSupportInquiry('${item.title.replace(/'/g, "\\'")} — Test Series / Offer')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 transition">
+            <button type="button" onclick="prepareSupportInquiry('${jsTitle} — Test Series / Offer')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 transition">
               Test Series / Offer
             </button>
-            <button type="button" onclick="teachSpecificSubject('${item.title.replace(/'/g, "\\'")}')" class="text-xs font-semibold text-slate-500 hover:text-indigo-900 transition">
+            <button type="button" onclick="teachSpecificSubject('${jsTitle}')" class="text-xs font-semibold text-slate-500 hover:text-indigo-900 transition">
               Teach This
             </button>
           </div>
@@ -1426,6 +1537,7 @@
     }
 
     function showBoardStatus(msg) {
+      if (!boardStatusMsg) return;
       boardStatusMsg.textContent = msg;
       boardStatusMsg.classList.remove('hidden');
       setTimeout(() => boardStatusMsg.classList.add('hidden'), 3500);
@@ -1438,11 +1550,12 @@
         `Location/Mode: ${boardLocation.value.trim() || '-'}\n` +
         `Subjects/Offer: ${boardSubjects.value.trim() || '-'}\n` +
         `Notes: ${boardNotes.value.trim() || '-'}\n` +
-        `Direct Apply Link: ${boardApplyUrl.value.trim() || 'Via WhatsApp Support'}`
+        `Direct Apply Link: ${boardApplyUrl.value.trim() || 'Via ShikshakSetu Direct Apply / WhatsApp'}`
       );
     }
 
     function renderSelfBoard() {
+      if (!selfBoardList) return;
       const items = loadBoardItems();
       selfBoardList.innerHTML = '';
       if (!items.length) {
@@ -1451,29 +1564,40 @@
       }
 
       items.forEach((item, idx) => {
-        const hasDirectLink = Boolean(item.applyUrl && /^https?:\/\//i.test(item.applyUrl.trim()));
-        const actionHtml = hasDirectLink
-          ? `<a href="${item.applyUrl.trim()}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg transition">Direct Apply to School</a>`
-          : `<button type="button" onclick="prepareSupportInquiry('${String(item.type + ': ' + item.org).replace(/'/g, "\\'")}')" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg transition">WhatsApp Support</button>`;
+        const safeType = escapeHtml(item.type || 'Listing');
+        const safeOrg = escapeHtml(item.org || '');
+        const safeLocation = escapeHtml(item.location || '');
+        const safeSubjects = escapeHtml(item.subjects || '');
+        const safeNotes = escapeHtml(item.notes || '');
+        const jsLabel = `${item.type || 'Listing'}: ${item.org || ''}`.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsOrg = (item.org || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsLoc = (item.location || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsSub = (item.subjects || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsUrl = (item.applyUrl || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
         const card = document.createElement('div');
         card.className = 'bg-white rounded-2xl p-4 border border-amber-200 shadow-sm flex flex-col justify-between';
         card.innerHTML = `
           <div>
-            <span class="inline-block text-[11px] font-bold uppercase bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full mb-1.5">${item.type}</span>
-            <h4 class="font-display font-bold text-base text-indigo-950">${item.org}</h4>
-            <p class="text-xs text-slate-600 mt-1"><strong>Mode/Place:</strong> ${item.location}</p>
-            <p class="text-xs text-slate-700 mt-0.5"><strong>Subjects/Offer:</strong> ${item.subjects}</p>
-            ${item.notes ? `<p class="text-xs text-slate-500 mt-1.5">${item.notes}</p>` : ''}
+            <span class="inline-block text-[11px] font-bold uppercase bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full mb-1.5">${safeType}</span>
+            <h4 class="font-display font-bold text-base text-indigo-950">${safeOrg}</h4>
+            <p class="text-xs text-slate-600 mt-1"><strong>Mode/Place:</strong> ${safeLocation}</p>
+            <p class="text-xs text-slate-700 mt-0.5"><strong>Subjects/Offer:</strong> ${safeSubjects}</p>
+            ${safeNotes ? `<p class="text-xs text-slate-500 mt-1.5">${safeNotes}</p>` : ''}
           </div>
           <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-slate-100">
+            <button type="button" onclick="openDirectApplyModal({ id: 'board-${idx}', role: '${jsSub}', school: '${jsOrg}', location: '${jsLoc}', directApplyUrl: '${jsUrl}' })" class="text-xs font-bold bg-indigo-900 hover:bg-indigo-800 text-white px-3 py-1.5 rounded-lg transition">
+              Direct Apply
+            </button>
+            <button type="button" onclick="triggerVacancyWhatsApp({ role: '${jsSub}', school: '${jsOrg}', location: '${jsLoc}', directApplyUrl: '${jsUrl}' })" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg transition">
+              WhatsApp
+            </button>
             <button type="button" data-action="edit" data-idx="${idx}" class="text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 px-3 py-1.5 rounded-lg transition">
-              Edit / Update
+              Edit
             </button>
             <button type="button" data-action="delete" data-idx="${idx}" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 rounded-lg transition">
               Remove
             </button>
-            ${actionHtml}
           </div>
         `;
         selfBoardList.appendChild(card);
@@ -1506,45 +1630,64 @@
       });
     }
 
-    boardSupportBtn.addEventListener('click', () => {
-      copyPlainText(buildBoardSummaryText(), () => {
-        showBoardStatus('✓ Formatted update copied for WhatsApp Support.');
+    if (boardSupportBtn) {
+      boardSupportBtn.addEventListener('click', () => {
+        const summary = buildBoardSummaryText();
+        openWhatsAppOrCopy(summary, () => {
+          showBoardStatus('✓ Formatted update copied for WhatsApp Support.');
+        });
       });
-    });
+    }
 
-    boardForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const items = loadBoardItems();
-      const entry = {
-        type: boardType.value,
-        org: boardOrg.value.trim(),
-        location: boardLocation.value.trim(),
-        subjects: boardSubjects.value.trim(),
-        notes: boardNotes.value.trim(),
-        applyUrl: boardApplyUrl.value.trim()
-      };
-      if (boardEditIndex.value !== '' && items[Number(boardEditIndex.value)]) {
-        items[Number(boardEditIndex.value)] = entry;
-      } else {
-        items.unshift(entry);
-      }
-      saveBoardItems(items);
-      renderSelfBoard();
-      boardEditIndex.value = '';
-      boardSaveBtn.textContent = 'Save & Update Board';
-      boardForm.reset();
-      showBoardStatus('✓ Board updated successfully.');
-    });
+    if (boardForm) {
+      boardForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const items = loadBoardItems();
+        const entry = {
+          type: boardType.value,
+          org: boardOrg.value.trim(),
+          location: boardLocation.value.trim(),
+          subjects: boardSubjects.value.trim(),
+          notes: boardNotes.value.trim(),
+          applyUrl: boardApplyUrl.value.trim()
+        };
+        if (boardEditIndex.value !== '' && items[Number(boardEditIndex.value)]) {
+          items[Number(boardEditIndex.value)] = entry;
+        } else {
+          items.unshift(entry);
+        }
+        saveBoardItems(items);
+        renderSelfBoard();
 
-    boardClearBtn.addEventListener('click', () => {
-      boardEditIndex.value = '';
-      boardSaveBtn.textContent = 'Save & Update Board';
-      boardForm.reset();
-    });
+        if (window.ShikshakSetuSupabase && boardEditIndex.value === '') {
+          await window.ShikshakSetuSupabase.insertRow('vacancies', {
+            listing_type: entry.type,
+            org: entry.org,
+            location: entry.location,
+            subjects: entry.subjects,
+            notes: entry.notes,
+            apply_url: entry.applyUrl
+          });
+        }
+
+        boardEditIndex.value = '';
+        boardSaveBtn.textContent = 'Save & Update Board';
+        boardForm.reset();
+        showBoardStatus('✓ Board updated successfully.');
+      });
+    }
+
+    if (boardClearBtn) {
+      boardClearBtn.addEventListener('click', () => {
+        boardEditIndex.value = '';
+        boardSaveBtn.textContent = 'Save & Update Board';
+        boardForm.reset();
+      });
+    }
 
     renderSelfBoard();
 
-    // 2B. Featured School Job Vacancies & Direct Apply to School
+    // 2B. Featured School Job Vacancies + Direct Apply to School + WhatsApp
     const vacanciesData = [
       {
         id: "prt-english-evs",
@@ -1629,6 +1772,23 @@
     const vacanciesGrid = document.getElementById('vacancies-grid');
     const vacancyFilterBtns = document.querySelectorAll('.vfilter-btn');
 
+    function formatVacancyWhatsAppMessage(job) {
+      return (
+        `ShikshakSetu (शिक्षकसेतु) — Job Application / Inquiry\n` +
+        `Post: ${job.role || '-'}\n` +
+        `School/Org: ${job.school || '-'}\n` +
+        `Location: ${job.location || '-'}` +
+        (job.directApplyUrl ? `\nSchool Link: ${job.directApplyUrl}` : '')
+      );
+    }
+
+    function triggerVacancyWhatsApp(job) {
+      const msg = formatVacancyWhatsAppMessage(job);
+      openWhatsAppOrCopy(msg, () => {
+        showBoardStatus(`✓ Application message for ${job.role || 'this opening'} copied for WhatsApp.`);
+      });
+    }
+
     function renderVacancies(filter = 'all') {
       if (!vacanciesGrid) return;
       vacanciesGrid.innerHTML = '';
@@ -1637,29 +1797,39 @@
         ? vacanciesData
         : vacanciesData.filter(v => v.category === filter);
 
-      filtered.forEach(job => {
-        const hasDirectUrl = Boolean(job.directApplyUrl && /^https?:\/\//i.test(job.directApplyUrl));
-        const ctaHtml = hasDirectUrl
-          ? `<a href="${job.directApplyUrl}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition">Direct Apply to School</a>`
-          : `<button type="button" onclick="prepareSupportInquiry('School Vacancy: ${job.role.replace(/'/g, "\\'")} (${job.school.replace(/'/g, "\\'")})')" class="w-full text-center bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition">Apply via WhatsApp Support</button>`;
+      filtered.forEach((job, index) => {
+        const jsJobPayload = JSON.stringify({
+          id: job.id || `job-${index}`,
+          role: job.role || '',
+          school: job.school || '',
+          location: job.location || '',
+          directApplyUrl: job.directApplyUrl || ''
+        }).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
         const card = document.createElement('div');
         card.className = 'bg-slate-50 rounded-2xl p-6 border border-slate-200/90 hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between';
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-bold uppercase tracking-wide bg-indigo-100 text-indigo-900 px-2.5 py-1 rounded-full">${job.badge}</span>
-              <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">${job.mode}</span>
+              <span class="text-[11px] font-bold uppercase tracking-wide bg-indigo-100 text-indigo-900 px-2.5 py-1 rounded-full">${escapeHtml(job.badge)}</span>
+              <span class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">${escapeHtml(job.mode)}</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-indigo-950 mb-1">${job.role}</h3>
-            <p class="text-xs sm:text-sm font-semibold text-amber-800 mb-3">${job.school} • ${job.location}</p>
+            <h3 class="font-display font-bold text-lg text-indigo-950 mb-1">${escapeHtml(job.role)}</h3>
+            <p class="text-xs sm:text-sm font-semibold text-amber-800 mb-3">${escapeHtml(job.school)} • ${escapeHtml(job.location)}</p>
             <div class="space-y-1.5 text-xs sm:text-sm text-slate-600 bg-white p-3.5 rounded-xl border border-slate-200/70 mb-5">
-              <p><strong class="text-slate-800">Classes:</strong> ${job.classLevel}</p>
-              <p><strong class="text-slate-800">Qualification:</strong> ${job.qualification}</p>
-              <p><strong class="text-slate-800">Salary:</strong> <span class="text-emerald-700 font-bold">${job.salary}</span></p>
+              <p><strong class="text-slate-800">Classes:</strong> ${escapeHtml(job.classLevel)}</p>
+              <p><strong class="text-slate-800">Qualification:</strong> ${escapeHtml(job.qualification)}</p>
+              <p><strong class="text-slate-800">Salary:</strong> <span class="text-emerald-700 font-bold">${escapeHtml(job.salary)}</span></p>
             </div>
           </div>
-          ${ctaHtml}
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick='openDirectApplyModal(${jsJobPayload})' class="w-full text-center bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-3 px-3 rounded-xl text-xs sm:text-sm transition">
+              Direct Apply
+            </button>
+            <button type="button" onclick='triggerVacancyWhatsApp(${jsJobPayload})' class="w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-3 rounded-xl text-xs sm:text-sm transition">
+              WhatsApp
+            </button>
+          </div>
         `;
         vacanciesGrid.appendChild(card);
       });
@@ -1679,6 +1849,147 @@
 
     renderVacancies('all');
 
+    // Direct Apply Modal Logic + Supabase job_applications Sync
+    const directApplyModal = document.getElementById('direct-apply-modal');
+    const directApplyForm = document.getElementById('direct-apply-form');
+    const directApplyResult = document.getElementById('direct-apply-result');
+    const directApplySubmitBtn = document.getElementById('direct-apply-submit-btn');
+    const modalWhatsAppBtn = document.getElementById('modal-whatsapp-btn');
+
+    let activeApplyJob = {
+      id: '',
+      role: '',
+      school: '',
+      location: '',
+      directApplyUrl: ''
+    };
+
+    function openDirectApplyModal(job) {
+      activeApplyJob = {
+        id: job?.id || '',
+        role: job?.role || 'Teaching Opening',
+        school: job?.school || 'School / Institute',
+        location: job?.location || '',
+        directApplyUrl: job?.directApplyUrl || ''
+      };
+
+      document.getElementById('apply-vacancy-id').value = activeApplyJob.id;
+      document.getElementById('apply-school-name').value = activeApplyJob.school;
+      document.getElementById('apply-post-title').value = activeApplyJob.role;
+      document.getElementById('apply-external-url').value = activeApplyJob.directApplyUrl;
+
+      document.getElementById('apply-modal-title').textContent = `Direct Apply — ${activeApplyJob.role}`;
+      document.getElementById('apply-modal-subtitle').textContent =
+        `${activeApplyJob.school}${activeApplyJob.location ? ` • ${activeApplyJob.location}` : ''}`;
+
+      directApplyForm.reset();
+      directApplyForm.classList.remove('hidden');
+      directApplyResult.classList.add('hidden');
+      directApplySubmitBtn.disabled = false;
+      directApplySubmitBtn.textContent = 'Submit Direct Application';
+
+      directApplyModal.classList.remove('hidden');
+      document.getElementById('applicant-name').focus();
+    }
+
+    function closeDirectApplyModal() {
+      if (directApplyModal) {
+        directApplyModal.classList.add('hidden');
+      }
+    }
+
+    if (directApplyModal) {
+      directApplyModal.addEventListener('click', (e) => {
+        if (e.target === directApplyModal) {
+          closeDirectApplyModal();
+        }
+      });
+    }
+
+    if (modalWhatsAppBtn) {
+      modalWhatsAppBtn.addEventListener('click', () => {
+        const applicantName = document.getElementById('applicant-name').value.trim();
+        const applicantPhone = document.getElementById('applicant-phone').value.trim();
+        const qual = document.getElementById('applicant-qual').value.trim();
+        const exp = document.getElementById('applicant-exp').value.trim();
+
+        const customMsg =
+          `ShikshakSetu (शिक्षकसेतु) — Direct Application via WhatsApp\n` +
+          `Post: ${activeApplyJob.role}\n` +
+          `School: ${activeApplyJob.school}\n` +
+          `Applicant: ${applicantName || '-'}\n` +
+          `Phone/WhatsApp: ${applicantPhone || '-'}\n` +
+          `Qualification: ${qual || '-'}\n` +
+          `Experience: ${exp || '-'}`;
+
+        openWhatsAppOrCopy(customMsg, () => {
+          showBoardStatus('✓ Application details copied for WhatsApp.');
+        });
+      });
+    }
+
+    if (directApplyForm) {
+      directApplyForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const applicantName = document.getElementById('applicant-name').value.trim();
+        const applicantPhone = document.getElementById('applicant-phone').value.trim();
+        const qualification = document.getElementById('applicant-qual').value.trim();
+        const experience = document.getElementById('applicant-exp').value.trim();
+        const resumeLink = document.getElementById('applicant-resume').value.trim();
+
+        directApplySubmitBtn.disabled = true;
+        directApplySubmitBtn.textContent = 'Submitting...';
+
+        const payload = {
+          vacancy_id: activeApplyJob.id || null,
+          school_name: activeApplyJob.school || null,
+          post_title: activeApplyJob.role || null,
+          applicant_name: applicantName,
+          applicant_phone: applicantPhone,
+          qualification: qualification || null,
+          experience: experience || null,
+          resume_link: resumeLink || null
+        };
+
+        let syncResult = { synced: false };
+        if (window.ShikshakSetuSupabase && typeof window.ShikshakSetuSupabase.insertRow === 'function') {
+          try {
+            syncResult = await window.ShikshakSetuSupabase.insertRow('applications', payload);
+          } catch (err) {
+            syncResult = { synced: false, error: err && err.message ? err.message : 'Network error' };
+          }
+        }
+
+        const portalLinkEl = document.getElementById('direct-apply-school-portal-link');
+        if (/^https?:\/\//i.test(activeApplyJob.directApplyUrl)) {
+          portalLinkEl.href = activeApplyJob.directApplyUrl;
+          portalLinkEl.classList.remove('hidden');
+        } else {
+          portalLinkEl.classList.add('hidden');
+        }
+
+        directApplyForm.classList.add('hidden');
+        directApplyResult.classList.remove('hidden');
+
+        if (syncResult && syncResult.synced) {
+          document.getElementById('direct-apply-status-title').textContent =
+            `Application Submitted for ${activeApplyJob.role}!`;
+          document.getElementById('direct-apply-status-detail').textContent =
+            `Saved to ShikshakSetu Supabase (job_applications) for ${activeApplyJob.school}. You can also share your details on WhatsApp anytime.`;
+        } else {
+          document.getElementById('direct-apply-status-title').textContent =
+            `Application Prepared for ${activeApplyJob.role}`;
+          document.getElementById('direct-apply-status-detail').textContent =
+            `Live database sync could not complete right now${syncResult && syncResult.error ? ` (${syncResult.error})` : ''}. Use the WhatsApp button above to send your application right away.`;
+        }
+
+        directApplySubmitBtn.disabled = false;
+        directApplySubmitBtn.textContent = 'Submit Direct Application';
+      });
+    }
+
+    // Post a School Vacancy Form
     const schoolVacancyForm = document.getElementById('school-vacancy-form');
     const vacancySuccessBox = document.getElementById('vacancy-success-box');
     const vacancyCopyBtn = document.getElementById('vacancy-copy-btn');
@@ -1686,25 +1997,36 @@
     let latestVacancyMessage = '';
 
     if (schoolVacancyForm) {
-      schoolVacancyForm.addEventListener('submit', function(e) {
+      schoolVacancyForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         const data = new FormData(schoolVacancyForm);
-        const schoolName = data.get('school_name');
-        const contactPerson = data.get('contact_person');
-        const directTarget = (data.get('direct_apply_target') || '').trim();
-        const location = data.get('location');
-        const subject = data.get('subject');
-        const classLevel = data.get('class_level');
-        const workMode = data.get('work_mode');
-        const qualification = data.get('qualification');
-        const salary = data.get('salary');
-        const notes = data.get('notes') || 'None';
+        const schoolName = String(data.get('school_name') || '').trim();
+        const contactPerson = String(data.get('contact_person') || '').trim();
+        const directTarget = String(data.get('direct_apply_target') || '').trim();
+        const location = String(data.get('location') || '').trim();
+        const subject = String(data.get('subject') || '').trim();
+        const classLevel = String(data.get('class_level') || '').trim();
+        const workMode = String(data.get('work_mode') || '').trim();
+        const qualification = String(data.get('qualification') || '').trim();
+        const salary = String(data.get('salary') || '').trim();
+        const notes = String(data.get('notes') || '').trim() || 'None';
+
+        if (window.ShikshakSetuSupabase) {
+          await window.ShikshakSetuSupabase.insertRow('vacancies', {
+            listing_type: 'School Vacancy',
+            org: schoolName,
+            location: location,
+            subjects: `${subject} (${classLevel}, ${workMode})`,
+            notes: `Contact: ${contactPerson} | Qual: ${qualification} | Salary: ${salary} | ${notes}`,
+            apply_url: /^https?:\/\//i.test(directTarget) ? directTarget : ''
+          });
+        }
 
         latestVacancyMessage =
           `ShikshakSetu (शिक्षकसेतु) — School Job Vacancy\n` +
           `School: ${schoolName}\n` +
           `Contact Desk: ${contactPerson}\n` +
-          `Direct Apply Link/Email: ${directTarget || 'Via WhatsApp Support'}\n` +
+          `Direct Apply Link/Email: ${directTarget || 'Via ShikshakSetu'}\n` +
           `Location: ${location}\n` +
           `Subject(s): ${subject}\n` +
           `Class Level: ${classLevel}\n` +
@@ -1715,7 +2037,7 @@
 
         document.getElementById('vacancy-success-title').textContent = `Vacancy Ready for ${schoolName}!`;
         document.getElementById('vacancy-success-message').textContent =
-          `Your opening for ${subject} (${classLevel}, ${workMode}) in ${location} is formatted below. Copy it for WhatsApp Support or open the direct school apply link if provided.`;
+          `Your opening for ${subject} (${classLevel}, ${workMode}) in ${location} is formatted below. Send/copy it for WhatsApp or open the direct school apply link if provided.`;
         document.getElementById('vacancy-formatted-preview').textContent = latestVacancyMessage;
 
         if (/^https?:\/\//i.test(directTarget)) {
@@ -1732,9 +2054,9 @@
 
     if (vacancyCopyBtn) {
       vacancyCopyBtn.addEventListener('click', () => {
-        copyPlainText(latestVacancyMessage, () => {
+        openWhatsAppOrCopy(latestVacancyMessage, () => {
           const orig = vacancyCopyBtn.textContent;
-          vacancyCopyBtn.textContent = '✓ Copied for WhatsApp Support!';
+          vacancyCopyBtn.textContent = '✓ Copied for WhatsApp!';
           setTimeout(() => { vacancyCopyBtn.textContent = orig; }, 2500);
         });
       });
@@ -1824,65 +2146,92 @@
       document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
     }
 
-    studentForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const formData = new FormData(studentForm);
-      const name = formData.get('name');
-      const subject = formData.get('subject');
-      const mode = formData.get('mode');
-      const city = formData.get('city');
-      const phone = formData.get('phone');
+    if (studentForm) {
+      studentForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const formData = new FormData(studentForm);
+        const name = String(formData.get('name') || '').trim();
+        const subject = String(formData.get('subject') || '').trim();
+        const mode = String(formData.get('mode') || '').trim();
+        const city = String(formData.get('city') || '').trim();
+        const phone = String(formData.get('phone') || '').trim();
 
-      latestInquiryText =
-        `ShikshakSetu (शिक्षकसेतु) — Demo / Test Series Inquiry\n` +
-        `Name: ${name}\n` +
-        `Subject/Exam/Skill: ${subject}\n` +
-        `Mode: ${mode}\n` +
-        `City: ${city}\n` +
-        `Contact Note: ${phone}`;
+        if (window.ShikshakSetuSupabase) {
+          await window.ShikshakSetuSupabase.insertRow('inquiries', {
+            inquiry_type: 'Student Demo / Test Series',
+            name,
+            phone,
+            subject,
+            mode,
+            city
+          });
+        }
 
-      document.getElementById('success-title').textContent = `Namaste ${name}! Your Request is Ready.`;
-      document.getElementById('success-message').textContent =
-        `We prepared your request for ${subject} (${mode}) in ${city}. Copy the message below for WhatsApp Support, or explore our Google Drive folder (${DRIVE_FOLDER_URL}) for free starter material.`;
-      document.getElementById('success-formatted-text').textContent = latestInquiryText;
+        latestInquiryText =
+          `ShikshakSetu (शिक्षकसेतु) — Demo / Test Series Inquiry\n` +
+          `Name: ${name}\n` +
+          `Subject/Exam/Skill: ${subject}\n` +
+          `Mode: ${mode}\n` +
+          `City: ${city}\n` +
+          `Contact Note: ${phone}`;
 
-      studentForm.classList.add('hidden');
-      formSuccessBox.classList.remove('hidden');
-    });
+        document.getElementById('success-title').textContent = `Namaste ${name}! Your Request is Ready.`;
+        document.getElementById('success-message').textContent =
+          `We prepared your request for ${subject} (${mode}) in ${city}. Send/copy the message below for WhatsApp Support, or explore our Google Drive folder (${DRIVE_FOLDER_URL}) for free starter material.`;
+        document.getElementById('success-formatted-text').textContent = latestInquiryText;
 
-    teacherForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const formData = new FormData(teacherForm);
-      const name = formData.get('name');
-      const subjects = formData.get('subjects');
-      const mode = formData.get('teach_mode');
-      const city = formData.get('city');
-      const qual = formData.get('qualification');
-      const phone = formData.get('phone');
+        studentForm.classList.add('hidden');
+        formSuccessBox.classList.remove('hidden');
+      });
+    }
 
-      latestInquiryText =
-        `ShikshakSetu (शिक्षकसेतु) — Teacher Registration\n` +
-        `Name: ${name}\n` +
-        `Subjects/Skills: ${subjects}\n` +
-        `Mode: ${mode}\n` +
-        `Qualification: ${qual}\n` +
-        `City: ${city}\n` +
-        `Contact Note: ${phone}`;
+    if (teacherForm) {
+      teacherForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const formData = new FormData(teacherForm);
+        const name = String(formData.get('name') || '').trim();
+        const subjects = String(formData.get('subjects') || '').trim();
+        const mode = String(formData.get('teach_mode') || '').trim();
+        const city = String(formData.get('city') || '').trim();
+        const qual = String(formData.get('qualification') || '').trim();
+        const phone = String(formData.get('phone') || '').trim();
 
-      document.getElementById('success-title').textContent = `Welcome aboard, ${name}!`;
-      document.getElementById('success-message').textContent =
-        `Your teacher profile for ${subjects} (${mode}) in ${city} is ready below. Copy it to send to WhatsApp Support.`;
-      document.getElementById('success-formatted-text').textContent = latestInquiryText;
+        if (window.ShikshakSetuSupabase) {
+          await window.ShikshakSetuSupabase.insertRow('educators', {
+            name,
+            group_name: mode,
+            qual,
+            spec: subjects,
+            city,
+            exp: phone || 'Available via ShikshakSetu',
+            badge: 'Educator Profile'
+          });
+        }
 
-      teacherForm.classList.add('hidden');
-      formSuccessBox.classList.remove('hidden');
-    });
+        latestInquiryText =
+          `ShikshakSetu (शिक्षकसेतु) — Teacher Registration\n` +
+          `Name: ${name}\n` +
+          `Subjects/Skills: ${subjects}\n` +
+          `Mode: ${mode}\n` +
+          `Qualification: ${qual}\n` +
+          `City: ${city}\n` +
+          `Contact Note: ${phone}`;
+
+        document.getElementById('success-title').textContent = `Welcome aboard, ${name}!`;
+        document.getElementById('success-message').textContent =
+          `Your teacher profile for ${subjects} (${mode}) in ${city} is ready below. Send/copy it for WhatsApp Support.`;
+        document.getElementById('success-formatted-text').textContent = latestInquiryText;
+
+        teacherForm.classList.add('hidden');
+        formSuccessBox.classList.remove('hidden');
+      });
+    }
 
     if (copyInquiryBtn) {
       copyInquiryBtn.addEventListener('click', () => {
-        copyPlainText(latestInquiryText, () => {
+        openWhatsAppOrCopy(latestInquiryText, () => {
           const orig = copyInquiryBtn.textContent;
-          copyInquiryBtn.textContent = '✓ Copied for WhatsApp Support!';
+          copyInquiryBtn.textContent = '✓ Copied for WhatsApp!';
           setTimeout(() => { copyInquiryBtn.textContent = orig; }, 2500);
         });
       });
@@ -1947,7 +2296,7 @@
         : ['Concept Clarity', '1-on-1 Mentoring', 'Exam Preparation', 'Student Engagement'];
 
       skillsContainer.innerHTML = skillsList
-        .map(skill => `<span class="bg-indigo-50 text-indigo-900 border border-indigo-100 text-xs font-semibold px-3 py-1 rounded-lg">${skill}</span>`)
+        .map(skill => `<span class="bg-indigo-50 text-indigo-900 border border-indigo-100 text-xs font-semibold px-3 py-1 rounded-lg">${escapeHtml(skill)}</span>`)
         .join('');
     }
 
@@ -2049,12 +2398,14 @@
     const icatButtons = document.querySelectorAll('.icat-btn');
 
     function renderInterviewQuestions(cat = 'all') {
+      if (!interviewListEl) return;
       interviewListEl.innerHTML = '';
       const filtered = cat === 'all'
         ? interviewQuestions
         : interviewQuestions.filter(q => q.category === cat);
 
       filtered.forEach((item, index) => {
+        const jsAnswer = item.answer.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         const card = document.createElement('details');
         card.className = 'group bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm open:border-indigo-400 open:shadow-md transition';
         if (index === 0) card.open = true;
@@ -2062,21 +2413,21 @@
         card.innerHTML = `
           <summary class="cursor-pointer list-none flex items-start justify-between gap-4">
             <div>
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-800 px-2.5 py-0.5 rounded-full mb-1.5">${item.tag}</span>
-              <h4 class="font-display font-bold text-base sm:text-lg text-indigo-950">${item.question}</h4>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-800 px-2.5 py-0.5 rounded-full mb-1.5">${escapeHtml(item.tag)}</span>
+              <h4 class="font-display font-bold text-base sm:text-lg text-indigo-950">${escapeHtml(item.question)}</h4>
             </div>
             <span class="w-8 h-8 rounded-xl bg-slate-100 group-open:bg-indigo-900 group-open:text-white text-slate-700 flex items-center justify-center font-bold shrink-0 transition">+</span>
           </summary>
           <div class="mt-4 pt-4 border-t border-slate-100 space-y-3 text-xs sm:text-sm">
             <div class="bg-amber-50/80 border border-amber-200/70 p-3.5 rounded-xl text-amber-950">
-              <strong>💡 Why they ask this:</strong> ${item.why}
+              <strong>💡 Why they ask this:</strong> ${escapeHtml(item.why)}
             </div>
             <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl text-slate-700 leading-relaxed">
               <strong class="text-indigo-950 block mb-1">✅ Sample Winning Answer:</strong>
-              "${item.answer}"
+              "${escapeHtml(item.answer)}"
             </div>
             <div class="flex justify-end">
-              <button type="button" onclick="copySampleAnswer(this, '${item.answer.replace(/'/g, "\\'")}')" class="text-xs font-bold text-indigo-800 hover:text-amber-600 bg-indigo-50 px-3.5 py-2 rounded-lg transition">
+              <button type="button" onclick="copySampleAnswer(this, '${jsAnswer}')" class="text-xs font-bold text-indigo-800 hover:text-amber-600 bg-indigo-50 px-3.5 py-2 rounded-lg transition">
                 📋 Copy Answer
               </button>
             </div>
