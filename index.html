@@ -900,6 +900,16 @@
               <input type="text" name="city" required placeholder="e.g., Rewari, Haryana" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
             </div>
           </div>
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+            <label for="teacher-photo-input" class="block text-sm font-semibold text-indigo-950 mb-1">
+              Profile Photo (Optional — Shown on Live Educator Showcase)
+            </label>
+            <input type="file" id="teacher-photo-input" name="photo_file" accept="image/*" class="block w-full text-xs sm:text-sm text-slate-700 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-900 file:text-white hover:file:bg-indigo-800 cursor-pointer">
+            <p class="text-[11px] text-slate-500 mt-1.5">
+              JPG/PNG recommended (max ~2MB). Uploaded to Supabase <code>photos</code> bucket and linked to your public educator card.
+            </p>
+                    </div>
+          
 
           <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-indigo-950 font-extrabold py-4 rounded-2xl shadow-lg transition text-sm sm:text-base">
             Submit Educator Profile (Free)
@@ -927,6 +937,26 @@
       </div>
     </div>
   </section>
+    <!-- LIVE EDUCATOR SHOWCASE -->
+  <section id="educator-showcase" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Verified &amp; Registered Faculty</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-indigo-950 mt-1">Live Educator Showcase</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Browse educators ready for home tuition, live online classes, and exam guidance—connect directly on WhatsApp.
+          </p>
+        </div>
+        <button type="button" onclick="renderEducatorShowcase()" class="self-start sm:self-auto bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+          ↻ Refresh Showcase
+        </button>
+      </div>
+
+      <div id="educator-showcase-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+  
 
   <!-- TEACHER CAREER CORNER (RESUME MAKER & INTERVIEW PREP) -->
   <section id="teacher-corner" class="py-16 sm:py-20 bg-gradient-to-b from-amber-50/60 via-white to-slate-50 border-t border-slate-200/80">
@@ -2459,5 +2489,178 @@
 
     renderInterviewQuestions('all');
   </script>
+      const educatorShowcaseGrid = document.getElementById('educator-showcase-grid');
+    const teacherFormEl = document.getElementById('teacher-form');
+    const teacherPhotoInput = document.getElementById('teacher-photo-input');
+    const formSuccessBox = document.getElementById('form-success-box');
+    const successTitle = document.getElementById('success-title');
+    const successMessage = document.getElementById('success-message');
+    const successFormattedText = document.getElementById('success-formatted-text');
+    const copyInquiryBtn = document.getElementById('copy-inquiry-btn');
+
+    function getDirectWhatsAppUrl(phoneRaw, messageText) {
+      const digits = String(phoneRaw || '').replace(/\D/g, '');
+      const normalized = digits.length === 10 ? `91${digits}` : digits;
+      const target = normalized.length >= 10 ? normalized : String(SUPABASE_CONFIG.whatsappNumber || '').replace(/\D/g, '');
+      if (target.length >= 10) {
+        return `https://wa.me/${target}?text=${encodeURIComponent(messageText)}`;
+      }
+      return '';
+    }
+
+    function contactEducatorWhatsApp(name, subjects, mode, city, phone) {
+      const msg =
+        `Namaste ${name || 'Educator'}, I found your profile on ShikshakSetu (शिक्षकसेतु).\n` +
+        `Subjects/Skills: ${subjects || '-'}\n` +
+        `Mode: ${mode || '-'}\n` +
+        `City: ${city || '-'}\n` +
+        `I would like to inquire about classes / demo.`;
+      const waUrl = getDirectWhatsAppUrl(phone, msg);
+      if (waUrl) {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        copyPlainText(msg, () => {
+          showBoardStatus(`✓ Message for ${name || 'Educator'} copied for WhatsApp.`);
+        });
+      }
+    }
+
+    async function uploadTeacherPhoto(file) {
+      const client = window.ShikshakSetuSupabase && window.ShikshakSetuSupabase.client();
+      if (!client || !file) return '';
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      const filePath = `educators/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await client.storage
+        .from('photos')
+        .upload(filePath, file, { cacheControl: '3600', upsert: false });
+      if (error) {
+        console.warn('Photo upload warning:', error.message);
+        return '';
+      }
+      const { data } = client.storage.from('photos').getPublicUrl(filePath);
+      return (data && data.publicUrl) || '';
+    }
+
+    function renderEducatorCards(list) {
+      if (!educatorShowcaseGrid) return;
+      educatorShowcaseGrid.innerHTML = '';
+      if (!list || !list.length) {
+        educatorShowcaseGrid.innerHTML = '<p class="text-sm text-slate-600 col-span-full">No registered educator profiles yet. Register above to appear in the showcase.</p>';
+        return;
+      }
+
+      list.forEach(doc => {
+        const safeName = escapeHtml(doc.name || 'Educator');
+        const safeSubjects = escapeHtml(doc.subjects || '');
+        const safeQual = escapeHtml(doc.qualification || '');
+        const safeMode = escapeHtml(doc.teach_mode || 'Home & Online');
+        const safeCity = escapeHtml(doc.city || '');
+        const safePhoto = doc.photo_url ? escapeHtml(doc.photo_url) : '';
+
+        const jsName = String(doc.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsSub = String(doc.subjects || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsMode = String(doc.teach_mode || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsCity = String(doc.city || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsPhone = String(doc.phone || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+        const avatarHtml = safePhoto
+          ? `<img src="${safePhoto}" alt="${safeName}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0">`
+          : `<div class="w-14 h-14 rounded-2xl bg-indigo-900 text-amber-300 font-display font-extrabold text-lg flex items-center justify-center shrink-0">${escapeHtml((doc.name || 'E').trim().charAt(0).toUpperCase())}</div>`;
+
+        const card = document.createElement('div');
+        card.className = 'bg-slate-50 rounded-2xl p-5 border border-slate-200/90 hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center gap-3.5 mb-3">
+              ${avatarHtml}
+              <div>
+                <h3 class="font-display font-bold text-base text-indigo-950">${safeName}</h3>
+                <p class="text-xs font-semibold text-amber-700">${safeMode}</p>
+                <p class="text-xs text-slate-500">${safeCity}</p>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2"><strong>Subjects:</strong> ${safeSubjects}</p>
+            ${safeQual ? `<p class="text-xs text-slate-600 mt-1"><strong>Qualification:</strong> ${safeQual}</p>` : ''}
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+            <button type="button" onclick="contactEducatorWhatsApp('${jsName}','${jsSub}','${jsMode}','${jsCity}','${jsPhone}')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition text-center">
+              💬 WhatsApp Educator
+            </button>
+          </div>
+        `;
+        educatorShowcaseGrid.appendChild(card);
+      });
+    }
+
+    async function renderEducatorShowcase() {
+      if (window.ShikshakSetuSupabase) {
+        const rows = await window.ShikshakSetuSupabase.fetchRows('educators');
+        if (Array.isArray(rows) && rows.length) {
+          renderEducatorCards(rows);
+          return;
+        }
+      }
+      renderEducatorCards([]);
+    }
+
+    if (teacherFormEl) {
+      teacherFormEl.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const fd = new FormData(teacherFormEl);
+        const name = String(fd.get('name') || '').trim();
+        const phone = String(fd.get('phone') || '').trim();
+        const subjects = String(fd.get('subjects') || '').trim();
+        const teachMode = String(fd.get('teach_mode') || '').trim();
+        const qualification = String(fd.get('qualification') || '').trim();
+        const city = String(fd.get('city') || '').trim();
+
+        let photoUrl = '';
+        const selectedFile = teacherPhotoInput && teacherPhotoInput.files && teacherPhotoInput.files[0];
+        if (selectedFile) {
+          photoUrl = await uploadTeacherPhoto(selectedFile);
+        }
+
+        const payload = {
+          name,
+          phone,
+          subjects,
+          teach_mode: teachMode,
+          qualification,
+          city,
+          photo_url: photoUrl
+        };
+
+        if (window.ShikshakSetuSupabase) {
+          await window.ShikshakSetuSupabase.insertRow('educators', payload);
+        }
+
+        const summary =
+          `ShikshakSetu (शिक्षकसेतु) — New Educator Registration\n` +
+          `Name: ${name}\n` +
+          `Phone/WhatsApp: ${phone}\n` +
+          `Subjects/Skills: ${subjects}\n` +
+          `Mode: ${teachMode}\n` +
+          `Qualification/Exp: ${qualification}\n` +
+          `City: ${city}` +
+          (photoUrl ? `\nPhoto: ${photoUrl}` : '');
+
+        if (successTitle) successTitle.textContent = 'Educator Profile Saved!';
+        if (successMessage) successMessage.textContent = photoUrl
+          ? 'Your profile and uploaded photo have been saved to Supabase and added to the showcase.'
+          : 'Your educator profile has been saved. Use the button below to copy or send your details on WhatsApp.';
+        if (successFormattedText) successFormattedText.textContent = summary;
+        if (formSuccessBox) formSuccessBox.classList.remove('hidden');
+
+        if (copyInquiryBtn) {
+          copyInquiryBtn.onclick = () => openWhatsAppOrCopy(summary);
+        }
+
+        teacherFormEl.reset();
+        await renderEducatorShowcase();
+      });
+    }
+
+    renderEducatorShowcase();
+  
 </body>
 </html>
