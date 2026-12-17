@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShikshakSetu (शिक्षकसेतु) — Smart Educator Network, School Jobs, Tuition &amp; Exam Portal</title>
-  <meta name="description" content="ShikshakSetu (शिक्षकसेतु) — Multi-view Smart Educator Portal for School Vacancies, Home & Online Tuition, Sainik & Navodaya Prep, Google Drive Material, Printable Resume Builder & Interview Prep." />
+  <title>ShikshakSetu (शिक्षकसेतु) — Educator Social Network, School Jobs, Tuition &amp; Exam Portal</title>
+  <meta name="description" content="ShikshakSetu (शिक्षकसेतु) — Multi-view Smart Educator Portal with Social Feed, Comments, Connections, Direct Messaging, School Vacancies, Home & Online Tuition, Sainik & Navodaya Prep, Google Drive Material, Printable Resume Builder & Interview Prep." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +60,11 @@
         vacancies: "school_vacancies",
         educators: "educator_profiles",
         applications: "job_applications",
-        inquiries: "platform_inquiries"
+        inquiries: "platform_inquiries",
+        posts: "posts",
+        post_comments: "post_comments",
+        connections: "connections",
+        messages: "messages"
       },
       storageBucket: "photos"
     };
@@ -76,14 +80,14 @@
       }
       return {
         client: () => client,
-        fetchRows: async (key) => {
+        fetchRows: async (key, ascending) => {
           const table = SUPABASE_CONFIG.tables[key];
           if (!client || !table) return null;
           try {
             const { data, error } = await client
               .from(table)
               .select("*")
-              .order("created_at", { ascending: false });
+              .order("created_at", { ascending: Boolean(ascending) });
             return error ? null : data;
           } catch (err) {
             return null;
@@ -101,6 +105,33 @@
           } catch (err) {
             return { synced: false, error: err.message };
           }
+        },
+        updateRow: async (key, id, payload) => {
+          const table = SUPABASE_CONFIG.tables[key];
+          if (!client || !table || !id) return { synced: false, error: "Missing table or id" };
+          try {
+            const { data, error } = await client
+              .from(table)
+              .update(payload)
+              .eq("id", id)
+              .select();
+            return error ? { synced: false, error: error.message } : { synced: true, data };
+          } catch (err) {
+            return { synced: false, error: err.message };
+          }
+        },
+        deleteRow: async (key, id) => {
+          const table = SUPABASE_CONFIG.tables[key];
+          if (!client || !table || !id) return { synced: false, error: "Missing table or id" };
+          try {
+            const { error } = await client
+              .from(table)
+              .delete()
+              .eq("id", id);
+            return error ? { synced: false, error: error.message } : { synced: true };
+          } catch (err) {
+            return { synced: false, error: err.message };
+          }
         }
       };
     })();
@@ -113,9 +144,10 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="bg-amber-500 text-indigo-950 font-extrabold px-2 py-0.5 rounded-full text-[11px]">SMART PORTAL</span>
-        <span>ShikshakSetu (शिक्षकसेतु) • School Vacancies • Home &amp; Online Tuition • Exam Hub</span>
+        <span>ShikshakSetu (शिक्षकसेतु) • Educator Network • School Jobs • Tuition • Exam Hub</span>
       </div>
       <div class="hidden sm:flex items-center gap-4 text-indigo-200 font-medium">
+        <button type="button" data-nav="social" class="nav-trigger hover:text-amber-300 transition">🌐 Educator Social Hub</button>
         <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">📁 View-Only Drive Notes</a>
         <button type="button" data-nav="register" class="nav-trigger hover:text-amber-300 transition">🎓 Book 100% Free Demo</button>
       </div>
@@ -142,14 +174,15 @@
           </div>
         </button>
 
-        <!-- Clean Page-Switching Navigation (Every Button Opens a Dedicated Clean View) -->
-        <nav class="hidden lg:flex items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80 text-xs font-bold">
-          <button type="button" data-nav="home" class="nav-trigger top-nav-pill px-3.5 py-2 rounded-xl bg-indigo-950 text-white shadow-xs transition">Home</button>
-          <button type="button" data-nav="jobs" class="nav-trigger top-nav-pill px-3.5 py-2 rounded-xl text-slate-700 hover:bg-white transition">Vacancies &amp; Tuition</button>
-          <button type="button" data-nav="educators" class="nav-trigger top-nav-pill px-3.5 py-2 rounded-xl text-slate-700 hover:bg-white transition">Educators</button>
-          <button type="button" data-nav="exams" class="nav-trigger top-nav-pill px-3.5 py-2 rounded-xl text-slate-700 hover:bg-white transition">Exams &amp; Drive</button>
-          <button type="button" data-nav="career" class="nav-trigger top-nav-pill px-3.5 py-2 rounded-xl text-slate-700 hover:bg-white transition">Career &amp; Resume</button>
-          <button type="button" data-nav="register" class="nav-trigger top-nav-pill px-3.5 py-2 rounded-xl text-slate-700 hover:bg-white transition">Register / Demo</button>
+        <!-- Clean Page-Switching Navigation -->
+        <nav class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80 text-xs font-bold">
+          <button type="button" data-nav="home" class="nav-trigger top-nav-pill px-3 py-2 rounded-xl bg-indigo-950 text-white shadow-xs transition">Home</button>
+          <button type="button" data-nav="social" class="nav-trigger top-nav-pill px-3 py-2 rounded-xl text-slate-700 hover:bg-white transition">Social Hub</button>
+          <button type="button" data-nav="jobs" class="nav-trigger top-nav-pill px-3 py-2 rounded-xl text-slate-700 hover:bg-white transition">Vacancies &amp; Tuition</button>
+          <button type="button" data-nav="educators" class="nav-trigger top-nav-pill px-3 py-2 rounded-xl text-slate-700 hover:bg-white transition">Educators</button>
+          <button type="button" data-nav="exams" class="nav-trigger top-nav-pill px-3 py-2 rounded-xl text-slate-700 hover:bg-white transition">Exams &amp; Drive</button>
+          <button type="button" data-nav="career" class="nav-trigger top-nav-pill px-3 py-2 rounded-xl text-slate-700 hover:bg-white transition">Career &amp; Resume</button>
+          <button type="button" data-nav="register" class="nav-trigger top-nav-pill px-3 py-2 rounded-xl text-slate-700 hover:bg-white transition">Register / Demo</button>
         </nav>
 
         <!-- Right Quick Action -->
@@ -174,6 +207,7 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-xl">
       <button type="button" data-nav="home" class="nav-trigger w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-indigo-950 bg-indigo-50">🏠 Home Overview</button>
+      <button type="button" data-nav="social" class="nav-trigger w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">🌐 Educator Social Hub (Posts, Chat &amp; Connections)</button>
       <button type="button" data-nav="jobs" class="nav-trigger w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">🏫 School Vacancies &amp; Online/Home Tuition</button>
       <button type="button" data-nav="educators" class="nav-trigger w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">👩‍🏫 Verified Educators Showcase</button>
       <button type="button" data-nav="exams" class="nav-trigger w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">📚 Sainik, Navodaya, Paid Tests &amp; Drive Hub</button>
@@ -187,23 +221,23 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: HOME (CLEAN INSTITUTIONAL + MODERN HUB — ZERO CLUTTER)        -->
+  <!-- VIEW 1: HOME (CLEAN INSTITUTIONAL + MODERN HUB)                        -->
   <!-- ===================================================================== -->
   <section id="view-home" class="page-view active">
     <div class="bg-gradient-to-b from-indigo-950 via-indigo-900 to-indigo-950 text-white py-12 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-5">
           <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-amber-300 px-3.5 py-1.5 rounded-full text-xs font-bold">
-            <span>🇮🇳 All-in-One Smart Education &amp; Hiring Platform</span>
+            <span>🇮🇳 All-in-One Smart Educator Network &amp; Hiring Platform</span>
           </div>
           <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
-            Where <span class="text-amber-400">Schools</span>, <span class="text-emerald-400">Educators</span> &amp; <span class="text-sky-300">Students</span> Connect Seamlessly.
+            Where <span class="text-amber-400">Educators</span>, <span class="text-emerald-400">Schools</span> &amp; <span class="text-sky-300">Students</span> Connect Seamlessly.
           </h1>
           <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Explore verified school vacancies, 1-on-1 home &amp; live online tuition, Sainik School &amp; Navodaya entrance prep, view-only Google Drive notes, and instant teacher career tools—each organized in its own clean workspace.
+            Share teaching posts &amp; photos, comment, connect &amp; chat with fellow teachers, explore verified school vacancies, 1-on-1 home &amp; live online tuition, Sainik School &amp; Navodaya entrance prep, view-only Google Drive notes, and printable teaching resumes.
           </p>
 
-          <!-- Instant Smart Search Bar that jumps straight to Jobs/Tuition -->
+          <!-- Instant Smart Search Bar -->
           <div class="bg-white p-2 rounded-2xl shadow-xl max-w-xl flex items-center gap-2">
             <input type="text" id="home-quick-search" placeholder="Search PRT/TGT/PGT jobs, Sainik prep, English, Rewari, Jhajjar..." class="flex-1 px-3 py-2 text-sm text-slate-800 focus:outline-none" />
             <button type="button" id="home-search-btn" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shrink-0">
@@ -212,11 +246,11 @@
           </div>
 
           <div class="flex flex-wrap gap-3 pt-1">
-            <button type="button" data-nav="jobs" class="nav-trigger bg-amber-500 hover:bg-amber-400 text-indigo-950 text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl shadow transition">
-              🏫 Explore Vacancies &amp; Tuition
+            <button type="button" data-nav="social" class="nav-trigger bg-amber-500 hover:bg-amber-400 text-indigo-950 text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl shadow transition">
+              🌐 Educator Social Hub
             </button>
-            <button type="button" data-nav="register" data-reg-tab="student" class="nav-trigger bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition">
-              🎓 Book Free Demo Class
+            <button type="button" data-nav="jobs" class="nav-trigger bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition">
+              🏫 Vacancies &amp; Tuition
             </button>
             <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition">
               📁 Free Drive Study Hub
@@ -236,9 +270,17 @@
             </div>
 
             <div class="grid grid-cols-1 gap-2.5">
+              <button type="button" data-nav="social" class="nav-trigger flex items-center justify-between p-3.5 rounded-2xl bg-sky-50/90 hover:bg-sky-100 border border-sky-200/80 text-left transition">
+                <div>
+                  <p class="font-bold text-sm text-indigo-950">1. Educator Social Hub (Posts &amp; Chat)</p>
+                  <p class="text-xs text-slate-600">Share updates/photos, comment, connect &amp; message</p>
+                </div>
+                <span class="text-indigo-900 font-extrabold">→</span>
+              </button>
+
               <button type="button" data-nav="jobs" class="nav-trigger flex items-center justify-between p-3.5 rounded-2xl bg-indigo-50/80 hover:bg-indigo-100 border border-indigo-100 text-left transition">
                 <div>
-                  <p class="font-bold text-sm text-indigo-950">1. School Jobs &amp; Tuition Board</p>
+                  <p class="font-bold text-sm text-indigo-950">2. School Jobs &amp; Tuition Board</p>
                   <p class="text-xs text-slate-600">Apply directly or post school &amp; tuition openings</p>
                 </div>
                 <span class="text-indigo-900 font-extrabold">→</span>
@@ -246,26 +288,18 @@
 
               <button type="button" data-nav="educators" class="nav-trigger flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50/80 hover:bg-emerald-100 border border-emerald-100 text-left transition">
                 <div>
-                  <p class="font-bold text-sm text-emerald-950">2. Verified Educators Network</p>
-                  <p class="text-xs text-slate-600">Browse teacher profiles or publish your own</p>
+                  <p class="font-bold text-sm text-emerald-950">3. Verified Educators Network</p>
+                  <p class="text-xs text-slate-600">Browse teacher profiles, chat or publish your own</p>
                 </div>
                 <span class="text-emerald-900 font-extrabold">→</span>
               </button>
 
               <button type="button" data-nav="exams" class="nav-trigger flex items-center justify-between p-3.5 rounded-2xl bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 text-left transition">
                 <div>
-                  <p class="font-bold text-sm text-amber-950">3. Sainik, Navodaya &amp; Test Series</p>
+                  <p class="font-bold text-sm text-amber-950">4. Sainik, Navodaya &amp; Test Series</p>
                   <p class="text-xs text-slate-600">Google Drive notes, mock tests &amp; paid batches</p>
                 </div>
                 <span class="text-amber-900 font-extrabold">→</span>
-              </button>
-
-              <button type="button" data-nav="career" class="nav-trigger flex items-center justify-between p-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-left transition">
-                <div>
-                  <p class="font-bold text-sm text-slate-900">4. Resume Builder, Interview &amp; Fee Tools</p>
-                  <p class="text-xs text-slate-600">Printable teaching CV, demo Q&amp;A &amp; fee calculator</p>
-                </div>
-                <span class="text-slate-900 font-extrabold">→</span>
               </button>
             </div>
           </div>
@@ -278,6 +312,15 @@
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
           <div>
+            <span class="inline-block text-2xl mb-2">🌐</span>
+            <h3 class="font-display font-bold text-base text-indigo-950">Educator Social Hub</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Post teaching notes or photos, comment on posts, send connection requests, and message fellow educators.</p>
+          </div>
+          <button type="button" data-nav="social" class="nav-trigger mt-4 text-left text-xs font-bold text-indigo-800 hover:text-amber-600">Open Social Network →</button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+          <div>
             <span class="inline-block text-2xl mb-2">🏫</span>
             <h3 class="font-display font-bold text-base text-indigo-950">Self-Updatable Vacancies</h3>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Schools and institutes can post PRT, TGT, PGT, and coaching openings live with instant direct applications.</p>
@@ -288,19 +331,10 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
           <div>
             <span class="inline-block text-2xl mb-2">🎯</span>
-            <h3 class="font-display font-bold text-base text-indigo-950">Sainik &amp; Navodaya Prep</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Structured entrance preparation for Class 6 &amp; 9, weekly mock tests, and curated paid test series.</p>
+            <h3 class="font-display font-bold text-base text-indigo-950">Sainik, Navodaya &amp; Drive</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Entrance prep for Class 6 &amp; 9, paid test series, and view-only Google Drive worksheets &amp; notes.</p>
           </div>
           <button type="button" data-nav="exams" class="nav-trigger mt-4 text-left text-xs font-bold text-indigo-800 hover:text-amber-600">Explore Exam Hub →</button>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-2xl mb-2">📁</span>
-            <h3 class="font-display font-bold text-base text-indigo-950">Protected Google Drive</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">View-only study material folder so students download worksheets safely while your original files stay locked.</p>
-          </div>
-          <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="mt-4 text-xs font-bold text-emerald-700 hover:underline">Open Drive Folder ↗</a>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
@@ -316,7 +350,93 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: SCHOOL VACANCIES & ONLINE / HOME TUITION FEED                 -->
+  <!-- VIEW 2: EDUCATOR SOCIAL NETWORK (POSTS, COMMENTS, CONNECTIONS, CHAT)  -->
+  <!-- ===================================================================== -->
+  <section id="view-social" class="page-view py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">LinkedIn-Style Educator Community</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-indigo-950 mt-0.5">Educator Social Feed, Connections &amp; Chat</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Share teaching posts and photos, reply in comments, send/accept connection requests, and message teachers.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="open-sql-modal-btn" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold">
+            🗄️ Supabase SQL Setup
+          </button>
+          <button type="button" id="refresh-social-btn" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 text-xs sm:text-sm font-bold">
+            ↻ Refresh Social Feed
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Left/Center: Create Post + Live Social Feed & Comments -->
+        <div class="lg:col-span-7 space-y-6">
+          <form id="social-post-form" class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-3.5">
+            <h3 class="font-display font-bold text-base text-indigo-950">Create an Educator Post</h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input type="text" name="author_name" required placeholder="Your Name (e.g., Poonam Kadian) *" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
+              <input type="text" name="author_role" placeholder="Role / Subject (e.g., TGT English &amp; SST)" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
+            </div>
+            <textarea name="content" rows="3" required placeholder="Share a classroom tip, worksheet update, exam insight, or teaching milestone..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300"></textarea>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input type="url" name="photo_url" placeholder="Optional Photo URL (https://...)" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Or Upload Photo (Supabase Bucket)</label>
+                <input type="file" id="social-photo-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-900" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <span id="social-post-status" class="text-xs font-bold text-emerald-700"></span>
+              <button type="submit" id="social-post-submit" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-xl shadow transition">
+                Publish Post
+              </button>
+            </div>
+          </form>
+
+          <div id="social-posts-list" class="space-y-4"></div>
+        </div>
+
+        <!-- Right Column: Connections + Direct Messaging -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Connection Requests -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
+            <h3 class="font-display font-bold text-base text-indigo-950">🤝 Educator Connections</h3>
+            <form id="connection-request-form" class="space-y-2.5">
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <input type="text" name="sender_name" required placeholder="Your Name *" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300" />
+                <input type="text" name="receiver_name" required placeholder="Connect With (Educator Name) *" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300" />
+              </div>
+              <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-indigo-950 text-xs font-extrabold py-2.5 rounded-xl transition">
+                Send Connection Request
+              </button>
+            </form>
+            <div id="connections-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+          </div>
+
+          <!-- Direct Messages -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
+            <h3 class="font-display font-bold text-base text-indigo-950">💬 Direct Messages</h3>
+            <form id="message-send-form" class="space-y-2.5">
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <input type="text" name="sender_name" required placeholder="From (Your Name) *" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300" />
+                <input type="text" name="receiver_name" id="msg-receiver-input" required placeholder="To (Educator Name) *" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300" />
+              </div>
+              <textarea name="message_text" rows="2" required placeholder="Write a direct message..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300"></textarea>
+              <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                Send Message
+              </button>
+            </form>
+            <div id="messages-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: SCHOOL VACANCIES & ONLINE / HOME TUITION FEED                 -->
   <!-- ===================================================================== -->
   <section id="view-jobs" class="page-view py-8 sm:py-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -401,7 +521,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3: VERIFIED EDUCATORS DIRECTORY                                  -->
+  <!-- VIEW 4: VERIFIED EDUCATORS DIRECTORY                                  -->
   <!-- ===================================================================== -->
   <section id="view-educators" class="page-view py-8 sm:py-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -426,7 +546,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 4: SAINIK, NAVODAYA, PAID TEST SERIES & GOOGLE DRIVE HUB         -->
+  <!-- VIEW 5: SAINIK, NAVODAYA, PAID TEST SERIES & GOOGLE DRIVE HUB         -->
   <!-- ===================================================================== -->
   <section id="view-exams" class="page-view py-8 sm:py-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -486,7 +606,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 5: CAREER CORNER (RESUME BUILDER, INTERVIEW Q&A & CALCULATOR)    -->
+  <!-- VIEW 6: CAREER CORNER (RESUME BUILDER, INTERVIEW Q&A & CALCULATOR)    -->
   <!-- ===================================================================== -->
   <section id="view-career" class="page-view py-8 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -594,7 +714,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 6: REGISTRATION & DEMO INQUIRY PORTAL                            -->
+  <!-- VIEW 7: REGISTRATION & DEMO INQUIRY PORTAL                            -->
   <!-- ===================================================================== -->
   <section id="view-register" class="page-view py-8 sm:py-12">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -747,22 +867,83 @@
     </div>
   </div>
 
+  <!-- SUPABASE SQL SETUP MODAL -->
+  <div id="supabase-sql-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex justify-between items-start gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Supabase SQL Editor Helper</span>
+          <h3 class="font-display font-extrabold text-lg text-indigo-950 mt-0.5">Tables &amp; Bucket Setup SQL</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Run this in Supabase SQL Editor if any social/portal table or policy is missing.</p>
+        </div>
+        <button type="button" id="close-sql-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <pre id="supabase-sql-code" class="bg-slate-900 text-emerald-300 p-4 rounded-2xl text-xs overflow-x-auto leading-relaxed">create table if not exists public.posts (
+  id uuid primary key default gen_random_uuid(),
+  author_name text not null,
+  author_role text default '',
+  content text not null,
+  photo_url text default '',
+  created_at timestamptz default now()
+);
+
+create table if not exists public.post_comments (
+  id uuid primary key default gen_random_uuid(),
+  post_id text not null,
+  commenter_name text not null,
+  comment_text text not null,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.connections (
+  id uuid primary key default gen_random_uuid(),
+  sender_name text not null,
+  receiver_name text not null,
+  status text default 'pending',
+  created_at timestamptz default now()
+);
+
+create table if not exists public.messages (
+  id uuid primary key default gen_random_uuid(),
+  sender_name text not null,
+  receiver_name text not null,
+  message_text text not null,
+  created_at timestamptz default now()
+);
+
+alter table public.posts enable row level security;
+alter table public.post_comments enable row level security;
+alter table public.connections enable row level security;
+alter table public.messages enable row level security;
+
+create policy "allow_all_posts" on public.posts for all using (true) with check (true);
+create policy "allow_all_comments" on public.post_comments for all using (true) with check (true);
+create policy "allow_all_connections" on public.connections for all using (true) with check (true);
+create policy "allow_all_messages" on public.messages for all using (true) with check (true);</pre>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="copy-sql-btn" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+          📋 Copy SQL Schema
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MOBILE APP BOTTOM NAVIGATION BAR -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-1 py-1.5 flex justify-around items-center text-[11px] font-bold text-slate-600 shadow-lg">
-    <button type="button" data-nav="home" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-2 text-indigo-950">
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-1 py-1.5 flex justify-around items-center text-[10px] font-bold text-slate-600 shadow-lg">
+    <button type="button" data-nav="home" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5 text-indigo-950">
       <span class="text-base">🏠</span><span>Home</span>
     </button>
-    <button type="button" data-nav="jobs" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-2">
-      <span class="text-base">🏫</span><span>Jobs/Tuition</span>
+    <button type="button" data-nav="social" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5">
+      <span class="text-base">🌐</span><span>Social</span>
     </button>
-    <button type="button" data-nav="educators" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-2">
-      <span class="text-base">👩‍🏫</span><span>Educators</span>
+    <button type="button" data-nav="jobs" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5">
+      <span class="text-base">🏫</span><span>Jobs</span>
     </button>
-    <button type="button" data-nav="exams" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-2">
-      <span class="text-base">📁</span><span>Exams/Drive</span>
+    <button type="button" data-nav="educators" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5">
+      <span class="text-base">👩‍🏫</span><span>Teachers</span>
     </button>
-    <button type="button" data-nav="career" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-2">
-      <span class="text-base">📄</span><span>Resume/CV</span>
+    <button type="button" data-nav="career" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5">
+      <span class="text-base">📄</span><span>Resume</span>
     </button>
   </nav>
 
@@ -771,10 +952,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
       <div>
         <span class="font-display font-extrabold text-white text-base">ShikshakSetu (शिक्षकसेतु)</span>
-        <p class="text-indigo-300 mt-0.5">Educator Network • School Vacancies • Tuition &amp; Entrance Exam Hub</p>
+        <p class="text-indigo-300 mt-0.5">Educator Network • Social Feed • School Vacancies • Tuition &amp; Exam Hub</p>
       </div>
       <div class="flex flex-wrap gap-4 font-semibold">
         <button type="button" data-nav="home" class="nav-trigger hover:text-white">Home</button>
+        <button type="button" data-nav="social" class="nav-trigger hover:text-white">Social</button>
         <button type="button" data-nav="jobs" class="nav-trigger hover:text-white">Vacancies</button>
         <button type="button" data-nav="educators" class="nav-trigger hover:text-white">Educators</button>
         <button type="button" data-nav="career" class="nav-trigger hover:text-white">Resume Maker</button>
@@ -795,6 +977,17 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function formatTimeAgo(isoString) {
+        if (!isoString) return 'Just now';
+        const d = new Date(isoString);
+        if (Number.isNaN(d.getTime())) return 'Recent';
+        const diffSec = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
+        if (diffSec < 60) return 'Just now';
+        if (diffSec < 3600) return Math.floor(diffSec / 60) + 'm ago';
+        if (diffSec < 86400) return Math.floor(diffSec / 3600) + 'h ago';
+        return Math.floor(diffSec / 86400) + 'd ago';
       }
 
       const DEFAULT_VACANCIES = [
@@ -846,6 +1039,17 @@
         }
       ];
 
+      const DEFAULT_POSTS = [
+        {
+          id: 'demo-post-1',
+          author_name: 'Poonam Kadian',
+          author_role: 'TGT English & Social Science',
+          content: 'Welcome to the ShikshakSetu Educator Community! Feel free to share classroom activities, Sainik & Navodaya preparation tips, or connect with fellow teachers.',
+          photo_url: '',
+          created_at: new Date().toISOString()
+        }
+      ];
+
       const INTERVIEW_QUESTIONS = [
         {
           cat: 'demo',
@@ -872,10 +1076,13 @@
       let allVacancies = [...DEFAULT_VACANCIES];
       let currentFeedFilter = 'all';
       let currentSearchTerm = '';
-      let currentView = 'home';
+      let socialPosts = [...DEFAULT_POSTS];
+      let socialComments = [];
+      let socialConnections = [];
+      let socialMessages = [];
 
       // =====================================================================
-      // 1. MULTI-VIEW APP ROUTER (EVERY BUTTON OPENS ITS OWN CLEAN VIEW)
+      // 1. MULTI-VIEW APP ROUTER
       // =====================================================================
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
@@ -900,20 +1107,17 @@
         const targetSection = document.getElementById(targetId);
         if (!targetSection) return;
 
-        currentView = viewName;
         document.querySelectorAll('.page-view').forEach(function (sec) {
           sec.classList.toggle('active', sec.id === targetId);
         });
 
-        // Highlight active top pill
         document.querySelectorAll('.top-nav-pill').forEach(function (pill) {
           const isMatch = pill.getAttribute('data-nav') === viewName;
           pill.className = isMatch
-            ? 'nav-trigger top-nav-pill px-3.5 py-2 rounded-xl bg-indigo-950 text-white shadow-xs transition'
-            : 'nav-trigger top-nav-pill px-3.5 py-2 rounded-xl text-slate-700 hover:bg-white transition';
+            ? 'nav-trigger top-nav-pill px-3 py-2 rounded-xl bg-indigo-950 text-white shadow-xs transition'
+            : 'nav-trigger top-nav-pill px-3 py-2 rounded-xl text-slate-700 hover:bg-white transition';
         });
 
-        // Highlight active bottom mobile pill
         document.querySelectorAll('.bottom-nav-pill').forEach(function (pill) {
           const isMatch = pill.getAttribute('data-nav') === viewName;
           pill.classList.toggle('text-indigo-950', isMatch);
@@ -922,7 +1126,6 @@
         toggleMobileMenu(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        // Optional contextual actions when jumping into a view
         if (options && options.openComposer) {
           const form = document.getElementById('vacancy-post-form');
           if (form) form.classList.remove('hidden');
@@ -936,7 +1139,6 @@
         }
       }
 
-      // Single delegated click listener for all .nav-trigger buttons
       document.addEventListener('click', function (e) {
         const trigger = e.target.closest('.nav-trigger');
         if (!trigger) return;
@@ -949,7 +1151,6 @@
         });
       });
 
-      // Home Quick Search jumps directly to Jobs view with results filtered
       const homeQuickSearch = document.getElementById('home-quick-search');
       const homeSearchBtn = document.getElementById('home-search-btn');
       function runHomeSearch() {
@@ -971,7 +1172,365 @@
       }
 
       // =====================================================================
-      // 2. VACANCY & TUITION FEED + POST COMPOSER
+      // 2. SHARED PHOTO UPLOAD HELPER (SUPABASE STORAGE)
+      // =====================================================================
+      async function uploadPhotoToBucket(file, folder) {
+        if (!file || !window.ShikshakSetuDB) return '';
+        const client = window.ShikshakSetuDB.client();
+        if (!client) return '';
+        try {
+          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+          const safeFolder = folder || 'uploads';
+          const path = safeFolder + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+          const { error } = await client.storage.from(SUPABASE_CONFIG.storageBucket).upload(path, file, { cacheControl: '3600', upsert: false });
+          if (error) return '';
+          const { data } = client.storage.from(SUPABASE_CONFIG.storageBucket).getPublicUrl(path);
+          return (data && data.publicUrl) || '';
+        } catch (err) {
+          return '';
+        }
+      }
+
+      // =====================================================================
+      // 3. SOCIAL NETWORK: POSTS, COMMENTS, CONNECTIONS & MESSAGES
+      // =====================================================================
+      const socialPostsList = document.getElementById('social-posts-list');
+      const connectionsListEl = document.getElementById('connections-list');
+      const messagesListEl = document.getElementById('messages-list');
+
+      function renderSocialPosts() {
+        if (!socialPostsList) return;
+        if (!socialPosts.length) {
+          socialPostsList.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">No posts yet. Be the first educator to share an update!</div>';
+          return;
+        }
+
+        socialPostsList.innerHTML = socialPosts.map(function (post) {
+          const pid = String(post.id || '');
+          const author = escapeHtml(post.author_name || 'Educator');
+          const role = escapeHtml(post.author_role || '');
+          const content = escapeHtml(post.content || '');
+          const photo = (post.photo_url || '').trim();
+          const timeLabel = formatTimeAgo(post.created_at);
+
+          const commentsForPost = socialComments.filter(function (c) {
+            return String(c.post_id || '') === pid;
+          });
+
+          const commentsHtml = commentsForPost.map(function (c) {
+            return (
+              '<div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="text-xs font-bold text-indigo-950">' + escapeHtml(c.commenter_name || 'Member') + '</span>' +
+                  '<span class="text-[10px] text-slate-400">' + formatTimeAgo(c.created_at) + '</span>' +
+                '</div>' +
+                '<p class="text-xs text-slate-700 mt-0.5">' + escapeHtml(c.comment_text || '') + '</p>' +
+              '</div>'
+            );
+          }).join('');
+
+          const photoHtml = photo
+            ? '<img src="' + escapeHtml(photo) + '" alt="Post attachment" class="mt-3 rounded-2xl max-h-80 w-full object-cover border border-slate-200" />'
+            : '';
+
+          return (
+            '<article class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-4">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<div class="flex items-center gap-3">' +
+                  '<div class="w-10 h-10 rounded-xl bg-indigo-950 text-amber-400 font-display font-extrabold flex items-center justify-center shrink-0">' +
+                    author.charAt(0).toUpperCase() +
+                  '</div>' +
+                  '<div>' +
+                    '<h4 class="font-display font-bold text-sm text-indigo-950">' + author + '</h4>' +
+                    '<p class="text-[11px] text-slate-500">' + (role ? role + ' • ' : '') + timeLabel + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-3">' +
+                  '<button type="button" class="quick-msg-author-btn text-xs font-bold text-indigo-800 hover:underline" data-author="' + author + '">💬 Message</button>' +
+                  '<button type="button" class="delete-post-btn text-xs font-semibold text-rose-600 hover:underline" data-post-id="' + escapeHtml(pid) + '">Delete</button>' +
+                '</div>' +
+              '</div>' +
+              '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">' + content + '</p>' +
+              photoHtml +
+              '<div class="pt-3 border-t border-slate-100 space-y-2.5">' +
+                '<p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Comments (' + commentsForPost.length + ')</p>' +
+                '<div class="space-y-1.5">' + (commentsHtml || '<p class="text-xs text-slate-400">No comments yet.</p>') + '</div>' +
+                '<form class="post-comment-form grid sm:grid-cols-12 gap-2 pt-1" data-post-id="' + escapeHtml(pid) + '">' +
+                  '<input type="text" name="commenter_name" required placeholder="Your name *" class="sm:col-span-4 px-3 py-2 text-xs rounded-xl border border-slate-300" />' +
+                  '<input type="text" name="comment_text" required placeholder="Write a comment..." class="sm:col-span-6 px-3 py-2 text-xs rounded-xl border border-slate-300" />' +
+                  '<button type="submit" class="sm:col-span-2 bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold py-2 px-3 rounded-xl transition">Reply</button>' +
+                '</form>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderConnections() {
+        if (!connectionsListEl) return;
+        if (!socialConnections.length) {
+          connectionsListEl.innerHTML = '<p class="text-xs text-slate-400">No connection requests yet.</p>';
+          return;
+        }
+        connectionsListEl.innerHTML = socialConnections.map(function (conn) {
+          const isAccepted = (conn.status || '').toLowerCase() === 'accepted';
+          const badge = isAccepted
+            ? '<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Connected</span>'
+            : '<button type="button" class="accept-conn-btn text-[10px] font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 px-2.5 py-1 rounded-full transition" data-conn-id="' + escapeHtml(conn.id || '') + '">Accept</button>';
+
+          return (
+            '<div class="flex items-center justify-between gap-2 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">' +
+              '<div class="text-xs text-slate-700">' +
+                '<span class="font-bold text-indigo-950">' + escapeHtml(conn.sender_name || '') + '</span>' +
+                ' → ' +
+                '<span class="font-bold text-indigo-950">' + escapeHtml(conn.receiver_name || '') + '</span>' +
+              '</div>' +
+              badge +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderMessages() {
+        if (!messagesListEl) return;
+        if (!socialMessages.length) {
+          messagesListEl.innerHTML = '<p class="text-xs text-slate-400">No direct messages yet.</p>';
+          return;
+        }
+        messagesListEl.innerHTML = socialMessages.map(function (msg) {
+          return (
+            '<div class="bg-slate-50 rounded-xl p-3 border border-slate-100 space-y-1">' +
+              '<div class="flex items-center justify-between gap-2 text-[11px]">' +
+                '<span class="font-bold text-indigo-950">' + escapeHtml(msg.sender_name || '') + ' → ' + escapeHtml(msg.receiver_name || '') + '</span>' +
+                '<span class="text-slate-400">' + formatTimeAgo(msg.created_at) + '</span>' +
+              '</div>' +
+              '<p class="text-xs text-slate-700 leading-relaxed">' + escapeHtml(msg.message_text || '') + '</p>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      async function loadSocialAll() {
+        if (window.ShikshakSetuDB) {
+          const [postsRows, commentsRows, connRows, msgRows] = await Promise.all([
+            window.ShikshakSetuDB.fetchRows('posts', false),
+            window.ShikshakSetuDB.fetchRows('post_comments', true),
+            window.ShikshakSetuDB.fetchRows('connections', false),
+            window.ShikshakSetuDB.fetchRows('messages', false)
+          ]);
+          if (Array.isArray(postsRows) && postsRows.length) {
+            socialPosts = postsRows;
+          } else if (!socialPosts.length) {
+            socialPosts = [...DEFAULT_POSTS];
+          }
+          if (Array.isArray(commentsRows)) socialComments = commentsRows;
+          if (Array.isArray(connRows)) socialConnections = connRows;
+          if (Array.isArray(msgRows)) socialMessages = msgRows;
+        }
+        renderSocialPosts();
+        renderConnections();
+        renderMessages();
+      }
+
+      const refreshSocialBtn = document.getElementById('refresh-social-btn');
+      if (refreshSocialBtn) refreshSocialBtn.addEventListener('click', loadSocialAll);
+
+      const socialPostForm = document.getElementById('social-post-form');
+      if (socialPostForm) {
+        socialPostForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const submitBtn = document.getElementById('social-post-submit');
+          const statusEl = document.getElementById('social-post-status');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Posting...';
+          }
+          if (statusEl) statusEl.textContent = '';
+
+          const fd = new FormData(socialPostForm);
+          let photoUrl = String(fd.get('photo_url') || '').trim();
+          const photoFileInput = document.getElementById('social-photo-file');
+          const file = photoFileInput && photoFileInput.files && photoFileInput.files[0];
+          if (file) {
+            const uploaded = await uploadPhotoToBucket(file, 'posts');
+            if (uploaded) photoUrl = uploaded;
+          }
+
+          const payload = {
+            author_name: String(fd.get('author_name') || '').trim(),
+            author_role: String(fd.get('author_role') || '').trim(),
+            content: String(fd.get('content') || '').trim(),
+            photo_url: photoUrl
+          };
+
+          let createdId = 'local-post-' + Date.now();
+          let createdAt = new Date().toISOString();
+          let syncedOk = false;
+          let syncErr = '';
+          if (window.ShikshakSetuDB) {
+            const res = await window.ShikshakSetuDB.insertRow('posts', payload);
+            if (res && res.synced && Array.isArray(res.data) && res.data[0]) {
+              createdId = res.data[0].id;
+              createdAt = res.data[0].created_at || createdAt;
+              syncedOk = true;
+            } else if (res && res.error) {
+              syncErr = res.error;
+            }
+          }
+
+          socialPosts.unshift(Object.assign({ id: createdId, created_at: createdAt }, payload));
+          renderSocialPosts();
+          socialPostForm.reset();
+          if (statusEl) {
+            statusEl.textContent = syncedOk
+              ? '✓ Published to Supabase!'
+              : ('✓ Shown locally' + (syncErr ? ' (DB note: ' + syncErr + ')' : ''));
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Publish Post';
+          }
+        });
+      }
+
+      if (socialPostsList) {
+        socialPostsList.addEventListener('submit', async function (e) {
+          const form = e.target.closest('.post-comment-form');
+          if (!form) return;
+          e.preventDefault();
+          const postId = form.getAttribute('data-post-id') || '';
+          const fd = new FormData(form);
+          const payload = {
+            post_id: postId,
+            commenter_name: String(fd.get('commenter_name') || '').trim(),
+            comment_text: String(fd.get('comment_text') || '').trim()
+          };
+          if (!payload.commenter_name || !payload.comment_text) return;
+
+          let newComment = Object.assign({ id: 'c-' + Date.now(), created_at: new Date().toISOString() }, payload);
+          if (window.ShikshakSetuDB) {
+            const res = await window.ShikshakSetuDB.insertRow('post_comments', payload);
+            if (res && res.synced && Array.isArray(res.data) && res.data[0]) {
+              newComment = res.data[0];
+            }
+          }
+          socialComments.push(newComment);
+          renderSocialPosts();
+        });
+
+        socialPostsList.addEventListener('click', async function (e) {
+          const delBtn = e.target.closest('.delete-post-btn');
+          if (delBtn) {
+            const targetId = delBtn.getAttribute('data-post-id') || '';
+            if (window.ShikshakSetuDB && targetId && !targetId.startsWith('demo-post-') && !targetId.startsWith('local-post-')) {
+              await window.ShikshakSetuDB.deleteRow('posts', targetId);
+            }
+            socialPosts = socialPosts.filter(function (p) { return String(p.id || '') !== targetId; });
+            renderSocialPosts();
+            return;
+          }
+          const msgBtn = e.target.closest('.quick-msg-author-btn');
+          if (!msgBtn) return;
+          const author = msgBtn.getAttribute('data-author') || '';
+          const recInput = document.getElementById('msg-receiver-input');
+          if (recInput && author) {
+            recInput.value = author;
+            recInput.focus();
+          }
+        });
+
+        const sqlModal = document.getElementById('supabase-sql-modal');
+        const openSqlBtn = document.getElementById('open-sql-modal-btn');
+        const closeSqlBtn = document.getElementById('close-sql-modal');
+        const copySqlBtn = document.getElementById('copy-sql-btn');
+        const sqlCodeEl = document.getElementById('supabase-sql-code');
+        if (openSqlBtn && sqlModal) {
+          openSqlBtn.addEventListener('click', function () { sqlModal.classList.remove('hidden'); });
+        }
+        if (closeSqlBtn && sqlModal) {
+          closeSqlBtn.addEventListener('click', function () { sqlModal.classList.add('hidden'); });
+        }
+        if (copySqlBtn && sqlCodeEl) {
+          copySqlBtn.addEventListener('click', function () {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(sqlCodeEl.textContent || '');
+              copySqlBtn.textContent = '✓ SQL Copied!';
+              setTimeout(function () { copySqlBtn.textContent = '📋 Copy SQL Schema'; }, 1800);
+            }
+          });
+        }
+      }
+
+      const connectionRequestForm = document.getElementById('connection-request-form');
+      if (connectionRequestForm) {
+        connectionRequestForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const fd = new FormData(connectionRequestForm);
+          const payload = {
+            sender_name: String(fd.get('sender_name') || '').trim(),
+            receiver_name: String(fd.get('receiver_name') || '').trim(),
+            status: 'pending'
+          };
+          if (!payload.sender_name || !payload.receiver_name) return;
+
+          let newConn = Object.assign({ id: 'conn-' + Date.now(), created_at: new Date().toISOString() }, payload);
+          if (window.ShikshakSetuDB) {
+            const res = await window.ShikshakSetuDB.insertRow('connections', payload);
+            if (res && res.synced && Array.isArray(res.data) && res.data[0]) {
+              newConn = res.data[0];
+            }
+          }
+          socialConnections.unshift(newConn);
+          renderConnections();
+          connectionRequestForm.reset();
+        });
+      }
+
+      if (connectionsListEl) {
+        connectionsListEl.addEventListener('click', async function (e) {
+          const btn = e.target.closest('.accept-conn-btn');
+          if (!btn) return;
+          const connId = btn.getAttribute('data-conn-id') || '';
+          if (window.ShikshakSetuDB) {
+            await window.ShikshakSetuDB.updateRow('connections', connId, { status: 'accepted' });
+          }
+          socialConnections = socialConnections.map(function (c) {
+            if (String(c.id || '') === connId) {
+              return Object.assign({}, c, { status: 'accepted' });
+            }
+            return c;
+          });
+          renderConnections();
+        });
+      }
+
+      const messageSendForm = document.getElementById('message-send-form');
+      if (messageSendForm) {
+        messageSendForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const fd = new FormData(messageSendForm);
+          const payload = {
+            sender_name: String(fd.get('sender_name') || '').trim(),
+            receiver_name: String(fd.get('receiver_name') || '').trim(),
+            message_text: String(fd.get('message_text') || '').trim()
+          };
+          if (!payload.sender_name || !payload.receiver_name || !payload.message_text) return;
+
+          let newMsg = Object.assign({ id: 'msg-' + Date.now(), created_at: new Date().toISOString() }, payload);
+          if (window.ShikshakSetuDB) {
+            const res = await window.ShikshakSetuDB.insertRow('messages', payload);
+            if (res && res.synced && Array.isArray(res.data) && res.data[0]) {
+              newMsg = res.data[0];
+            }
+          }
+          socialMessages.unshift(newMsg);
+          renderMessages();
+          messageSendForm.reset();
+        });
+      }
+
+      // =====================================================================
+      // 4. VACANCY & TUITION FEED + POST COMPOSER
       // =====================================================================
       const vacancyPostForm = document.getElementById('vacancy-post-form');
       const toggleComposerBtn = document.getElementById('toggle-composer-btn');
@@ -1100,7 +1659,7 @@
 
       async function loadVacancies() {
         if (window.ShikshakSetuDB) {
-          const rows = await window.ShikshakSetuDB.fetchRows('vacancies');
+          const rows = await window.ShikshakSetuDB.fetchRows('vacancies', false);
           if (Array.isArray(rows) && rows.length) {
             allVacancies = [...rows, ...DEFAULT_VACANCIES];
           }
@@ -1140,7 +1699,7 @@
       }
 
       // =====================================================================
-      // 3. DIRECT APPLY MODAL
+      // 5. DIRECT APPLY MODAL
       // =====================================================================
       const directApplyModal = document.getElementById('direct-apply-modal');
       const directApplyForm = document.getElementById('direct-apply-form');
@@ -1185,13 +1744,19 @@
           showSuccessMessage(
             'Application Submitted!',
             'Your application for ' + payload.post_title + ' (' + payload.school_name + ') has been saved.',
-            'Job Application — ShikshakSetu\nPost: ' + payload.post_title + '\nSchool/Org: ' + payload.school_name + '\nApplicant: ' + payload.applicant_name + '\nPhone: ' + payload.applicant_phone + '\nQualification: ' + payload.qualification + '\nExperience: ' + payload.experience
+            'Job Application — ShikshakSetu
+Post: ' + payload.post_title + '
+School/Org: ' + payload.school_name + '
+Applicant: ' + payload.applicant_name + '
+Phone: ' + payload.applicant_phone + '
+Qualification: ' + payload.qualification + '
+Experience: ' + payload.experience
           );
         });
       }
 
       // =====================================================================
-      // 4. EDUCATORS DIRECTORY & PHOTO UPLOAD
+      // 6. EDUCATORS DIRECTORY
       // =====================================================================
       const educatorGrid = document.getElementById('educator-showcase-grid');
 
@@ -1223,10 +1788,14 @@
                 '<p class="text-xs sm:text-sm text-slate-700 font-medium mt-3">' + subjects + '</p>' +
                 (qual ? '<p class="text-xs text-slate-500 mt-1">🎓 ' + qual + '</p>' : '') +
               '</div>' +
-              '<div class="mt-4 pt-3 border-t border-slate-100">' +
-                '<button type="button" class="connect-educator-btn w-full bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold py-2.5 rounded-xl transition" ' +
+              '<div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">' +
+                '<button type="button" class="connect-educator-btn bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold py-2.5 rounded-xl transition" ' +
                   'data-educator="' + name + '" data-subjects="' + subjects + '">' +
-                  'Request Demo / Connect' +
+                  'Request Demo' +
+                '</button>' +
+                '<button type="button" class="message-educator-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold py-2.5 rounded-xl transition" ' +
+                  'data-educator="' + name + '">' +
+                  '💬 Chat' +
                 '</button>' +
               '</div>' +
             '</div>'
@@ -1236,19 +1805,31 @@
 
       if (educatorGrid) {
         educatorGrid.addEventListener('click', function (e) {
-          const btn = e.target.closest('.connect-educator-btn');
-          if (!btn) return;
-          navigateToView('register', { regTab: 'student' });
-          const subjectInput = document.getElementById('student-subject-input');
-          if (subjectInput) {
-            subjectInput.value = 'Demo with ' + btn.getAttribute('data-educator') + ' (' + btn.getAttribute('data-subjects') + ')';
+          const demoBtn = e.target.closest('.connect-educator-btn');
+          if (demoBtn) {
+            navigateToView('register', { regTab: 'student' });
+            const subjectInput = document.getElementById('student-subject-input');
+            if (subjectInput) {
+              subjectInput.value = 'Demo with ' + demoBtn.getAttribute('data-educator') + ' (' + demoBtn.getAttribute('data-subjects') + ')';
+            }
+            return;
+          }
+          const msgBtn = e.target.closest('.message-educator-btn');
+          if (msgBtn) {
+            const targetName = msgBtn.getAttribute('data-educator') || '';
+            navigateToView('social');
+            const recInput = document.getElementById('msg-receiver-input');
+            if (recInput && targetName) {
+              recInput.value = targetName;
+              recInput.focus();
+            }
           }
         });
       }
 
       async function loadEducators() {
         if (window.ShikshakSetuDB) {
-          const rows = await window.ShikshakSetuDB.fetchRows('educators');
+          const rows = await window.ShikshakSetuDB.fetchRows('educators', false);
           if (Array.isArray(rows) && rows.length) {
             renderEducators([...rows, ...DEFAULT_EDUCATORS]);
             return;
@@ -1260,24 +1841,8 @@
       const refreshEducatorsBtn = document.getElementById('refresh-educators-btn');
       if (refreshEducatorsBtn) refreshEducatorsBtn.addEventListener('click', loadEducators);
 
-      async function uploadEducatorPhoto(file) {
-        if (!file || !window.ShikshakSetuDB) return '';
-        const client = window.ShikshakSetuDB.client();
-        if (!client) return '';
-        try {
-          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-          const path = 'educators/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-          const { error } = await client.storage.from(SUPABASE_CONFIG.storageBucket).upload(path, file, { cacheControl: '3600', upsert: false });
-          if (error) return '';
-          const { data } = client.storage.from(SUPABASE_CONFIG.storageBucket).getPublicUrl(path);
-          return (data && data.publicUrl) || '';
-        } catch (err) {
-          return '';
-        }
-      }
-
       // =====================================================================
-      // 5. REGISTRATION TABS & SINGLE CLEAN FORM HANDLERS
+      // 7. REGISTRATION TABS & SINGLE CLEAN FORM HANDLERS
       // =====================================================================
       const studentForm = document.getElementById('student-form');
       const teacherForm = document.getElementById('teacher-form');
@@ -1361,7 +1926,12 @@
           showSuccessMessage(
             'Demo / Inquiry Registered!',
             'Your request is recorded. Copy the formatted details below to share instantly on WhatsApp.',
-            'ShikshakSetu Student Inquiry\nType: ' + payload.inquiry_type + '\nName: ' + payload.name + '\nPhone: ' + payload.phone + '\nSubject/Class: ' + payload.subject + '\nCity: ' + payload.city
+            'ShikshakSetu Student Inquiry
+Type: ' + payload.inquiry_type + '
+Name: ' + payload.name + '
+Phone: ' + payload.phone + '
+Subject/Class: ' + payload.subject + '
+City: ' + payload.city
           );
         });
       }
@@ -1377,7 +1947,7 @@
           const fd = new FormData(teacherForm);
           const photoInput = document.getElementById('teacher-photo-input');
           const photoFile = photoInput && photoInput.files && photoInput.files[0];
-          const photoUrl = await uploadEducatorPhoto(photoFile);
+          const photoUrl = await uploadPhotoToBucket(photoFile, 'educators');
 
           const payload = {
             name: String(fd.get('name') || '').trim(),
@@ -1401,13 +1971,18 @@
           showSuccessMessage(
             'Educator Profile Live!',
             'Your profile is now visible in the Educators Showcase tab.',
-            'ShikshakSetu Educator Profile\nName: ' + payload.name + '\nSubjects: ' + payload.subjects + '\nQualification: ' + payload.qualification + '\nMode: ' + payload.teach_mode + '\nCity: ' + payload.city
+            'ShikshakSetu Educator Profile
+Name: ' + payload.name + '
+Subjects: ' + payload.subjects + '
+Qualification: ' + payload.qualification + '
+Mode: ' + payload.teach_mode + '
+City: ' + payload.city
           );
         });
       }
 
       // =====================================================================
-      // 6. FEE CALCULATOR, RESUME BUILDER & INTERVIEW Q&A
+      // 8. FEE CALCULATOR, RESUME BUILDER & INTERVIEW Q&A
       // =====================================================================
       const calcLevel = document.getElementById('calc-level');
       const calcMode = document.getElementById('calc-mode');
@@ -1515,6 +2090,7 @@
       renderInterviewQA('all');
       loadVacancies();
       loadEducators();
+      loadSocialAll();
     })();
   </script>
 </body>
