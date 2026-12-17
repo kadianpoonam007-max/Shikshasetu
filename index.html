@@ -26,13 +26,8 @@
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .page-view {
-      display: none;
-    }
-    .page-view.active {
-      display: block;
-      animation: fadeSlideIn 0.25s ease-out;
-    }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: fadeSlideIn 0.25s ease-out; }
     @media print {
       body * { visibility: hidden !important; }
       #printable-resume, #printable-resume * { visibility: visible !important; }
@@ -55,7 +50,7 @@
     const SUPABASE_CONFIG = {
       url: "https://txopzzlpkbeoxjudgqia.supabase.co",
       anonKey: "Sb_publishable_DQEfDWNI3VuS2d5uZ3la8w_4I19BbRE",
-      whatsappNumber: "", // Optional: add 91XXXXXXXXXX for direct wa.me chat
+      whatsappNumber: "",
       tables: {
         vacancies: "school_vacancies",
         educators: "educator_profiles",
@@ -138,7 +133,6 @@
   </script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased pb-20 lg:pb-0 selection:bg-amber-200 selection:text-indigo-950">
-
   <!-- TOP UTILITY BAR -->
   <div class="bg-indigo-950 text-white text-xs py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
@@ -154,11 +148,10 @@
     </div>
   </div>
 
-  <!-- CLEAN INSTITUTIONAL + MODERN APP HEADER -->
+  <!-- HEADER -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16 sm:h-20 gap-3">
-        <!-- Brand Logo -->
         <button type="button" data-nav="home" class="nav-trigger flex items-center gap-2.5 text-left group shrink-0">
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-indigo-900 to-indigo-950 flex items-center justify-center text-amber-400 shadow-md group-hover:scale-105 transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -174,7 +167,6 @@
           </div>
         </button>
 
-        <!-- Clean Page-Switching Navigation -->
         <nav class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80 text-xs font-bold">
           <button type="button" data-nav="home" class="nav-trigger top-nav-pill px-3 py-2 rounded-xl bg-indigo-950 text-white shadow-xs transition">Home</button>
           <button type="button" data-nav="social" class="nav-trigger top-nav-pill px-3 py-2 rounded-xl text-slate-700 hover:bg-white transition">Social Hub</button>
@@ -185,14 +177,12 @@
           <button type="button" data-nav="register" class="nav-trigger top-nav-pill px-3 py-2 rounded-xl text-slate-700 hover:bg-white transition">Register / Demo</button>
         </nav>
 
-        <!-- Right Quick Action -->
         <div class="hidden sm:flex items-center gap-2 shrink-0">
           <button type="button" data-nav="jobs" data-open-composer="true" class="nav-trigger bg-amber-500 hover:bg-amber-400 text-indigo-950 text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition">
             + Post Job / Tuition
           </button>
         </div>
 
-        <!-- Mobile Menu Toggle -->
         <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800">
           <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -204,7 +194,6 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-xl">
       <button type="button" data-nav="home" class="nav-trigger w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-indigo-950 bg-indigo-50">🏠 Home Overview</button>
       <button type="button" data-nav="social" class="nav-trigger w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">🌐 Educator Social Hub (Posts, Chat &amp; Connections)</button>
@@ -220,9 +209,7 @@
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- VIEW 1: HOME (CLEAN INSTITUTIONAL + MODERN HUB)                        -->
-  <!-- ===================================================================== -->
+  <!-- VIEW 1: HOME -->
   <section id="view-home" class="page-view active">
     <div class="bg-gradient-to-b from-indigo-950 via-indigo-900 to-indigo-950 text-white py-12 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
@@ -236,29 +223,17 @@
           <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
             Share teaching posts &amp; photos, comment, connect &amp; chat with fellow teachers, explore verified school vacancies, 1-on-1 home &amp; live online tuition, Sainik School &amp; Navodaya entrance prep, view-only Google Drive notes, and printable teaching resumes.
           </p>
-
-          <!-- Instant Smart Search Bar -->
           <div class="bg-white p-2 rounded-2xl shadow-xl max-w-xl flex items-center gap-2">
             <input type="text" id="home-quick-search" placeholder="Search PRT/TGT/PGT jobs, Sainik prep, English, Rewari, Jhajjar..." class="flex-1 px-3 py-2 text-sm text-slate-800 focus:outline-none" />
-            <button type="button" id="home-search-btn" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shrink-0">
-              Search
-            </button>
+            <button type="button" id="home-search-btn" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shrink-0">Search</button>
           </div>
-
           <div class="flex flex-wrap gap-3 pt-1">
-            <button type="button" data-nav="social" class="nav-trigger bg-amber-500 hover:bg-amber-400 text-indigo-950 text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl shadow transition">
-              🌐 Educator Social Hub
-            </button>
-            <button type="button" data-nav="jobs" class="nav-trigger bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition">
-              🏫 Vacancies &amp; Tuition
-            </button>
-            <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition">
-              📁 Free Drive Study Hub
-            </a>
+            <button type="button" data-nav="social" class="nav-trigger bg-amber-500 hover:bg-amber-400 text-indigo-950 text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl shadow transition">🌐 Educator Social Hub</button>
+            <button type="button" data-nav="jobs" class="nav-trigger bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition">🏫 Vacancies &amp; Tuition</button>
+            <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition">📁 Free Drive Study Hub</a>
           </div>
         </div>
 
-        <!-- Clean Right Quick-Access Portal Card -->
         <div class="lg:col-span-5">
           <div class="bg-white text-slate-800 rounded-3xl p-6 shadow-2xl border border-slate-200 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -268,7 +243,6 @@
               </div>
               <span id="home-live-badge" class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Live Sync Ready</span>
             </div>
-
             <div class="grid grid-cols-1 gap-2.5">
               <button type="button" data-nav="social" class="nav-trigger flex items-center justify-between p-3.5 rounded-2xl bg-sky-50/90 hover:bg-sky-100 border border-sky-200/80 text-left transition">
                 <div>
@@ -277,7 +251,6 @@
                 </div>
                 <span class="text-indigo-900 font-extrabold">→</span>
               </button>
-
               <button type="button" data-nav="jobs" class="nav-trigger flex items-center justify-between p-3.5 rounded-2xl bg-indigo-50/80 hover:bg-indigo-100 border border-indigo-100 text-left transition">
                 <div>
                   <p class="font-bold text-sm text-indigo-950">2. School Jobs &amp; Tuition Board</p>
@@ -285,7 +258,6 @@
                 </div>
                 <span class="text-indigo-900 font-extrabold">→</span>
               </button>
-
               <button type="button" data-nav="educators" class="nav-trigger flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50/80 hover:bg-emerald-100 border border-emerald-100 text-left transition">
                 <div>
                   <p class="font-bold text-sm text-emerald-950">3. Verified Educators Network</p>
@@ -293,7 +265,6 @@
                 </div>
                 <span class="text-emerald-900 font-extrabold">→</span>
               </button>
-
               <button type="button" data-nav="exams" class="nav-trigger flex items-center justify-between p-3.5 rounded-2xl bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 text-left transition">
                 <div>
                   <p class="font-bold text-sm text-amber-950">4. Sainik, Navodaya &amp; Test Series</p>
@@ -307,7 +278,6 @@
       </div>
     </div>
 
-    <!-- Clean 4-Pillar Feature Summary Cards -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
@@ -318,7 +288,6 @@
           </div>
           <button type="button" data-nav="social" class="nav-trigger mt-4 text-left text-xs font-bold text-indigo-800 hover:text-amber-600">Open Social Network →</button>
         </div>
-
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
           <div>
             <span class="inline-block text-2xl mb-2">🏫</span>
@@ -327,7 +296,6 @@
           </div>
           <button type="button" data-nav="jobs" class="nav-trigger mt-4 text-left text-xs font-bold text-indigo-800 hover:text-amber-600">Open Job Board →</button>
         </div>
-
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
           <div>
             <span class="inline-block text-2xl mb-2">🎯</span>
@@ -336,7 +304,6 @@
           </div>
           <button type="button" data-nav="exams" class="nav-trigger mt-4 text-left text-xs font-bold text-indigo-800 hover:text-amber-600">Explore Exam Hub →</button>
         </div>
-
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
           <div>
             <span class="inline-block text-2xl mb-2">📄</span>
@@ -349,9 +316,7 @@
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- VIEW 2: EDUCATOR SOCIAL NETWORK (POSTS, COMMENTS, CONNECTIONS, CHAT)  -->
-  <!-- ===================================================================== -->
+  <!-- VIEW 2: SOCIAL -->
   <section id="view-social" class="page-view py-8 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
@@ -361,17 +326,12 @@
           <p class="text-xs sm:text-sm text-slate-600 mt-1">Share teaching posts and photos, reply in comments, send/accept connection requests, and message teachers.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" id="open-sql-modal-btn" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold">
-            🗄️ Supabase SQL Setup
-          </button>
-          <button type="button" id="refresh-social-btn" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 text-xs sm:text-sm font-bold">
-            ↻ Refresh Social Feed
-          </button>
+          <button type="button" id="open-sql-modal-btn" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold">🗄️ Supabase SQL Setup</button>
+          <button type="button" id="refresh-social-btn" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 text-xs sm:text-sm font-bold">↻ Refresh Social Feed</button>
         </div>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <!-- Left/Center: Create Post + Live Social Feed & Comments -->
         <div class="lg:col-span-7 space-y-6">
           <form id="social-post-form" class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-3.5">
             <h3 class="font-display font-bold text-base text-indigo-950">Create an Educator Post</h3>
@@ -389,18 +349,14 @@
             </div>
             <div class="flex items-center justify-between gap-3 pt-1">
               <span id="social-post-status" class="text-xs font-bold text-emerald-700"></span>
-              <button type="submit" id="social-post-submit" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-xl shadow transition">
-                Publish Post
-              </button>
+              <button type="submit" id="social-post-submit" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-xl shadow transition">Publish Post</button>
             </div>
           </form>
 
           <div id="social-posts-list" class="space-y-4"></div>
         </div>
 
-        <!-- Right Column: Connections + Direct Messaging -->
         <div class="lg:col-span-5 space-y-6">
-          <!-- Connection Requests -->
           <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
             <h3 class="font-display font-bold text-base text-indigo-950">🤝 Educator Connections</h3>
             <form id="connection-request-form" class="space-y-2.5">
@@ -408,14 +364,11 @@
                 <input type="text" name="sender_name" required placeholder="Your Name *" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300" />
                 <input type="text" name="receiver_name" required placeholder="Connect With (Educator Name) *" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300" />
               </div>
-              <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-indigo-950 text-xs font-extrabold py-2.5 rounded-xl transition">
-                Send Connection Request
-              </button>
+              <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-indigo-950 text-xs font-extrabold py-2.5 rounded-xl transition">Send Connection Request</button>
             </form>
             <div id="connections-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
           </div>
 
-          <!-- Direct Messages -->
           <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
             <h3 class="font-display font-bold text-base text-indigo-950">💬 Direct Messages</h3>
             <form id="message-send-form" class="space-y-2.5">
@@ -424,9 +377,7 @@
                 <input type="text" name="receiver_name" id="msg-receiver-input" required placeholder="To (Educator Name) *" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300" />
               </div>
               <textarea name="message_text" rows="2" required placeholder="Write a direct message..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300"></textarea>
-              <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold py-2.5 rounded-xl transition">
-                Send Message
-              </button>
+              <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold py-2.5 rounded-xl transition">Send Message</button>
             </form>
             <div id="messages-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
           </div>
@@ -435,9 +386,7 @@
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- VIEW 3: SCHOOL VACANCIES & ONLINE / HOME TUITION FEED                 -->
-  <!-- ===================================================================== -->
+  <!-- VIEW 3: JOBS -->
   <section id="view-jobs" class="page-view py-8 sm:py-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
@@ -446,12 +395,9 @@
           <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-indigo-950 mt-0.5">School Vacancies &amp; Tuition Offers</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-1">Filter by category, search by city/subject, apply directly, or post a new requirement.</p>
         </div>
-        <button type="button" id="toggle-composer-btn" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow transition shrink-0">
-          + Post Vacancy / Tuition
-        </button>
+        <button type="button" id="toggle-composer-btn" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow transition shrink-0">+ Post Vacancy / Tuition</button>
       </div>
 
-      <!-- Expandable Post Form -->
       <form id="vacancy-post-form" class="hidden bg-white rounded-3xl border-2 border-indigo-200 p-6 shadow-lg space-y-4">
         <div class="flex justify-between items-center border-b border-slate-100 pb-3">
           <h3 class="font-display font-bold text-base text-indigo-950">Publish New Vacancy or Tuition Offer</h3>
@@ -492,19 +438,14 @@
         </div>
         <div class="flex items-center justify-between gap-3">
           <span id="post-form-status" class="text-xs font-bold text-emerald-700"></span>
-          <button type="submit" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-xl shadow transition">
-            Publish Live Now
-          </button>
+          <button type="submit" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-xl shadow transition">Publish Live Now</button>
         </div>
       </form>
 
-      <!-- Search + Filter Controls -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
         <div class="flex flex-col sm:flex-row gap-3">
           <input type="text" id="jobs-search-input" placeholder="Filter by subject, school name, city (e.g., Kotkasim, Rewari, Jhajjar, English)..." class="flex-1 px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-indigo-500 focus:outline-none" />
-          <button type="button" id="refresh-feed-btn" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-xs font-bold shrink-0">
-            ↻ Refresh Live Posts
-          </button>
+          <button type="button" id="refresh-feed-btn" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-xs font-bold shrink-0">↻ Refresh Live Posts</button>
         </div>
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
           <button type="button" data-feed-filter="all" class="feed-filter-btn bg-indigo-950 text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">All Listings</button>
@@ -515,14 +456,11 @@
         </div>
       </div>
 
-      <!-- Feed List -->
       <div id="vacancy-feed-list" class="space-y-4"></div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- VIEW 4: VERIFIED EDUCATORS DIRECTORY                                  -->
-  <!-- ===================================================================== -->
+  <!-- VIEW 4: EDUCATORS -->
   <section id="view-educators" class="page-view py-8 sm:py-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
@@ -532,39 +470,26 @@
           <p class="text-xs sm:text-sm text-slate-600 mt-1">Connect with qualified teachers for home tuition, online batches, or school faculty roles.</p>
         </div>
         <div class="flex items-center gap-2.5">
-          <button type="button" id="refresh-educators-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">
-            ↻ Refresh
-          </button>
-          <button type="button" data-nav="register" data-reg-tab="teacher" class="nav-trigger px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow">
-            + Create Educator Profile
-          </button>
+          <button type="button" id="refresh-educators-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold">↻ Refresh</button>
+          <button type="button" data-nav="register" data-reg-tab="teacher" class="nav-trigger px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow">+ Create Educator Profile</button>
         </div>
       </div>
-
       <div id="educator-showcase-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- VIEW 5: SAINIK, NAVODAYA, PAID TEST SERIES & GOOGLE DRIVE HUB         -->
-  <!-- ===================================================================== -->
+  <!-- VIEW 5: EXAMS -->
   <section id="view-exams" class="page-view py-8 sm:py-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       <div class="bg-gradient-to-r from-indigo-950 to-indigo-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
           <span class="bg-amber-500 text-indigo-950 text-xs font-extrabold px-3 py-1 rounded-full">STUDY MATERIAL &amp; TEST HUB</span>
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl">Google Drive Library, Sainik &amp; Navodaya Prep</h2>
-          <p class="text-sm text-indigo-200 leading-relaxed">
-            Download free sample worksheets, grammar charts, and practice papers from our protected view-only Drive folder, or join our structured test series.
-          </p>
+          <p class="text-sm text-indigo-200 leading-relaxed">Download free sample worksheets, grammar charts, and practice papers from our protected view-only Drive folder, or join our structured test series.</p>
         </div>
         <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-          <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-center bg-emerald-500 hover:bg-emerald-400 text-indigo-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow transition">
-            📁 Open Free Material (Google Drive)
-          </a>
-          <button type="button" data-nav="register" data-reg-tab="student" class="nav-trigger bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-6 py-3.5 rounded-2xl transition">
-            Book Free Demo / Test Series
-          </button>
+          <a href="https://drive.google.com/drive/folders/1Re9e1B-qRwBAEtFQkWbfhTSO6TC5R8Fb?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-center bg-emerald-500 hover:bg-emerald-400 text-indigo-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow transition">📁 Open Free Material (Google Drive)</a>
+          <button type="button" data-nav="register" data-reg-tab="student" class="nav-trigger bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-6 py-3.5 rounded-2xl transition">Book Free Demo / Test Series</button>
         </div>
       </div>
 
@@ -575,9 +500,7 @@
             <h3 class="font-display font-bold text-xl text-indigo-950 mt-3">Sainik School Entrance Prep</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Focused coaching in Mathematics, Intelligence/Reasoning, English, and General Knowledge with OMR pattern mock tests.</p>
           </div>
-          <button type="button" data-nav="register" data-reg-tab="student" data-inquiry-preset="Sainik / Navodaya Prep" class="nav-trigger mt-5 w-full bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold py-3 rounded-xl transition">
-            Book Sainik Demo Class →
-          </button>
+          <button type="button" data-nav="register" data-reg-tab="student" data-inquiry-preset="Sainik / Navodaya Prep" class="nav-trigger mt-5 w-full bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold py-3 rounded-xl transition">Book Sainik Demo Class →</button>
         </div>
 
         <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
@@ -586,9 +509,7 @@
             <h3 class="font-display font-bold text-xl text-indigo-950 mt-3">Navodaya Vidyalaya Batch</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Mental Ability, Arithmetic, and Language Comprehension drills with bilingual explanation and regular doubt sessions.</p>
           </div>
-          <button type="button" data-nav="register" data-reg-tab="student" data-inquiry-preset="Sainik / Navodaya Prep" class="nav-trigger mt-5 w-full bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold py-3 rounded-xl transition">
-            Book Navodaya Demo →
-          </button>
+          <button type="button" data-nav="register" data-reg-tab="student" data-inquiry-preset="Sainik / Navodaya Prep" class="nav-trigger mt-5 w-full bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold py-3 rounded-xl transition">Book Navodaya Demo →</button>
         </div>
 
         <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
@@ -597,21 +518,15 @@
             <h3 class="font-display font-bold text-xl text-indigo-950 mt-3">Paid Test Series &amp; Evaluation</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Chapter-wise and full-syllabus evaluated test papers with detailed answer keys and personal feedback.</p>
           </div>
-          <button type="button" data-nav="register" data-reg-tab="student" data-inquiry-preset="Paid Test Series" class="nav-trigger mt-5 w-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold py-3 rounded-xl transition">
-            Join Paid Test Series →
-          </button>
+          <button type="button" data-nav="register" data-reg-tab="student" data-inquiry-preset="Paid Test Series" class="nav-trigger mt-5 w-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold py-3 rounded-xl transition">Join Paid Test Series →</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- VIEW 6: CAREER CORNER (RESUME BUILDER, INTERVIEW Q&A & CALCULATOR)    -->
-  <!-- ===================================================================== -->
+  <!-- VIEW 6: CAREER -->
   <section id="view-career" class="page-view py-8 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-
-      <!-- 1. Fee & Earning Calculator -->
       <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs grid md:grid-cols-2 gap-6 items-center">
         <div class="space-y-4">
           <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Smart Estimator</span>
@@ -641,16 +556,11 @@
         <div class="bg-indigo-950 text-white rounded-2xl p-6 space-y-3">
           <p class="text-xs uppercase tracking-wider text-amber-400 font-bold">Estimated Monthly Package</p>
           <p id="calc-result" class="font-display font-extrabold text-3xl sm:text-4xl">₹3,780 – ₹4,500</p>
-          <p class="text-xs text-indigo-200 leading-relaxed">
-            Includes free Google Drive revision sheets and monthly progress tracking.
-          </p>
-          <button type="button" data-nav="register" data-reg-tab="student" class="nav-trigger inline-block bg-amber-500 hover:bg-amber-400 text-indigo-950 text-xs font-extrabold px-5 py-2.5 rounded-xl transition">
-            Book Free Demo Class →
-          </button>
+          <p class="text-xs text-indigo-200 leading-relaxed">Includes free Google Drive revision sheets and monthly progress tracking.</p>
+          <button type="button" data-nav="register" data-reg-tab="student" class="nav-trigger inline-block bg-amber-500 hover:bg-amber-400 text-indigo-950 text-xs font-extrabold px-5 py-2.5 rounded-xl transition">Book Free Demo Class →</button>
         </div>
       </div>
 
-      <!-- 2. Printable Teaching Resume Builder -->
       <div class="grid lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-3">
           <span class="text-xs font-bold uppercase tracking-wider text-amber-600">2-Minute CV Generator</span>
@@ -664,9 +574,7 @@
           <input type="email" id="res-email" placeholder="Email Address" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
           <textarea id="res-edu" rows="2" placeholder="Qualifications (e.g., M.A., B.Ed. from Maharshi Dayanand University, Rohtak)" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300"></textarea>
           <textarea id="res-exp" rows="3" placeholder="Teaching Experience &amp; Strengths..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300"></textarea>
-          <button type="button" id="print-resume-btn" class="w-full bg-indigo-950 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold py-3.5 rounded-xl shadow transition">
-            🖨️ Print / Save Clean Resume PDF
-          </button>
+          <button type="button" id="print-resume-btn" class="w-full bg-indigo-950 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold py-3.5 rounded-xl shadow transition">🖨️ Print / Save Clean Resume PDF</button>
         </div>
 
         <div class="lg:col-span-7">
@@ -694,7 +602,6 @@
         </div>
       </div>
 
-      <!-- 3. Interview Question Bank -->
       <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
@@ -713,9 +620,7 @@
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- VIEW 7: REGISTRATION & DEMO INQUIRY PORTAL                            -->
-  <!-- ===================================================================== -->
+  <!-- VIEW 7: REGISTER -->
   <section id="view-register" class="page-view py-8 sm:py-12">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-6">
@@ -725,16 +630,11 @@
       </div>
 
       <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-200/80 rounded-2xl max-w-md mx-auto mb-6">
-        <button type="button" id="tab-btn-student" class="bg-indigo-950 text-white font-bold text-xs sm:text-sm py-3 rounded-xl shadow transition">
-          🎓 Student / Parent Inquiry
-        </button>
-        <button type="button" id="tab-btn-teacher" class="text-slate-700 font-bold text-xs sm:text-sm py-3 rounded-xl transition">
-          👩‍🏫 Educator Registration
-        </button>
+        <button type="button" id="tab-btn-student" class="bg-indigo-950 text-white font-bold text-xs sm:text-sm py-3 rounded-xl shadow transition">🎓 Student / Parent Inquiry</button>
+        <button type="button" id="tab-btn-teacher" class="text-slate-700 font-bold text-xs sm:text-sm py-3 rounded-xl transition">👩‍🏫 Educator Registration</button>
       </div>
 
       <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8">
-        <!-- STUDENT FORM -->
         <form id="student-form" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
@@ -766,12 +666,9 @@
               <input type="text" name="city" required placeholder="e.g., Kotkasim, Rewari, Jhajjar" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
             </div>
           </div>
-          <button type="submit" class="w-full bg-indigo-950 hover:bg-indigo-800 text-white font-bold py-3.5 rounded-2xl shadow transition">
-            Submit Inquiry
-          </button>
+          <button type="submit" class="w-full bg-indigo-950 hover:bg-indigo-800 text-white font-bold py-3.5 rounded-2xl shadow transition">Submit Inquiry</button>
         </form>
 
-        <!-- EDUCATOR FORM (SINGLE CLEAN HANDLER) -->
         <form id="teacher-form" class="hidden space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
@@ -812,12 +709,9 @@
               <input type="file" id="teacher-photo-input" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-900" />
             </div>
           </div>
-          <button type="submit" id="teacher-submit-btn" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-2xl shadow transition">
-            Publish Educator Profile Live
-          </button>
+          <button type="submit" id="teacher-submit-btn" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-2xl shadow transition">Publish Educator Profile Live</button>
         </form>
 
-        <!-- SUCCESS & COPY MESSAGE CARD -->
         <div id="form-success-box" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -828,19 +722,15 @@
           </div>
           <pre id="success-formatted-text" class="bg-white p-3 rounded-xl border border-emerald-200 text-xs text-slate-700 whitespace-pre-wrap font-sans"></pre>
           <div class="flex flex-wrap gap-2.5">
-            <button type="button" id="copy-inquiry-btn" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-              📋 Copy Formatted Message
-            </button>
-            <a id="direct-wa-link" href="#register" target="_blank" rel="noopener noreferrer" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-              💬 Open in WhatsApp
-            </a>
+            <button type="button" id="copy-inquiry-btn" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">📋 Copy Formatted Message</button>
+            <a id="direct-wa-link" href="#register" target="_blank" rel="noopener noreferrer" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">💬 Open in WhatsApp</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- DIRECT APPLY MODAL -->
+  <!-- MODALS -->
   <div id="direct-apply-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex justify-between items-start">
@@ -860,14 +750,11 @@
         <input type="text" name="qualification" required placeholder="Qualification (e.g., M.A., B.Ed., CTET) *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
         <input type="text" name="experience" required placeholder="Experience (e.g., 4 Years TGT English) *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
         <input type="url" name="resume_link" placeholder="Optional Google Drive Resume Link" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300" />
-        <button type="submit" class="w-full bg-indigo-950 hover:bg-indigo-800 text-white font-bold text-sm py-3 rounded-xl shadow transition">
-          Submit Application
-        </button>
+        <button type="submit" class="w-full bg-indigo-950 hover:bg-indigo-800 text-white font-bold text-sm py-3 rounded-xl shadow transition">Submit Application</button>
       </form>
     </div>
   </div>
 
-  <!-- SUPABASE SQL SETUP MODAL -->
   <div id="supabase-sql-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[88vh] overflow-y-auto">
       <div class="flex justify-between items-start gap-3">
@@ -921,30 +808,18 @@ create policy "allow_all_comments" on public.post_comments for all using (true) 
 create policy "allow_all_connections" on public.connections for all using (true) with check (true);
 create policy "allow_all_messages" on public.messages for all using (true) with check (true);</pre>
       <div class="flex justify-end gap-2">
-        <button type="button" id="copy-sql-btn" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-          📋 Copy SQL Schema
-        </button>
+        <button type="button" id="copy-sql-btn" class="bg-indigo-950 hover:bg-indigo-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">📋 Copy SQL Schema</button>
       </div>
     </div>
   </div>
 
-  <!-- MOBILE APP BOTTOM NAVIGATION BAR -->
+  <!-- MOBILE BOTTOM NAV -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-1 py-1.5 flex justify-around items-center text-[10px] font-bold text-slate-600 shadow-lg">
-    <button type="button" data-nav="home" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5 text-indigo-950">
-      <span class="text-base">🏠</span><span>Home</span>
-    </button>
-    <button type="button" data-nav="social" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5">
-      <span class="text-base">🌐</span><span>Social</span>
-    </button>
-    <button type="button" data-nav="jobs" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5">
-      <span class="text-base">🏫</span><span>Jobs</span>
-    </button>
-    <button type="button" data-nav="educators" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5">
-      <span class="text-base">👩‍🏫</span><span>Teachers</span>
-    </button>
-    <button type="button" data-nav="career" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5">
-      <span class="text-base">📄</span><span>Resume</span>
-    </button>
+    <button type="button" data-nav="home" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5 text-indigo-950"><span class="text-base">🏠</span><span>Home</span></button>
+    <button type="button" data-nav="social" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5"><span class="text-base">🌐</span><span>Social</span></button>
+    <button type="button" data-nav="jobs" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5"><span class="text-base">🏫</span><span>Jobs</span></button>
+    <button type="button" data-nav="educators" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5"><span class="text-base">👩‍🏫</span><span>Teachers</span></button>
+    <button type="button" data-nav="career" class="nav-trigger bottom-nav-pill flex flex-col items-center py-1 px-1.5"><span class="text-base">📄</span><span>Resume</span></button>
   </nav>
 
   <!-- FOOTER -->
@@ -965,7 +840,6 @@ create policy "allow_all_messages" on public.messages for all using (true) with 
     </div>
   </footer>
 
-  <!-- CLEAN, ZERO-CONFLICT SINGLE APPLICATION SCRIPT -->
   <script>
     (function () {
       'use strict';
@@ -1081,9 +955,6 @@ create policy "allow_all_messages" on public.messages for all using (true) with 
       let socialConnections = [];
       let socialMessages = [];
 
-      // =====================================================================
-      // 1. MULTI-VIEW APP ROUTER
-      // =====================================================================
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       const menuIconOpen = document.getElementById('menu-icon-open');
@@ -1171,9 +1042,6 @@ create policy "allow_all_messages" on public.messages for all using (true) with 
         });
       }
 
-      // =====================================================================
-      // 2. SHARED PHOTO UPLOAD HELPER (SUPABASE STORAGE)
-      // =====================================================================
       async function uploadPhotoToBucket(file, folder) {
         if (!file || !window.ShikshakSetuDB) return '';
         const client = window.ShikshakSetuDB.client();
@@ -1191,9 +1059,6 @@ create policy "allow_all_messages" on public.messages for all using (true) with 
         }
       }
 
-      // =====================================================================
-      // 3. SOCIAL NETWORK: POSTS, COMMENTS, CONNECTIONS & MESSAGES
-      // =====================================================================
       const socialPostsList = document.getElementById('social-posts-list');
       const connectionsListEl = document.getElementById('connections-list');
       const messagesListEl = document.getElementById('messages-list');
@@ -1438,27 +1303,27 @@ create policy "allow_all_messages" on public.messages for all using (true) with 
             recInput.focus();
           }
         });
+      }
 
-        const sqlModal = document.getElementById('supabase-sql-modal');
-        const openSqlBtn = document.getElementById('open-sql-modal-btn');
-        const closeSqlBtn = document.getElementById('close-sql-modal');
-        const copySqlBtn = document.getElementById('copy-sql-btn');
-        const sqlCodeEl = document.getElementById('supabase-sql-code');
-        if (openSqlBtn && sqlModal) {
-          openSqlBtn.addEventListener('click', function () { sqlModal.classList.remove('hidden'); });
-        }
-        if (closeSqlBtn && sqlModal) {
-          closeSqlBtn.addEventListener('click', function () { sqlModal.classList.add('hidden'); });
-        }
-        if (copySqlBtn && sqlCodeEl) {
-          copySqlBtn.addEventListener('click', function () {
-            if (navigator.clipboard) {
-              navigator.clipboard.writeText(sqlCodeEl.textContent || '');
-              copySqlBtn.textContent = '✓ SQL Copied!';
-              setTimeout(function () { copySqlBtn.textContent = '📋 Copy SQL Schema'; }, 1800);
-            }
-          });
-        }
+      const sqlModal = document.getElementById('supabase-sql-modal');
+      const openSqlBtn = document.getElementById('open-sql-modal-btn');
+      const closeSqlBtn = document.getElementById('close-sql-modal');
+      const copySqlBtn = document.getElementById('copy-sql-btn');
+      const sqlCodeEl = document.getElementById('supabase-sql-code');
+      if (openSqlBtn && sqlModal) {
+        openSqlBtn.addEventListener('click', function () { sqlModal.classList.remove('hidden'); });
+      }
+      if (closeSqlBtn && sqlModal) {
+        closeSqlBtn.addEventListener('click', function () { sqlModal.classList.add('hidden'); });
+      }
+      if (copySqlBtn && sqlCodeEl) {
+        copySqlBtn.addEventListener('click', function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(sqlCodeEl.textContent || '');
+            copySqlBtn.textContent = '✓ SQL Copied!';
+            setTimeout(function () { copySqlBtn.textContent = '📋 Copy SQL Schema'; }, 1800);
+          }
+        });
       }
 
       const connectionRequestForm = document.getElementById('connection-request-form');
@@ -1529,9 +1394,6 @@ create policy "allow_all_messages" on public.messages for all using (true) with 
         });
       }
 
-      // =====================================================================
-      // 4. VACANCY & TUITION FEED + POST COMPOSER
-      // =====================================================================
       const vacancyPostForm = document.getElementById('vacancy-post-form');
       const toggleComposerBtn = document.getElementById('toggle-composer-btn');
       const closeComposerBtn = document.getElementById('close-composer-btn');
@@ -1698,9 +1560,6 @@ create policy "allow_all_messages" on public.messages for all using (true) with 
         });
       }
 
-      // =====================================================================
-      // 5. DIRECT APPLY MODAL
-      // =====================================================================
       const directApplyModal = document.getElementById('direct-apply-modal');
       const directApplyForm = document.getElementById('direct-apply-form');
 
@@ -1744,20 +1603,16 @@ create policy "allow_all_messages" on public.messages for all using (true) with 
           showSuccessMessage(
             'Application Submitted!',
             'Your application for ' + payload.post_title + ' (' + payload.school_name + ') has been saved.',
-            'Job Application — ShikshakSetu
-Post: ' + payload.post_title + '
-School/Org: ' + payload.school_name + '
-Applicant: ' + payload.applicant_name + '
-Phone: ' + payload.applicant_phone + '
-Qualification: ' + payload.qualification + '
-Experience: ' + payload.experience
+            'Job Application — ShikshakSetu\nPost: ' + payload.post_title +
+              '\nSchool/Org: ' + payload.school_name +
+              '\nApplicant: ' + payload.applicant_name +
+              '\nPhone: ' + payload.applicant_phone +
+              '\nQualification: ' + payload.qualification +
+              '\nExperience: ' + payload.experience
           );
         });
       }
 
-      // =====================================================================
-      // 6. EDUCATORS DIRECTORY
-      // =====================================================================
       const educatorGrid = document.getElementById('educator-showcase-grid');
 
       function renderEducators(list) {
@@ -1841,9 +1696,6 @@ Experience: ' + payload.experience
       const refreshEducatorsBtn = document.getElementById('refresh-educators-btn');
       if (refreshEducatorsBtn) refreshEducatorsBtn.addEventListener('click', loadEducators);
 
-      // =====================================================================
-      // 7. REGISTRATION TABS & SINGLE CLEAN FORM HANDLERS
-      // =====================================================================
       const studentForm = document.getElementById('student-form');
       const teacherForm = document.getElementById('teacher-form');
       const tabBtnStudent = document.getElementById('tab-btn-student');
@@ -1926,12 +1778,11 @@ Experience: ' + payload.experience
           showSuccessMessage(
             'Demo / Inquiry Registered!',
             'Your request is recorded. Copy the formatted details below to share instantly on WhatsApp.',
-            'ShikshakSetu Student Inquiry
-Type: ' + payload.inquiry_type + '
-Name: ' + payload.name + '
-Phone: ' + payload.phone + '
-Subject/Class: ' + payload.subject + '
-City: ' + payload.city
+            'ShikshakSetu Student Inquiry\nType: ' + payload.inquiry_type +
+              '\nName: ' + payload.name +
+              '\nPhone: ' + payload.phone +
+              '\nSubject/Class: ' + payload.subject +
+              '\nCity: ' + payload.city
           );
         });
       }
@@ -1971,19 +1822,15 @@ City: ' + payload.city
           showSuccessMessage(
             'Educator Profile Live!',
             'Your profile is now visible in the Educators Showcase tab.',
-            'ShikshakSetu Educator Profile
-Name: ' + payload.name + '
-Subjects: ' + payload.subjects + '
-Qualification: ' + payload.qualification + '
-Mode: ' + payload.teach_mode + '
-City: ' + payload.city
+            'ShikshakSetu Educator Profile\nName: ' + payload.name +
+              '\nSubjects: ' + payload.subjects +
+              '\nQualification: ' + payload.qualification +
+              '\nMode: ' + payload.teach_mode +
+              '\nCity: ' + payload.city
           );
         });
       }
 
-      // =====================================================================
-      // 8. FEE CALCULATOR, RESUME BUILDER & INTERVIEW Q&A
-      // =====================================================================
       const calcLevel = document.getElementById('calc-level');
       const calcMode = document.getElementById('calc-mode');
       const calcDays = document.getElementById('calc-days');
@@ -2085,7 +1932,6 @@ City: ' + payload.city
         });
       });
 
-      // Initialize Cleanly on Page Load
       updateFeeCalculator();
       renderInterviewQA('all');
       loadVacancies();
